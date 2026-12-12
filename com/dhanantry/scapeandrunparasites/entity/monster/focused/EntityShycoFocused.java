@@ -1,0 +1,262 @@
+package com.dhanantry.scapeandrunparasites.entity.monster.focused;
+
+import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatusAOE;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIBlockResidue;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIEvade;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIGetFollowers;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAISwimmingDiving;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIWaterLeapAtTargetStatus;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityBodyParts;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanClimb;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPCosmical;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPFocused;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.util.PathNavigateClimberStatus;
+import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import javax.annotation.Nonnull;
+import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.ai.EntityAIHurtByTarget;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.datasync.DataParameter;
+import net.minecraft.network.datasync.DataSerializers;
+import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.pathfinding.PathNavigate;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.World;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+public class EntityShycoFocused extends EntityPFocused implements EntityCutomAttack, EntityBodyParts, EntityCanClimb {
+   private float attackTimer;
+   private boolean up;
+   private double extraDamage;
+   private double currentDamage;
+   private double hpLeft;
+   private static final DataParameter<Byte> CLIMBING;
+
+   public EntityShycoFocused(World worldIn) {
+      super(worldIn);
+      this.func_70105_a(0.901F, 3.5F);
+      this.field_70138_W = 1.0F;
+      this.extraDamage = this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111125_b();
+   }
+
+   public int getParasiteIDRegister() {
+      return 83;
+   }
+
+   protected void func_184651_r() {
+      this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
+      this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.08));
+      this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 0));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatusAOE(this, 1.3, false, (double)8.0F, (double)4.0F));
+      this.field_70714_bg.func_75776_a(9, new EntityAIBlockResidue(this, 2));
+      this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 3, 32));
+      this.field_70714_bg.func_75776_a(2, new EntityAIEvade(this, 25, 10, (double)4.0F));
+   }
+
+   protected void func_110147_ax() {
+      super.func_110147_ax();
+      this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(SRPAttributes.SHYCO_HEALTH + SRPAttributes.SHYCO_A_HEALTH);
+      this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111128_a(SRPAttributes.SHYCO_ARMOR + SRPAttributes.SHYCO_A_ARMOR);
+      this.func_110148_a(SharedMonsterAttributes.field_111263_d).func_111128_a(0.3);
+      this.func_110148_a(SharedMonsterAttributes.field_111266_c).func_111128_a(SRPAttributes.SHYCO_KD_RESISTANCE + SRPAttributes.SHYCO_A_KD_RESISTANCE);
+      this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(SRPAttributes.SHYCO_ATTACK_DAMAGE + SRPAttributes.SHYCO_A_ATTACK_DAMAGE);
+      this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(SRPConfig.adaptedFollow);
+   }
+
+   public void func_70636_d() {
+      super.func_70636_d();
+      if (this.field_70146_Z.nextDouble() < this.hpLeft && this.field_70170_p.field_72995_K) {
+         this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 106, 0);
+      }
+
+      if (this.up) {
+         this.attackTimer = (float)((double)this.attackTimer + 0.2);
+         if ((double)this.attackTimer > 1.2) {
+            this.up = false;
+         }
+      } else {
+         this.attackTimer = (float)((double)this.attackTimer - 0.1);
+      }
+
+      if (!this.field_70170_p.field_72995_K) {
+         this.setBesideClimbableBlock(this.field_70123_F);
+      }
+
+   }
+
+   public byte climbStatus() {
+      return (Byte)this.field_70180_af.func_187225_a(CLIMBING);
+   }
+
+   protected void func_70088_a() {
+      super.func_70088_a();
+      this.field_70180_af.func_187214_a(CLIMBING, (byte)0);
+   }
+
+   public boolean isBesideClimbableBlock() {
+      return ((Byte)this.field_70180_af.func_187225_a(CLIMBING) & 1) != 0;
+   }
+
+   public void setBesideClimbableBlock(boolean climbing) {
+      byte b0 = (Byte)this.field_70180_af.func_187225_a(CLIMBING);
+      if (climbing) {
+         b0 = (byte)(b0 | 1);
+      } else {
+         b0 = (byte)(b0 & -2);
+      }
+
+      this.field_70180_af.func_187227_b(CLIMBING, b0);
+   }
+
+   public boolean func_70617_f_() {
+      return this.isBesideClimbableBlock();
+   }
+
+   protected PathNavigate func_175447_b(World worldIn) {
+      return new PathNavigateClimberStatus(this, worldIn);
+   }
+
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
+      boolean flag = super.func_70097_a(source, amount);
+      if (flag) {
+         this.currentDamage = this.extraDamage * ((double)1.0F - (double)(this.func_110143_aJ() / this.func_110138_aP()) * SRPAttributes.SHYCO_A_I_DAMAGE);
+      }
+
+      this.hpLeft = (double)(1.0F - this.func_110143_aJ() / this.func_110138_aP());
+      return flag;
+   }
+
+   public boolean attackEntityBodyFrom(DamageSource source, float amount, int id, boolean notify) {
+      if (this.field_70170_p.field_72995_K) {
+         return false;
+      } else {
+         boolean flag = this.func_70097_a(source, amount);
+         return !flag ? false : flag;
+      }
+   }
+
+   public void setBodyPartDead(int id) {
+   }
+
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
+      boolean flag = super.func_70652_k(entityIn);
+      if (flag && entityIn instanceof EntityLivingBase) {
+         entityIn.func_70097_a(DamageSource.func_76358_a(this), (float)this.currentDamage);
+      }
+
+      this.hpLeft = (double)(1.0F - this.func_110143_aJ() / this.func_110138_aP());
+      return flag;
+   }
+
+   public float func_70047_e() {
+      return 3.3F;
+   }
+
+   protected SoundEvent func_184639_G() {
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.ASHYCO_GROWL;
+   }
+
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return SRPSounds.ASHYCO_HURT;
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.ASHYCO_DEATH;
+   }
+
+   public boolean scaryOrbEffect(EntityLivingBase in, int mobs) {
+      boolean flag = super.scaryOrbEffect(in, mobs);
+      if (flag) {
+      }
+
+      return flag;
+   }
+
+   protected void func_180429_a(BlockPos pos, Block blockIn) {
+      this.func_184185_a(SRPSounds.MONSTER_STEP, 0.15F, 1.0F);
+   }
+
+   public void func_70106_y() {
+      super.func_70106_y();
+   }
+
+   public boolean attackEntityAsMobAOE(Entity entityIn) {
+      this.up = true;
+      this.attackTimer = 0.0F;
+      this.field_70170_p.func_72960_a(this, (byte)12);
+      boolean flag = false;
+      this.func_184185_a(SRPSounds.SWIPE, 2.0F, 1.0F);
+      AxisAlignedBB axisalignedbb = (new AxisAlignedBB(entityIn.field_70165_t, entityIn.field_70163_u, entityIn.field_70161_v, entityIn.field_70165_t + (double)1.0F, entityIn.field_70163_u + (double)1.0F, entityIn.field_70161_v + (double)1.0F)).func_186662_g((double)3.0F);
+
+      for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
+         if (mob instanceof EntityParasiteBase) {
+            if (this.func_70638_az() == mob) {
+               this.func_70624_b((EntityLivingBase)null);
+               return false;
+            }
+         } else if (mob != this && this.func_70685_l(mob) && this.func_70652_k(mob)) {
+            flag = true;
+         }
+      }
+
+      return flag;
+   }
+
+   public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
+      IEntityLivingData floo = super.func_180482_a(difficulty, livingdata);
+      if (this.field_70170_p.field_73012_v.nextInt(3) == 0) {
+         this.setSkin(1);
+         this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a((SRPAttributes.SHYCO_HEALTH + SRPAttributes.SHYCO_A_HEALTH) * (double)0.5F);
+         this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a((SRPAttributes.SHYCO_ATTACK_DAMAGE + SRPAttributes.SHYCO_A_ATTACK_DAMAGE) * (double)2.0F);
+         this.func_70606_j((float)this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b());
+      }
+
+      return floo;
+   }
+
+   public void func_70014_b(NBTTagCompound compound) {
+      super.func_70014_b(compound);
+   }
+
+   public void func_70037_a(NBTTagCompound compound) {
+      super.func_70037_a(compound);
+   }
+
+   @SideOnly(Side.CLIENT)
+   public float getAttackTimer() {
+      return this.attackTimer;
+   }
+
+   @SideOnly(Side.CLIENT)
+   public void func_70103_a(byte id) {
+      if (id == 12) {
+         this.up = true;
+         this.attackTimer = 0.0F;
+      } else {
+         super.func_70103_a(id);
+      }
+
+   }
+
+   protected EntityPCosmical getThis() {
+      return new EntityShycoFocused(this.field_70170_p);
+   }
+
+   static {
+      CLIMBING = EntityDataManager.func_187226_a(EntityShycoFocused.class, DataSerializers.field_187191_a);
+   }
+}
