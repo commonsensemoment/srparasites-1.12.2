@@ -4,10 +4,23 @@
     "model": "srparasites:infestedtrunk"
   },
   "variants": {
-    "axis=x": { "model": "srparasites:infestedtrunk", "x": 90, "y": 90  },
-    "axis=y": { "model": "srparasites:infestedtrunk" },
-    "axis=z": { "model": "srparasites:infestedtrunk", "x": 90  },
-    "axis=none": { "model": "srparasites:infestedtrunk" },
-    "inventory": [{}]
+    "axis=x": {
+      "model": "srparasites:infestedtrunk",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "srparasites:infestedtrunk"
+    },
+    "axis=z": {
+      "model": "srparasites:infestedtrunk",
+      "x": 90
+    },
+    "axis=none": {
+      "model": "srparasites:infestedtrunk"
+    },
+    "inventory": [
+      {}
+    ]
   }
 }

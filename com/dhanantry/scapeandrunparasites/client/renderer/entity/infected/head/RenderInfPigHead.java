@@ -1,12 +1,12 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.head.ModelInfPigHead;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfPigHead;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderInfPigHead extends RenderLiving<EntityInfPigHead> {
+public class RenderInfPigHead extends RenderSRP<EntityInfPigHead> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/pigh.png");
 
    public RenderInfPigHead(RenderManager manager) {

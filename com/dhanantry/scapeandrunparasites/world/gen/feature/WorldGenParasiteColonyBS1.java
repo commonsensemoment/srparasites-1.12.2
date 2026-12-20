@@ -22,21 +22,84 @@ public class WorldGenParasiteColonyBS1 extends WorldGenParasiteColonyBase {
       this.wall = SRPBlocks.ParasiteRubbleDense.func_176223_P().func_177226_a(BlockParasiteRubbleDense.VARIANT, BlockParasiteRubbleDense.EnumType.WALL);
    }
 
-   public boolean func_180709_b(World worldIn, Random rand, BlockPos position) {
-      this.placeWallsTopIn(worldIn, position.func_177979_c(3), 3, false, rand, 1, this.floorColony);
-      this.addFloor(worldIn, position.func_177979_c(1), 10, true);
-      int l1 = 9;
-      BlockPos helper = this.placeWallsBottom(worldIn, position, l1, rand, this.wall, position.func_177956_o());
-      int l2 = 5;
-      helper = this.placeWallsTopIn(worldIn, helper, l2, true, rand, 12, this.wall);
-      this.addFloor(worldIn, helper.func_177979_c(l2 + 0), 10, false);
-      switch (this.type) {
-         case 1:
-         case 2:
-         case 3:
-         default:
-            this.replaceLayer(worldIn, position.func_177981_b(0), 10, this.wall, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.BONE));
-            return true;
+   public boolean func_180709_b(World worldIn, Random rand, BlockPos posss) {
+      this.replaceCircleGround(worldIn, posss.func_177977_b(), 12, SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.RED));
+      this.replaceCircleGround(worldIn, posss.func_177979_c(2), 8, SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.RED));
+      this.replaceCircleGround(worldIn, posss.func_177979_c(3), 8, SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.RED));
+      int missing = 40;
+      int radius = 4;
+      double theta = rand.nextDouble() * (double)2.0F * Math.PI;
+      posss = this.getCirclePoint(posss, radius, theta);
+      int height = 8;
+      int xx = 1;
+      int zz = 2;
+      int tic = 1;
+      int cool = 1;
+      int changeX = 0;
+      int changeZ = 0;
+
+      for(int i = 0; i < height; ++i) {
+         --changeX;
+         --changeZ;
+         if (worldIn.field_73012_v.nextInt(2) == 0 && changeX <= 0) {
+            if (worldIn.field_73012_v.nextInt(2) == 0) {
+               xx = Math.min(3, xx + 1);
+               zz = Math.min(2, zz + 1);
+            } else {
+               xx = Math.max(1, xx - 1);
+               zz = Math.max(1, zz - 1);
+            }
+
+            changeX = cool;
+         }
+
+         this.generateCircle(SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.BONE), SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.FLESH), worldIn, worldIn.field_73012_v, posss, xx, zz, 1, 20000, 6);
+         int hx = xx - tic;
+         int hz = zz - tic;
+         this.generateCircle(SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.FLESH), Blocks.field_189880_di.func_176223_P(), worldIn, worldIn.field_73012_v, posss, hx, hz, 1, 20000, 6);
+         posss = posss.func_177981_b(1);
+      }
+
+      this.generateSphere(worldIn, posss, 3, 3, rand, false, 3, false, 2, 1, 5, SRPBlocks.ParasiteRubbleDense.func_176223_P().func_177226_a(BlockParasiteRubbleDense.VARIANT, BlockParasiteRubbleDense.EnumType.WALL), SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.BRICKS), Blocks.field_150350_a.func_176223_P(), missing);
+      posss = posss.func_177981_b(10);
+      if (rand.nextBoolean()) {
+         return true;
+      } else {
+         radius = 4;
+         theta = rand.nextDouble() * (double)2.0F * Math.PI;
+         posss = this.getCirclePoint(posss, radius, theta);
+         height = 7;
+         xx = 1;
+         zz = 1;
+         tic = 1;
+         cool = 1;
+         changeX = 0;
+         changeZ = 0;
+
+         for(int i = 0; i < height; ++i) {
+            --changeX;
+            --changeZ;
+            if (worldIn.field_73012_v.nextInt(2) == 0 && changeX <= 0) {
+               if (worldIn.field_73012_v.nextInt(2) == 0) {
+                  xx = Math.min(2, xx + 1);
+                  zz = Math.min(1, zz + 1);
+               } else {
+                  xx = Math.max(1, xx - 1);
+                  zz = Math.max(1, zz - 1);
+               }
+
+               changeX = cool;
+            }
+
+            this.generateCircle(SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.BONE), SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.FLESH), worldIn, worldIn.field_73012_v, posss, xx, zz, 1, 20000, 6);
+            int hx = xx - tic;
+            int hz = zz - tic;
+            this.generateCircle(SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.FLESH), Blocks.field_189880_di.func_176223_P(), worldIn, worldIn.field_73012_v, posss, hx, hz, 1, 20000, 6);
+            posss = posss.func_177981_b(1);
+         }
+
+         this.generateSphere(worldIn, posss, 3, 3, rand, false, 3, false, 2, 1, 5, SRPBlocks.ParasiteRubbleDense.func_176223_P().func_177226_a(BlockParasiteRubbleDense.VARIANT, BlockParasiteRubbleDense.EnumType.WALL), SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.BRICKS), Blocks.field_150350_a.func_176223_P(), missing);
+         return true;
       }
    }
 
@@ -233,74 +296,5 @@ public class WorldGenParasiteColonyBS1 extends WorldGenParasiteColonyBase {
       }
 
       return currentP;
-   }
-
-   private void addEntrance(World worldIn, BlockPos position, Random rand, IBlockState state) {
-      int chance = 1;
-
-      for(int i = 0; i <= 3; ++i) {
-         if (rand.nextInt(chance) == 0) {
-            BlockPos helper2 = this.getDirectionRoot(position, i, 5);
-            BlockPos root = helper2;
-
-            for(int door = 0; door < 5; ++door) {
-               worldIn.func_175656_a(this.getDirectionRoot(helper2.func_177981_b(door), i, 1), Blocks.field_150350_a.func_176223_P());
-               if (door == 4) {
-                  this.addVines(worldIn, this.getDirectionRoot(helper2.func_177981_b(door), i, 1), rand, rand.nextInt(4) + 2);
-               }
-
-               if (door == 4) {
-                  BlockPos atmd = this.getDirectionRoot(helper2.func_177981_b(door), i, 1);
-
-                  for(int o = 0; o < 2; ++o) {
-                     if (o == 0) {
-                        helper2 = this.getDirectionRoot(atmd, (i + 1) % 4, 1);
-                     } else {
-                        helper2 = this.getDirectionRoot(atmd, (i + 3) % 4, 1);
-                     }
-
-                     this.placeBlock(worldIn, helper2, state);
-                     this.addVines(worldIn, helper2.func_177977_b(), rand, rand.nextInt(4) + 2);
-                  }
-               }
-            }
-
-            for(int o = 0; o < 2; ++o) {
-               for(int times = 1; times <= 2; ++times) {
-                  if (o == 0) {
-                     helper2 = this.getDirectionRoot(root, (i + 1) % 4, times);
-                  } else {
-                     helper2 = this.getDirectionRoot(root, (i + 3) % 4, times);
-                  }
-
-                  if (times == 2) {
-                     helper2 = this.getDirectionRoot(helper2, i, 1);
-                     this.placeColumn(worldIn, helper2.func_177981_b(3), 3, rand, (double)0.0F, this.wall);
-                     helper2 = this.getDirectionRoot(helper2, i, 1);
-                     this.placeBlock(worldIn, helper2, state);
-
-                     for(int door = 0; door < 1; ++door) {
-                        if (o == 0) {
-                           helper2 = this.getDirectionRoot(root, (i + 1) % 4, 3);
-                        } else {
-                           helper2 = this.getDirectionRoot(root, (i + 3) % 4, 3);
-                        }
-
-                        this.placeBlock(worldIn, helper2, state);
-                        helper2 = this.getDirectionRoot(helper2, i, 1);
-                        this.placeBlock(worldIn, helper2, state);
-                     }
-                  } else {
-                     for(int door = 0; door < 4; ++door) {
-                        worldIn.func_175656_a(helper2.func_177981_b(door), Blocks.field_150350_a.func_176223_P());
-                     }
-                  }
-               }
-            }
-
-            chance += 2 + i;
-         }
-      }
-
    }
 }

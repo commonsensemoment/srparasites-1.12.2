@@ -1,15 +1,17 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfEnderman;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfEnderman;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderInfEnderman extends RenderLiving<EntityInfEnderman> {
+public class RenderInfEnderman extends RenderSRP<EntityInfEnderman> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/infenderman.png");
+   public static final ResourceLocation TEXTURE_1 = new ResourceLocation("srparasites:textures/entity/monster/infenderman1.png");
+   public static final ResourceLocation TEXTURE_ARIRAL = new ResourceLocation("srparasites:textures/entity/monster/infenderman_ariral.png");
 
    public RenderInfEnderman(RenderManager manager) {
       super(manager, new ModelInfEnderman(), 0.5F);
@@ -27,7 +29,11 @@ public class RenderInfEnderman extends RenderLiving<EntityInfEnderman> {
    }
 
    protected ResourceLocation getEntityTexture(EntityInfEnderman entity) {
-      return TEXTURE;
+      if (entity.isAriral()) {
+         return TEXTURE_ARIRAL;
+      } else {
+         return entity.getTextureVariant() == 1 ? TEXTURE_1 : TEXTURE;
+      }
    }
 
    protected void applyRotations(EntityInfEnderman entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {

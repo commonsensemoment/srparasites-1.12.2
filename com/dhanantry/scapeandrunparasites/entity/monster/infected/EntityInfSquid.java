@@ -1,10 +1,10 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.infected;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeNotGround;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanSwim;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPFeral;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
+import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
@@ -12,7 +12,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -28,13 +27,14 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateSwimmer;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-public class EntityInfSquid extends EntityPInfected implements EntityCanFly, EntityCutomAttack {
+public class EntityInfSquid extends EntityPInfected implements EntityCanSwim, EntityCutomAttack {
    protected static final DataParameter<Byte> VEX_FLAGS;
 
    public EntityInfSquid(World worldIn) {
@@ -57,7 +57,7 @@ public class EntityInfSquid extends EntityPInfected implements EntityCanFly, Ent
 
    protected void func_184651_r() {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
-      this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeNotGround(this, (double)4.0F, SRPConfig.primitiveFollow, 0.05, false, 0));
+      this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeNotGround(this, (double)3.0F, SRPConfig.primitiveFollow, 0.05, false, 0, 1));
       this.field_70714_bg.func_75776_a(6, new AIMoveRandom());
    }
 
@@ -79,12 +79,7 @@ public class EntityInfSquid extends EntityPInfected implements EntityCanFly, Ent
       if (!this.func_175446_cd()) {
          this.liquidLeap = 0;
          super.func_70636_d();
-         if (this.field_70171_ac) {
-            this.func_189654_d(true);
-         } else {
-            this.func_189654_d(false);
-         }
-
+         this.func_189654_d(this.field_70171_ac);
          this.liquidLeap = 0;
       }
    }
@@ -93,12 +88,16 @@ public class EntityInfSquid extends EntityPInfected implements EntityCanFly, Ent
       return this.field_70131_O * 0.8F;
    }
 
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfSquid.class);
+   protected SoundEvent func_184639_G() {
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.INFECTEDSQUID_GROWL;
    }
 
-   public EntityPFeral getFeral() {
-      return null;
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return SRPSounds.INFECTEDSQUID_HURT;
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.INFECTEDSQUID_DEATH;
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {
@@ -114,7 +113,7 @@ public class EntityInfSquid extends EntityPInfected implements EntityCanFly, Ent
    }
 
    public boolean func_70601_bi() {
-      return true;
+      return this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
    }
 
    public boolean func_70058_J() {
@@ -175,10 +174,6 @@ public class EntityInfSquid extends EntityPInfected implements EntityCanFly, Ent
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesLum(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfSquid.class);
    }
 
    private boolean getVexFlag(int mask) {

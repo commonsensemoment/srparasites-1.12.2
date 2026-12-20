@@ -776,7 +776,30 @@ public class ModelFerBear extends ModelSRP {
          this.jointUM1.field_78796_g = f2;
          this.jointUM2.field_78796_g = f2;
          this.jointUM3.field_78808_h = f2;
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 2.0F;
+            float GD = 0.6F;
+            this.swingZ(this.jointRAX, 0.2F * GS, 1.5F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRAY, 0.2F * GS, 1.0F * GD, 1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointLAX, 0.2F * GS, 1.5F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLAY, 0.2F * GS, 1.0F * GD, -1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointLL, 0.2F * GS, 1.5F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingY(this.jointRL, 0.2F * GS, 1.5F * GD, 1, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.4F * GS, 1, limbSwing, limbSwingAmount, 0.08F);
+         }
+
+         float f1 = MathHelper.func_76134_b(ageInTicks * 0.3F) * 0.0415F;
+         float f2 = -1.0F * MathHelper.func_76134_b(ageInTicks * 0.3F) * 0.0915F;
+         float f3 = MathHelper.func_76134_b(ageInTicks * 0.27955F) * 0.0262F;
+         float f4 = MathHelper.func_76134_b(ageInTicks * 0.35222F) * 0.0265F;
+         this.jointDM1.field_78796_g = f1;
+         this.jointDM2.field_78796_g = 0.3F + f1;
+         this.jointDM3.field_78796_g = f1;
+         this.jointUM1.field_78796_g = -0.2F + f2;
+         this.jointUM2.field_78796_g = -0.3F + f2;
+         this.jointUM3.field_78808_h = 0.4F + f2;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 3.0F;
             float GD = 0.4F;

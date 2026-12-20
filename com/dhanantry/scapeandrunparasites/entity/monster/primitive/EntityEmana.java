@@ -3,6 +3,7 @@ package com.dhanantry.scapeandrunparasites.entity.monster.primitive;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackProjectile;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPrimitive;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityEmanaAdapted;
@@ -17,7 +18,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -33,7 +33,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
@@ -41,7 +40,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class EntityEmana extends EntityPPrimitive implements EntityCanShoot {
+public class EntityEmana extends EntityPPrimitive implements EntityCanShoot, EntityCanFly {
    protected static final DataParameter<Byte> VEX_FLAGS;
    private int count;
 
@@ -56,6 +55,10 @@ public class EntityEmana extends EntityPPrimitive implements EntityCanShoot {
          this.field_70714_bg.func_75776_a(3, new EntityAIFlightLimits(this, SRPConfigMobs.emanaMaxY, true));
       }
 
+   }
+
+   protected boolean canRandomBlock() {
+      return false;
    }
 
    public int getParasiteIDRegister() {
@@ -155,10 +158,6 @@ public class EntityEmana extends EntityPPrimitive implements EntityCanShoot {
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesEmana(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityEmana.class);
    }
 
    private boolean getVexFlag(int mask) {

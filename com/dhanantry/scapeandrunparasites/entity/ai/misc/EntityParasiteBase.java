@@ -3,7 +3,9 @@ package com.dhanantry.scapeandrunparasites.entity.ai.misc;
 import com.dhanantry.scapeandrunparasites.block.IMetaName;
 import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
+import com.dhanantry.scapeandrunparasites.entity.EntityHitbox;
 import com.dhanantry.scapeandrunparasites.entity.EntityToxicCloud;
+import com.dhanantry.scapeandrunparasites.entity.IHitboxedEntity;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINearestAttackableTargetStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIParasiteFollow;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIWanderStatus;
@@ -15,14 +17,18 @@ import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolMeleeBase;
 import com.dhanantry.scapeandrunparasites.item.tool.WeaponToolRangeBase;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
+import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
-import com.google.common.base.Predicate;
+import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteBase;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.block.Block;
@@ -40,9 +46,11 @@ import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.entity.MultiPartEntityPart;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.item.EntityBoat;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.monster.EntityMob;
@@ -54,6 +62,7 @@ import net.minecraft.init.Items;
 import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemShield;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -84,36 +93,69 @@ import net.minecraftforge.fml.common.eventhandler.Event.Result;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public abstract class EntityParasiteBase extends EntityMob {
+public abstract class EntityParasiteBase extends EntityMob implements IHitboxedEntity {
+   protected int attackSpeedT;
    protected double killcount = (double)0.0F;
    protected boolean canD = true;
    private int waitInt;
    private boolean canWorkTask;
    private EntityParasiteBase owner;
    private EntityParasiteBase notOwner;
-   public boolean canChangeVariant = false;
+   public boolean canChangeVariant;
+   protected float scentHPMultiplier = 2.5F;
+   protected int foodRootNumber;
+   protected double foodRott;
+   public boolean disloNumberTwo = false;
+   public boolean disloNumberThree = false;
+   public boolean disloNumberFour = false;
+   public boolean disloNumberSix = false;
+   public boolean disloNumberSeven = false;
+   public boolean disloNumberEight = false;
+   public boolean disloNumberNine = false;
+   public int disloNumberEleven = 0;
+   public int disloNumberFifteen = 0;
+   public static final DataParameter<Boolean> DISLO15;
+   public int disloNumberSixteen = 0;
+   public float distanceWalkedOnStepModifiedDislo;
+   public int disloNumberSeventeen = 0;
+   public boolean disloNumberEighteen = false;
+   public int disloNumberNineteen = 0;
+   public double disloNumberNineteenValue = (double)0.0F;
+   public boolean disloNumberTwentyone = false;
+   public boolean disloNumberTwentytwo = false;
+   protected boolean geneMindam = true;
+   protected boolean geneDamcap = true;
+   protected boolean geneLookwall = true;
+   protected boolean geneSprinting = true;
+   protected boolean geneWaterleap = true;
+   protected boolean geneSpecialmove = true;
+   protected float genePoisonHealing = 2.5F;
+   protected float geneMobHealing = 3.0F;
+   protected float geneAttackSpeed = 0.5F;
    private static final DataParameter<Byte> SPECIAL;
    private static final DataParameter<Integer> SELFE;
    private static final DataParameter<Byte> SKIN;
    private static final DataParameter<Boolean> COLD_L;
-   protected int srpTicks;
+   public int srpTicks;
    protected int lastActiveTime;
    protected int timeSinceIgnited;
    protected int fuseTime = 40;
    protected byte canModRender = 0;
    protected int attackCooldown;
-   private byte madeRng = -1;
-   private boolean spawnedByColo;
+   protected byte madeRng = -1;
+   protected byte paraGeneration = 0;
+   public boolean spawnedByColo;
    protected byte type = 0;
-   protected int damageCap = 1;
+   public int damageCap = 1;
    protected float MiniDamage = 0.0F;
    protected float miniCap;
    protected boolean miniCapA = false;
    protected byte phaseCreated;
+   protected byte levelCreated;
    protected EntityAIJumping jumpT = new EntityAIJumping(this);
    protected EntityAIWait wait = new EntityAIWait();
-   protected EntityAIParasiteFollow folow = new EntityAIParasiteFollow(this, 1.3, (double)16.0F, (double)6.0F, true);
-   protected EntityAIWanderStatus aiWander = new EntityAIWanderStatus(this, (double)1.0F, 0.001F, true);
+   public EntityAIParasiteFollow folow = new EntityAIParasiteFollow(this, 1.3, (double)16.0F, (double)6.0F, true);
+   public EntityAIWanderStatus aiWander = new EntityAIWanderStatus(this, (double)1.0F, 120, 0.001F, true);
    protected int oneMindDeathValue;
    protected float foodSteal;
    private float aniticks;
@@ -124,6 +166,9 @@ public abstract class EntityParasiteBase extends EntityMob {
    public boolean canSpawnSpawn;
    protected int valueEvDeath;
    protected int liquidLeap;
+   protected float cothSpread;
+   private EntityLivingBase last;
+   public int targetNewCool;
    protected float blockH;
    protected int BGheight;
    protected int BGrange;
@@ -137,6 +182,8 @@ public abstract class EntityParasiteBase extends EntityMob {
    protected double jumpSpeed;
    protected int jumpR;
    protected boolean SkillLeapFlag;
+   public EntityHitbox[] hitboxes;
+   public float prevHitboxScale;
 
    public EntityParasiteBase(World worldIn) {
       super(worldIn);
@@ -155,74 +202,66 @@ public abstract class EntityParasiteBase extends EntityMob {
       this.SkillLeapFlag = false;
       this.canChangeVariant = false;
       this.oneMindDeathValue = 1;
+      this.foodRootNumber = 0;
+      this.foodRott = (double)0.0F;
+      this.attackSpeedT = 20;
       this.canSpawnSpawn = true;
       this.still = false;
       this.miniCap = SRPConfig.miniminiCap;
+      this.setScentHPMultiplier(2.5F);
    }
 
-   public void setCreatedPhase(byte in) {
-      this.phaseCreated = in;
+   public void setCreatedPhase(int in, int ud) {
+      this.phaseCreated = (byte)in;
+      this.levelCreated = (byte)ud;
+   }
+
+   public void setScentHPMultiplier(float scentHPMultiplier) {
+      this.scentHPMultiplier = scentHPMultiplier;
+   }
+
+   public float getScentHPMultiplier() {
+      return this.scentHPMultiplier;
+   }
+
+   public double scentHostHPCalculation() {
+      return this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111126_e() * (double)this.getScentHPMultiplier();
    }
 
    public abstract int getParasiteIDRegister();
 
-   public void applyBonuses(int colony, int node, byte phase) {
-      if (!this.spawnedByColo) {
-         this.phaseCreated = phase;
+   public int getAttackSpeed() {
+      return (int)((float)this.attackSpeedT * this.geneAttackSpeed);
+   }
+
+   public void applyBonuses(SRPSaveData sabe, World world) {
+      this.setCreatedPhase(sabe.getEvolutionPhase(world.field_73011_w.getDimension()), sabe.getDeveLevel());
+      int id = world.field_73011_w.getDimension();
+      this.applyGene(sabe.getGeneModi(id), sabe.getGeneModi2(id));
+      if (SRPConfigWorld.nodesActivated || SRPConfigWorld.coloniesActivated || SRPConfigSystems.useEvolution) {
+         this.phaseCreated = sabe.getEvolutionPhase(world.field_73011_w.getDimension());
          if (this.phaseCreated >= SRPConfigSystems.evolutionAssimilatedDehiding) {
             this.field_70715_bh.func_75776_a(5, new EntityAINearestAttackableTargetStatus(this, EntityVillager.class, true));
          }
 
          if (this.phaseCreated >= SRPConfigSystems.evolutionTotalKill) {
-            this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityLivingBase.class, 0, false, false, new Predicate<EntityLivingBase>() {
-               public boolean apply(@Nullable EntityLivingBase entity) {
-                  return !(entity instanceof EntityPlayer) && !ParasiteEventEntity.checkEntity(entity, SRPConfig.mobattackingBlackList, SRPConfig.mobattackingBlackListWhite);
-               }
-            }, SRPConfig.adaptedSneakPen, SRPConfig.adaptedInviPen));
+            this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityLivingBase.class, 0, false, false, (entity) -> !(entity instanceof EntityPlayer) && !ParasiteEventEntity.checkEntity(entity, SRPConfig.mobattackingBlackList, SRPConfig.mobattackingBlackListWhite), SRPConfig.adaptedSneakPen, SRPConfig.adaptedInviPen));
          }
 
-         this.setColonyBonus(colony);
-         this.setNodeBonus(node);
-         this.spawnedByColo = true;
       }
    }
 
-   protected void setColonyBonus(int totalColonyPoints) {
-      if (totalColonyPoints != 0) {
-         double bonus = (double)((float)totalColonyPoints / SRPConfigWorld.colonyExtraHealthPoint * SRPConfigWorld.colonyExtraHealthValue);
-         double currentV = this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b();
-         this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(currentV + currentV * bonus);
-         this.func_70606_j((float)this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b());
-         bonus = (double)((float)totalColonyPoints / SRPConfigWorld.colonyExtraArmorPoint * SRPConfigWorld.colonyExtraArmorValue);
-         currentV = this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111125_b();
-         this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111128_a(currentV + currentV * bonus);
-         bonus = (double)((float)totalColonyPoints / SRPConfigWorld.colonyExtraDamagePoint * SRPConfigWorld.colonyExtraDamageValue);
-         currentV = this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111125_b();
-         this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(currentV + currentV * bonus);
-         bonus = (double)((float)totalColonyPoints / SRPConfigWorld.colonyExtraKDResPoint * SRPConfigWorld.colonyExtraKDResValue);
-         currentV = this.func_110148_a(SharedMonsterAttributes.field_111266_c).func_111125_b();
-         this.func_110148_a(SharedMonsterAttributes.field_111266_c).func_111128_a(currentV + currentV * bonus);
-         bonus = (double)((float)totalColonyPoints / SRPConfigWorld.colonyDamageCapPoint * SRPConfigWorld.colonyDamageCapValue);
-         this.damageCap = (int)((double)this.damageCap + (double)this.damageCap * bonus);
-      }
-   }
-
-   protected void setNodeBonus(int totalPoints) {
-      if (totalPoints != 0) {
-         String[] here = new String[3];
-
-         for(String i : SRPConfigWorld.potionEffectForNodes) {
-            here = i.split(";");
-            int level = Integer.parseInt(here[0]);
-            if (totalPoints >= level) {
-               int amp = Integer.parseInt(here[2]);
-               Potion potion = Potion.func_180142_b(here[1]);
-               if (potion != null) {
-                  this.func_70690_d(new PotionEffect(potion, 7777, amp));
-               }
-            }
-         }
-
+   public void applyGene(boolean[] kool, float[] goon) {
+      if (SRPConfigSystems.generationUse) {
+         this.geneMindam = kool[0];
+         this.geneDamcap = kool[1];
+         this.geneLookwall = kool[2];
+         this.geneSprinting = kool[3];
+         this.geneWaterleap = kool[4];
+         this.geneSpecialmove = kool[5];
+         this.genePoisonHealing = goon[0];
+         this.geneMobHealing = goon[1];
+         this.geneAttackSpeed = goon[2];
       }
    }
 
@@ -232,6 +271,7 @@ public abstract class EntityParasiteBase extends EntityMob {
       this.field_70180_af.func_187214_a(SELFE, -1);
       this.field_70180_af.func_187214_a(SKIN, (byte)0);
       this.field_70180_af.func_187214_a(COLD_L, false);
+      this.field_70180_af.func_187214_a(DISLO15, false);
    }
 
    public void cannotDespawn(boolean in) {
@@ -264,31 +304,70 @@ public abstract class EntityParasiteBase extends EntityMob {
             super.func_70636_d();
          }
 
-         if (!this.field_70170_p.field_72995_K) {
-            int k = this.getParasiteStatus();
-            if (this.getAttackCooldownAni() != 0 || k == 1 || k == 2) {
-               if (this.getAttackCooldownAni() != 0) {
-                  int i = this.getAttackCooldownAni() - 1;
-                  this.setAttackCooldownAni(i);
+         if (this.hitboxes != null && this.hitboxes.length > 0) {
+            this.updateHitboxes();
+            this.resetHitboxes(this.func_70603_bj());
+         }
+
+         if (this.field_70170_p.field_72995_K) {
+            if (this.func_70644_a(SRPPotions.PARATE_E)) {
+               if (this.field_70170_p.field_73012_v.nextInt(3) != 0) {
+                  return;
                }
 
-               if (k == 1 || k == 2) {
-                  if (this.func_70638_az() != null) {
-                     if (!this.func_70638_az().func_70089_S()) {
-                        this.func_70624_b((EntityLivingBase)null);
-                        this.setParasiteStatus(0);
-                     }
-                  } else {
-                     this.setParasiteStatus(0);
-                     this.func_70624_b((EntityLivingBase)null);
-                  }
+               for(int i = 0; i <= 1; ++i) {
+                  this.spawnParticles(SRPEnumParticle.RHAPPY, 0, 0, 0);
                }
             }
 
-            if (this.srpTicks % 15 == 0 && this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() instanceof BlockLiquid && this.func_70638_az() != null) {
-               ++this.liquidLeap;
-               if (this.liquidLeap > 4) {
-                  this.liquidLeap = 4;
+            if (this.srpTicks > 20) {
+               this.srpTicks = 0;
+            }
+         } else {
+            if (this.targetNewCool >= 0) {
+               --this.targetNewCool;
+            }
+
+            EntityLivingBase tgt = this.func_70638_az();
+            if (tgt instanceof EntityPlayer && tgt.func_70644_a(SRPPotions.THE_SIGN_E)) {
+               super.func_70624_b((EntityLivingBase)null);
+               this.func_70604_c((EntityLivingBase)null);
+               this.func_130011_c((Entity)null);
+               this.func_70661_as().func_75499_g();
+            }
+
+            if (this.disloNumberEleven >= 0) {
+               --this.disloNumberEleven;
+            }
+
+            if (this.disloNumberFifteen >= 0) {
+               --this.disloNumberFifteen;
+               if (this.disloNumberFifteen <= 0) {
+                  this.field_70180_af.func_187227_b(DISLO15, false);
+               }
+            }
+
+            if (this.disloNumberSixteen >= 0) {
+               this.field_82151_R = -10.0F;
+               --this.disloNumberSixteen;
+               if (this.disloNumberSixteen <= 0) {
+                  this.field_82151_R = this.distanceWalkedOnStepModifiedDislo + 500.0F;
+               }
+            }
+
+            if (this.disloNumberSeventeen >= 0) {
+               --this.disloNumberSeventeen;
+            }
+
+            if (this.disloNumberNineteen >= 0) {
+               --this.disloNumberNineteen;
+            }
+
+            this.handleParasiteStatus();
+            if (this.srpTicks == 1) {
+               this.handleWater(true);
+               if (this.disloNumberNineteen > 0) {
+                  this.killcount += this.disloNumberNineteenValue;
                }
             }
 
@@ -327,6 +406,12 @@ public abstract class EntityParasiteBase extends EntityMob {
                         break;
                      case 8:
                         this.killcount += SRPConfigSystems.phaseKillCountPlusEight;
+                        break;
+                     case 9:
+                        this.killcount += SRPConfigSystems.phaseKillCountPlusNine;
+                        break;
+                     case 10:
+                        this.killcount += SRPConfigSystems.phaseKillCountPlusTen;
                   }
                } else if (this.field_70170_p.func_175659_aa() == EnumDifficulty.HARD && this.killcount >= (double)0.0F) {
                   this.killcount += SRPConfig.killcountplus;
@@ -335,30 +420,7 @@ public abstract class EntityParasiteBase extends EntityMob {
                this.placeNidus();
             }
 
-            if (this.liquidLeap >= 1) {
-               double h = 0.1;
-               double str = (double)0.5F;
-               this.func_70661_as().func_75499_g();
-               EntityLivingBase entitylivingbase = this.func_70638_az();
-               if (entitylivingbase != null) {
-                  Block bl = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
-                  if (!bl.func_176205_b(this.field_70170_p, this.func_180425_c())) {
-                     h = 0.3;
-                     str = (double)1.0F;
-                  }
-
-                  --this.liquidLeap;
-                  double dd0 = entitylivingbase.field_70165_t - this.field_70165_t;
-                  double dd1 = entitylivingbase.field_70161_v - this.field_70161_v;
-                  float f = MathHelper.func_76133_a(dd0 * dd0 + dd1 * dd1);
-                  this.field_70159_w += dd0 / (double)f * str * (double)0.8F + this.field_70159_w * (double)0.2F;
-                  this.field_70179_y += dd1 / (double)f * str * (double)0.8F + this.field_70179_y * (double)0.2F;
-                  this.field_70181_x = h;
-                  this.func_70671_ap().func_75650_a(entitylivingbase.field_70165_t, entitylivingbase.field_70163_u + (double)entitylivingbase.func_70047_e(), entitylivingbase.field_70161_v, 10.0F, 40.0F);
-               }
-            }
-         } else if (this.srpTicks > 20) {
-            this.srpTicks = 0;
+            this.handleWater(false);
          }
 
          if (this.field_70165_t == this.field_70169_q && this.field_70161_v == this.field_70166_s) {
@@ -386,47 +448,119 @@ public abstract class EntityParasiteBase extends EntityMob {
       }
    }
 
+   protected void handleWater(boolean check) {
+      if (check && this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() instanceof BlockLiquid && this.func_70638_az() != null) {
+         ++this.liquidLeap;
+         if (this.liquidLeap > 4) {
+            this.liquidLeap = 4;
+         }
+      }
+
+      if (this.liquidLeap >= 1) {
+         if (this.geneWaterleap) {
+            double h = 0.1;
+            double str = (double)0.5F;
+            this.func_70661_as().func_75499_g();
+            EntityLivingBase entitylivingbase = this.func_70638_az();
+            if (entitylivingbase != null) {
+               Block bl = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
+               if (!bl.func_176205_b(this.field_70170_p, this.func_180425_c())) {
+                  h = 0.3;
+                  str = (double)1.0F;
+               }
+
+               --this.liquidLeap;
+               double dd0 = entitylivingbase.field_70165_t - this.field_70165_t;
+               double dd1 = entitylivingbase.field_70161_v - this.field_70161_v;
+               float f = MathHelper.func_76133_a(dd0 * dd0 + dd1 * dd1);
+               this.field_70159_w += dd0 / (double)f * str * (double)0.8F + this.field_70159_w * (double)0.2F;
+               this.field_70179_y += dd1 / (double)f * str * (double)0.8F + this.field_70179_y * (double)0.2F;
+               this.field_70181_x = h;
+               this.lookAt(entitylivingbase);
+            }
+         } else {
+            --this.liquidLeap;
+         }
+      }
+
+   }
+
+   protected void handleParasiteStatus() {
+      int k = this.getParasiteStatus();
+      if (this.getAttackCooldownAni() != 0 || k == 1 || k == 2) {
+         if (this.getAttackCooldownAni() != 0) {
+            int i = this.getAttackCooldownAni() - 1;
+            this.setAttackCooldownAni(i);
+         }
+
+         if (k == 1 || k == 2) {
+            if (this.func_70638_az() != null) {
+               if (!this.func_70638_az().func_70089_S()) {
+                  this.func_70624_b((EntityLivingBase)null);
+                  this.setParasiteStatus(0);
+               } else if (this.srpTicks == 10 && this.field_70146_Z.nextInt(10) == 0) {
+                  double follo = this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111126_e();
+                  if (this.func_70068_e(this.func_70638_az()) > follo * follo) {
+                     this.func_70624_b((EntityLivingBase)null);
+                     this.setParasiteStatus(0);
+                  }
+               }
+            } else {
+               this.setParasiteStatus(0);
+               this.func_70624_b((EntityLivingBase)null);
+            }
+         }
+      }
+
+   }
+
    protected void fearPlayer(EntityLivingBase player) {
    }
 
-   protected void placeNidus() {
-      if (!SRPConfigSystems.useEvolution || this.phaseCreated > 0) {
-         if (this.field_70170_p.field_73012_v.nextInt(350) == 0 && this.type >= 11) {
-            if (!(this.killcount < (double)10.0F)) {
-               AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g(SRPConfig.nexussivFollow);
-               List<EntityParasiteBase> moblist = this.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb);
-               int collec = 0;
+   public boolean checkPositionWander(double x, double y, double z) {
+      return true;
+   }
 
-               for(EntityParasiteBase mob : moblist) {
-                  int idP = mob.getParasiteIDRegister();
-                  if (idP == 73 || idP == 77 || idP == 78 || idP == 79) {
-                     return;
+   protected void placeNidus() {
+      if (SRPConfigSystems.evolutionNests >= this.getPhaseCreated() || SRPConfigSystems.deveNestsUse >= this.getLevelCreated()) {
+         if (!SRPConfigSystems.useEvolution || this.phaseCreated > 0) {
+            if (this.field_70170_p.field_73012_v.nextInt(350) == 0 && this.type >= 11) {
+               if (!(this.killcount < (double)10.0F)) {
+                  AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g(SRPConfig.nexussivFollow);
+                  List<EntityParasiteBase> moblist = this.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb);
+                  int collec = 0;
+
+                  for(EntityParasiteBase mob : moblist) {
+                     int idP = mob.getParasiteIDRegister();
+                     if (idP == 73 || idP == 77 || idP == 78 || idP == 79) {
+                        return;
+                     }
+
+                     collec += (int)mob.getKillC();
                   }
 
-                  collec = (int)((double)collec + mob.getKillC());
-               }
-
-               if (collec >= SRPConfig.reinforcerNidusStart) {
-                  double d0 = (double)((float)this.field_70165_t + this.field_70170_p.field_73012_v.nextFloat());
-                  double d1 = (double)((float)this.field_70163_u + this.field_70170_p.field_73012_v.nextFloat());
-                  double d2 = (double)((float)this.field_70161_v + this.field_70170_p.field_73012_v.nextFloat());
-                  double d3 = d0 - this.field_70165_t;
-                  double d4 = d1 - this.field_70163_u;
-                  double d5 = d2 - this.field_70161_v;
-                  double d6 = (double)MathHelper.func_76133_a(d3 * d3 + d4 * d4 + d5 * d5);
-                  d3 /= d6;
-                  d4 /= d6;
-                  d5 /= d6;
-                  double d7 = (double)0.5F / (d6 / (double)4.0F + 0.1);
-                  d7 *= (double)(this.field_70170_p.field_73012_v.nextFloat() * this.field_70170_p.field_73012_v.nextFloat() + 0.3F);
-                  d3 *= d7;
-                  d4 = d4 * d7 * (double)2.0F;
-                  d5 *= d7;
-                  EntityGore bomb = new EntityGore(this.field_70170_p);
-                  bomb.setType((byte)11);
-                  bomb.func_82149_j(this);
-                  bomb.setMotion(d3, d4, d5, 0.1, (double)0.5F);
-                  this.field_70170_p.func_72838_d(bomb);
+                  if (collec >= SRPConfig.reinforcerNidusStart) {
+                     double d0 = (double)((float)this.field_70165_t + this.field_70170_p.field_73012_v.nextFloat());
+                     double d1 = (double)((float)this.field_70163_u + this.field_70170_p.field_73012_v.nextFloat());
+                     double d2 = (double)((float)this.field_70161_v + this.field_70170_p.field_73012_v.nextFloat());
+                     double d3 = d0 - this.field_70165_t;
+                     double d4 = d1 - this.field_70163_u;
+                     double d5 = d2 - this.field_70161_v;
+                     double d6 = (double)MathHelper.func_76133_a(d3 * d3 + d4 * d4 + d5 * d5);
+                     d3 /= d6;
+                     d4 /= d6;
+                     d5 /= d6;
+                     double d7 = (double)0.5F / (d6 / (double)4.0F + 0.1);
+                     d7 *= (double)(this.field_70170_p.field_73012_v.nextFloat() * this.field_70170_p.field_73012_v.nextFloat() + 0.3F);
+                     d3 *= d7;
+                     d4 = d4 * d7 * (double)2.0F;
+                     d5 *= d7;
+                     EntityGore bomb = new EntityGore(this.field_70170_p);
+                     bomb.setType((byte)11);
+                     bomb.func_82149_j(this);
+                     bomb.setMotion(d3, d4, d5, 0.1, (double)0.5F);
+                     this.field_70170_p.func_72838_d(bomb);
+                  }
                }
             }
          }
@@ -435,6 +569,25 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    public void setDodFatherID(int in) {
       this.dodFatherID = in;
+   }
+
+   public boolean getGeneMod(int id) {
+      switch (id) {
+         case 0:
+            return this.geneMindam;
+         case 1:
+            return this.geneDamcap;
+         case 2:
+            return this.geneLookwall;
+         case 3:
+            return this.geneSprinting;
+         case 4:
+            return this.geneWaterleap;
+         case 5:
+            return this.geneSpecialmove;
+         default:
+            return false;
+      }
    }
 
    protected void func_70619_bc() {
@@ -450,7 +603,7 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       if (this.field_70170_p.field_72995_K) {
          return false;
       } else {
@@ -462,162 +615,224 @@ public abstract class EntityParasiteBase extends EntityMob {
             }
          }
 
-         if (source == DamageSource.field_76380_i) {
+         if (source == DamageSource.field_76376_m && this.func_70644_a(MobEffects.field_76436_u) && amount == 1.0F) {
+            this.func_70691_i(1.0F * this.genePoisonHealing);
+            return false;
+         } else if (this.disloNumberTwentyone && !this.func_70027_ad() && source != DamageSource.field_76380_i) {
+            return super.func_70097_a(source, 0.0F);
+         } else if (source == DamageSource.field_76380_i) {
             return super.func_70097_a(source, amount);
          } else {
             if (source == DamageSource.field_76368_d) {
                this.skillBreakBlocks();
             }
 
-            if (source.func_76364_f() != null && source.func_76364_f() instanceof EntityPlayer && ((EntityPlayer)source.func_76346_g()).func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b() instanceof WeaponToolMeleeBase) {
-               super.func_70097_a(source, amount);
+            if (this.disloNumberSeven && this.field_70146_Z.nextInt(5) == 0) {
+               this.particleStatus((byte)8);
             }
 
-            if (source == DamageSource.field_76372_a || source == DamageSource.field_76370_b) {
-               if (this.field_70178_ae) {
-                  return false;
+            if (this.disloNumberEight && this.field_70146_Z.nextInt(5) == 0) {
+               this.particleStatus((byte)11);
+            }
+
+            if (this.disloNumberNine && this.field_70146_Z.nextInt(5) == 0) {
+               this.particleStatus((byte)13);
+            }
+
+            if (this.field_70146_Z.nextDouble() < 0.1 && this.func_110143_aJ() > 0.0F) {
+               this.attackEntityFromEffects(1, 1);
+            }
+
+            if (source.func_76364_f() != null && source.func_76364_f() instanceof EntityPlayer) {
+               EntityPlayer playerIn = (EntityPlayer)source.func_76364_f();
+               if (this.disloNumberSix) {
+                  SRPSaveData data = SRPSaveData.get(this.field_70170_p, 32);
+                  int count = data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 6);
+                  if (count >= 1) {
+                     playerIn.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77972_a(count, playerIn);
+                     playerIn.func_184582_a(EntityEquipmentSlot.OFFHAND).func_77972_a(count, playerIn);
+                  } else {
+                     this.disloNumberSix = false;
+                  }
                }
 
+               if (playerIn.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b() instanceof WeaponToolMeleeBase) {
+                  return super.func_70097_a(source, amount);
+               }
+            }
+
+            if (source != DamageSource.field_76372_a && source != DamageSource.field_76370_b) {
+               if (this.notOwner != null) {
+                  if (this.notOwner.func_70089_S()) {
+                     PotionEffect pivot = this.func_70660_b(SRPPotions.PIVOT_E);
+                     if (pivot != null) {
+                        float redirected = (float)(pivot.func_76458_c() + 1) * SRPConfigSystems.pivotDamageRHost;
+                        redirected = Math.min(redirected, 0.95F);
+                        float remaining = 1.0F - redirected;
+                        this.notOwner.func_70097_a(source, amount * redirected);
+                        return super.func_70097_a(source, amount * remaining);
+                     }
+
+                     this.func_184589_d(SRPPotions.PIVOT_E);
+                     this.notOwner = null;
+                  } else {
+                     this.notOwner = null;
+                  }
+               }
+
+               boolean flagWeak = SRPConfig.parasiteWeakToMobs.length > 0 || SRPConfig.parasiteWeakToItems.length > 0 || SRPConfig.parasiteWeakToElse.length > 0;
+               boolean flagCap = this.damageCap > 1 && this.geneDamcap;
+               String damageName = "";
+               byte naniDesu = 0;
+               if (flagWeak || flagCap) {
+                  if (source.func_76364_f() instanceof EntityPlayer) {
+                     damageName = ((EntityPlayer)Objects.requireNonNull(source.func_76346_g())).func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b().getRegistryName().toString();
+                     naniDesu = 1;
+                  } else if (source.func_76364_f() instanceof EntityLivingBase) {
+                     damageName = EntityList.func_191301_a(source.func_76364_f()).toString();
+                     naniDesu = 2;
+                  } else {
+                     damageName = source.field_76373_n;
+                     naniDesu = 3;
+                  }
+               }
+
+               if (flagWeak) {
+                  switch (naniDesu) {
+                     case 1:
+                        for(int i = 0; i < SRPConfig.parasiteWeakToItems.length; ++i) {
+                           if (SRPConfig.parasiteWeakToItems[i] != null) {
+                              String[] here = SRPConfig.parasiteWeakToItems[i].split(";");
+                              if (here[0].equals(damageName)) {
+                                 amount *= Float.parseFloat(here[1]);
+                              }
+                           }
+                        }
+                        break;
+                     case 2:
+                        for(int i = 0; i < SRPConfig.parasiteWeakToMobs.length; ++i) {
+                           if (SRPConfig.parasiteWeakToMobs[i] != null) {
+                              String[] here = SRPConfig.parasiteWeakToMobs[i].split(";");
+                              if (here[0].equals(damageName)) {
+                                 amount *= Float.parseFloat(here[1]);
+                              }
+                           }
+                        }
+                        break;
+                     case 3:
+                        for(int i = 0; i < SRPConfig.parasiteWeakToElse.length; ++i) {
+                           if (SRPConfig.parasiteWeakToElse[i] != null) {
+                              String[] here = SRPConfig.parasiteWeakToElse[i].split(";");
+                              if (here[0].equals(damageName)) {
+                                 amount *= Float.parseFloat(here[1]);
+                              }
+                           }
+                        }
+                  }
+               }
+
+               if (flagCap) {
+                  switch (naniDesu) {
+                     case 1:
+                        if (ParasiteEventEntity.checkName(damageName, SRPConfig.damageCapBlackListItem, SRPConfig.damageCapBlackListWhite)) {
+                           return super.func_70097_a(source, amount);
+                        }
+                        break;
+                     case 2:
+                        if (ParasiteEventEntity.checkName(damageName, SRPConfig.damageCapBlackListMob, SRPConfig.damageCapBlackListWhite)) {
+                           return super.func_70097_a(source, amount);
+                        }
+                        break;
+                     case 3:
+                        if (ParasiteEventEntity.checkName(damageName, SRPConfig.damageCapBlackListElse, SRPConfig.damageCapBlackListWhite)) {
+                           return super.func_70097_a(source, amount);
+                        }
+                  }
+
+                  float damage = this.func_110138_aP() / (float)this.damageCap + this.func_110138_aP() % (float)this.damageCap * 0.5F;
+                  if (amount >= damage) {
+                     source.func_76348_h();
+                     if (!this.func_70644_a(SRPPotions.RAGE_E)) {
+                        this.func_70690_d(new PotionEffect(SRPPotions.RAGE_E, 200, 1, false, false));
+                     }
+
+                     if (this.field_70146_Z.nextDouble() < 0.3 && this.func_110143_aJ() > 0.0F) {
+                        this.attackEntityFromEffects(1, 1);
+                        this.attackEntityFromCap(1);
+                     }
+                  }
+
+                  return super.func_70097_a(source, Math.min(amount, damage));
+               } else {
+                  return super.func_70097_a(source, amount);
+               }
+            } else if (!this.field_70178_ae) {
                if (this.field_70146_Z.nextInt(5) == 0 && !this.func_70644_a(SRPPotions.RAGE_E)) {
                   this.func_70690_d(new PotionEffect(SRPPotions.RAGE_E, 200, 1, false, false));
                }
 
-               super.func_70097_a(source, this.getSkin() == 120 ? amount * (SRPConfig.firemultyplier - SRPConfig.firemultyplier / 2.0F) : amount * SRPConfig.firemultyplier);
-            }
-
-            if (this.notOwner != null) {
-               if (this.notOwner.func_70089_S()) {
-                  if (this.func_70644_a(SRPPotions.PIVOT_E)) {
-                     this.notOwner.func_70097_a(source, amount * (float)(this.func_70660_b(SRPPotions.PIVOT_E).func_76458_c() + 1) * SRPConfigSystems.pivotDamageRHost);
-                     return super.func_70097_a(source, amount * SRPConfigSystems.pivotDamageRNotHost);
-                  }
-
-                  this.func_184589_d(SRPPotions.PIVOT_E);
-                  this.notOwner = null;
-               } else {
-                  this.notOwner = null;
-               }
-            }
-
-            boolean flagWeak = SRPConfig.parasiteWeakToMobs.length > 0 || SRPConfig.parasiteWeakToItems.length > 0 || SRPConfig.parasiteWeakToElse.length > 0;
-            boolean flagCap = this.damageCap > 1;
-            String damageName = "";
-            byte naniDesu = 0;
-            if (flagWeak || flagCap) {
-               if (source.func_76364_f() instanceof EntityPlayer) {
-                  damageName = ((EntityPlayer)source.func_76346_g()).func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b().getRegistryName().toString();
-                  naniDesu = 1;
-               } else if (source.func_76364_f() instanceof EntityLivingBase) {
-                  damageName = EntityList.func_191301_a(source.func_76364_f()).toString();
-                  naniDesu = 2;
-               } else {
-                  damageName = source.field_76373_n;
-                  naniDesu = 3;
-               }
-            }
-
-            if (flagWeak) {
-               switch (naniDesu) {
-                  case 1:
-                     for(int i = 0; i < SRPConfig.parasiteWeakToItems.length; ++i) {
-                        if (SRPConfig.parasiteWeakToItems[i] != null) {
-                           String[] here = SRPConfig.parasiteWeakToItems[i].split(";");
-                           if (here[0].equals(damageName)) {
-                              amount *= Float.parseFloat(here[1]);
-                           }
-                        }
-                     }
-                     break;
-                  case 2:
-                     for(int i = 0; i < SRPConfig.parasiteWeakToMobs.length; ++i) {
-                        if (SRPConfig.parasiteWeakToMobs[i] != null) {
-                           String[] here = SRPConfig.parasiteWeakToMobs[i].split(";");
-                           if (here[0].equals(damageName)) {
-                              amount *= Float.parseFloat(here[1]);
-                           }
-                        }
-                     }
-                     break;
-                  case 3:
-                     for(int i = 0; i < SRPConfig.parasiteWeakToElse.length; ++i) {
-                        if (SRPConfig.parasiteWeakToElse[i] != null) {
-                           String[] here = SRPConfig.parasiteWeakToElse[i].split(";");
-                           if (here[0].equals(damageName)) {
-                              amount *= Float.parseFloat(here[1]);
-                           }
-                        }
-                     }
-               }
-            }
-
-            if (flagCap) {
-               switch (naniDesu) {
-                  case 1:
-                     if (ParasiteEventEntity.checkName(damageName, SRPConfig.damageCapBlackListItem, SRPConfig.damageCapBlackListWhite)) {
-                        return super.func_70097_a(source, amount);
-                     }
-                     break;
-                  case 2:
-                     if (ParasiteEventEntity.checkName(damageName, SRPConfig.damageCapBlackListMob, SRPConfig.damageCapBlackListWhite)) {
-                        return super.func_70097_a(source, amount);
-                     }
-                     break;
-                  case 3:
-                     if (ParasiteEventEntity.checkName(damageName, SRPConfig.damageCapBlackListElse, SRPConfig.damageCapBlackListWhite)) {
-                        return super.func_70097_a(source, amount);
-                     }
-               }
-
-               float damage = this.func_110138_aP() / (float)this.damageCap + this.func_110138_aP() % (float)this.damageCap * 0.5F;
-               if (amount >= damage) {
-                  source.func_76348_h();
-                  if (!this.func_70644_a(SRPPotions.RAGE_E)) {
-                     this.func_70690_d(new PotionEffect(SRPPotions.RAGE_E, 200, 1, false, false));
-                  }
-               }
-
-               return super.func_70097_a(source, Math.min(amount, damage));
+               return super.func_70097_a(source, this.getSkin() == 120 ? amount * (SRPConfig.firemultyplier - SRPConfig.firemultyplier / 2.0F) : amount * SRPConfig.firemultyplier);
             } else {
-               if (SRPConfigSystems.useOneMind && source.func_76364_f() instanceof EntityLivingBase && this.func_70638_az() == source.func_76364_f()) {
-                  ParasiteEventEntity.alertOthers(this, this.func_70638_az(), this.field_70170_p, 3);
-               }
-
-               return super.func_70097_a(source, amount);
+               return false;
             }
          }
       }
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   protected void attackEntityFromEffects(int range, int count) {
+   }
+
+   protected void attackEntityFromCap(int go) {
+   }
+
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (this.field_70170_p.field_72995_K) {
          return false;
       } else {
          this.canBeStored = 55;
          boolean green = entityIn instanceof EntityLivingBase;
          if (green) {
-            this.attackEntityAsMobMinimum((EntityLivingBase)entityIn);
+            this.attackEntityAsMobMinimum((EntityLivingBase)entityIn, this.MiniDamage);
          }
 
          boolean flag = super.func_70652_k(entityIn);
-         if (flag) {
+         if (flag && green) {
             if (this.getSkin() == 120) {
                SRPPotions.applyStackPotion(MobEffects.field_76421_d, (EntityLivingBase)entityIn, 100, 1);
             }
 
-            if (green) {
-               this.setAttackCooldownAni(100);
-               if (SRPConfigSystems.useOneMind) {
-                  ParasiteEventEntity.alertOthers(this, (EntityLivingBase)entityIn, this.field_70170_p, 3);
+            this.setAttackCooldownAni(100);
+            if (this.disloNumberSix && entityIn instanceof EntityPlayer) {
+               EntityPlayer playerIn = (EntityPlayer)entityIn;
+               SRPSaveData data = SRPSaveData.get(this.field_70170_p, 33);
+               int count = data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 6);
+               if (count >= 1) {
+                  for(ItemStack itemstack : playerIn.field_71071_by.field_70460_b) {
+                     itemstack.func_77972_a(count, playerIn);
+                  }
+               } else {
+                  this.disloNumberSix = false;
                }
             }
+
+            if (this.field_70146_Z.nextDouble() < (double)this.cothSpread) {
+               EntityLivingBase target = (EntityLivingBase)entityIn;
+               if (!target.func_70644_a(SRPPotions.COTH_E) && !target.func_70644_a(SRPPotions.EPEL_E)) {
+                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
+               }
+            }
+
+            this.attackEntityAsMobFood(entityIn, true, this.foodRootNumber, this.foodRott);
          }
 
          return flag;
       }
    }
 
-   public boolean attackEntityAsMobMinimum(EntityLivingBase target) {
-      if (this.MiniDamage == 0.0F) {
+   public boolean attackEntityAsMobMinimum(EntityLivingBase target, float MinimumDamage) {
+      if (MinimumDamage <= 0.0F) {
+         return false;
+      } else if (!this.geneMindam) {
          return false;
       } else {
          float f1 = target.func_110143_aJ();
@@ -632,12 +847,12 @@ public abstract class EntityParasiteBase extends EntityMob {
                ItemStack itemstack1 = entityplayer.func_184587_cr() ? entityplayer.func_184607_cu() : ItemStack.field_190927_a;
                if (itemstack1.func_77973_b() instanceof ItemShield && entityplayer.func_184585_cz() && !entityplayer.func_184811_cZ().func_185141_a(itemstack1.func_77973_b())) {
                   float f12 = 0.25F + (float)EnchantmentHelper.func_185293_e(this) * 0.05F;
-                  if (this.field_70146_Z.nextFloat() < f12 && this.type >= 31) {
+                  if (this.field_70146_Z.nextFloat() < f12 && this.type >= 31 || this.disloNumberSeventeen > 0) {
                      entityplayer.func_184811_cZ().func_185145_a(itemstack1.func_77973_b(), 100);
                      this.field_70170_p.func_72960_a(entityplayer, (byte)30);
                   }
 
-                  this.func_184590_k(this.MiniDamage);
+                  this.func_184590_k(MinimumDamage);
                   return true;
                }
             }
@@ -645,16 +860,16 @@ public abstract class EntityParasiteBase extends EntityMob {
             DamageSource s = DamageSource.func_76358_a(this);
             float damage = 0.0F;
             if (target.func_70644_a(SRPPotions.VIRA_E)) {
-               damage = this.MiniDamage * (float)(target.func_70660_b(SRPPotions.VIRA_E).func_76458_c() + 1);
+               damage = MinimumDamage * (float)(target.func_70660_b(SRPPotions.VIRA_E).func_76458_c() + 1);
             }
 
-            damage += this.MiniDamage;
+            damage += MinimumDamage;
 
             try {
                if (target.func_110142_aN() != null && s != null) {
                   target.func_110142_aN().func_94547_a(s, f1, damage);
                }
-            } catch (Exception var11) {
+            } catch (Exception var12) {
             }
 
             if (target.func_110139_bj() > 0.0F) {
@@ -702,6 +917,58 @@ public abstract class EntityParasiteBase extends EntityMob {
       }
    }
 
+   public void func_70604_c(@Nullable EntityLivingBase livingBase) {
+      if (livingBase instanceof EntityPlayer && livingBase.func_70644_a(SRPPotions.THE_SIGN_E)) {
+         super.func_70604_c((EntityLivingBase)null);
+      } else {
+         super.func_70604_c(livingBase);
+      }
+   }
+
+   public boolean attackEntityAsMobFood(Entity target, boolean hit, int foodnumber, double foodchance) {
+      if (this.disloNumberSeventeen > 0) {
+         foodnumber = 1;
+         foodchance = (double)1.0F;
+      }
+
+      if (this.field_70146_Z.nextDouble() >= foodchance && hit) {
+         return false;
+      } else if (!(target instanceof EntityPlayer)) {
+         return false;
+      } else if (foodnumber <= 0) {
+         return false;
+      } else {
+         EntityPlayer player = (EntityPlayer)target;
+         if (player.field_71075_bZ.field_75098_d) {
+            return false;
+         } else {
+            for(int i = 0; i < player.field_71071_by.field_70462_a.size(); ++i) {
+               if (((ItemStack)player.field_71071_by.field_70462_a.get(i)).func_77973_b() instanceof ItemFood) {
+                  int amm = this.field_70146_Z.nextInt(foodnumber) + 1;
+                  ((ItemStack)player.field_71071_by.field_70462_a.get(i)).func_190918_g(amm);
+                  ItemStack stack = new ItemStack(SRPItems.infected_drop, amm);
+                  EntityItem entityitem = new EntityItem(this.field_70170_p, target.field_70165_t, target.field_70163_u, target.field_70161_v, stack);
+                  entityitem.func_174869_p();
+                  this.field_70170_p.func_72838_d(entityitem);
+                  return true;
+               }
+            }
+
+            if (player.func_184582_a(EntityEquipmentSlot.OFFHAND).func_77973_b() instanceof ItemFood) {
+               int amm = this.field_70146_Z.nextInt(foodnumber) + 1;
+               player.func_184582_a(EntityEquipmentSlot.OFFHAND).func_190918_g(amm);
+               ItemStack stack = new ItemStack(SRPItems.infected_drop, amm);
+               EntityItem entityitem = new EntityItem(this.field_70170_p, target.field_70165_t, target.field_70163_u, target.field_70161_v, stack);
+               entityitem.func_174869_p();
+               this.field_70170_p.func_72838_d(entityitem);
+               return true;
+            } else {
+               return false;
+            }
+         }
+      }
+   }
+
    public void func_70074_a(EntityLivingBase entityLivingIn) {
       if (!this.field_70170_p.field_72995_K) {
          if (this.killcount >= (double)0.0F) {
@@ -715,9 +982,16 @@ public abstract class EntityParasiteBase extends EntityMob {
          if (SRPConfigSystems.useEvolution) {
             if (this.func_70644_a(SRPPotions.PIVOT_E)) {
                int amp = this.func_70660_b(SRPPotions.PIVOT_E).func_76458_c();
-               SRPSaveData.get(this.field_70170_p).setTotalKills(this.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueKill * SRPConfigSystems.pivotPointMultiplier * (amp + 1), true, this.field_70170_p, true);
+               SRPSaveData.get(this.field_70170_p, 35).setTotalKills(this.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueKill * SRPConfigSystems.pivotPointMultiplier * (amp + 1), true, this.field_70170_p, true, 17);
             } else {
-               SRPSaveData.get(this.field_70170_p).setTotalKills(this.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueKill, true, this.field_70170_p, true);
+               SRPSaveData.get(this.field_70170_p, 34).setTotalKills(this.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueKill, true, this.field_70170_p, true, 16);
+            }
+         }
+
+         if (SRPConfigWorld.originActivated) {
+            ParasiteEventWorld.setOriginInHealth(this.field_70170_p, this.func_180425_c(), (int)((double)entityLivingIn.func_110138_aP() * SRPConfigWorld.originKillMultiplier), true);
+            if (SRPConfigWorld.originTriggerKill > this.field_70170_p.field_73012_v.nextDouble()) {
+               ParasiteEventWorld.placeOriginInWorld(this.field_70170_p, new BlockPos(this.field_70165_t, this.field_70163_u, this.field_70161_v), SRPConfigWorld.originHealth, SRPConfigWorld.originRadius);
             }
          }
 
@@ -725,14 +999,33 @@ public abstract class EntityParasiteBase extends EntityMob {
             ParasiteEventEntity.convertEntity(entityLivingIn, entityLivingIn.getEntityData(), true, SRPConfigSystems.COTHVictimParasite);
          }
 
-         this.func_70690_d(new PotionEffect(MobEffects.field_76428_l, 80, 0, false, false));
+         if (this.func_70644_a(SRPPotions.PARATE_E)) {
+            int bonuss = this.func_70660_b(SRPPotions.PARATE_E).func_76458_c() + 1;
+            if (entityLivingIn.func_110148_a(SharedMonsterAttributes.field_111267_a) != null) {
+               this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b() + entityLivingIn.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b() * SRPConfigSystems.parateMuch * (double)bonuss);
+            }
+
+            if (entityLivingIn.func_110148_a(SharedMonsterAttributes.field_188791_g) != null) {
+               this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111128_a(this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111125_b() + entityLivingIn.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111125_b() * SRPConfigSystems.parateMuch * (double)bonuss);
+            }
+
+            if (entityLivingIn.func_110148_a(SharedMonsterAttributes.field_111264_e) != null) {
+               this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111125_b() + entityLivingIn.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111125_b() * SRPConfigSystems.parateMuch * (double)bonuss);
+            }
+         }
+
+         this.func_70691_i(entityLivingIn.func_110143_aJ() * this.geneMobHealing);
          this.setWait(10);
       }
    }
 
    public boolean func_70687_e(PotionEffect potioneffectIn) {
-      Potion potion = potioneffectIn.func_188419_a();
-      return potion != MobEffects.field_76436_u && potion != SRPPotions.COTH_E && potion != SRPPotions.VIRA_E && potion != SRPPotions.CORRO_E && potion != SRPPotions.DLER_E ? super.func_70687_e(potioneffectIn) : false;
+      if (this.disloNumberEleven > 0 && potioneffectIn.func_188419_a().func_76398_f()) {
+         return false;
+      } else {
+         Potion potion = potioneffectIn.func_188419_a();
+         return potion != SRPPotions.COTH_E && potion != SRPPotions.VIRA_E && potion != SRPPotions.CORRO_E && potion != SRPPotions.DLER_E ? super.func_70687_e(potioneffectIn) : false;
+      }
    }
 
    protected boolean func_184228_n(Entity entityIn) {
@@ -770,7 +1063,7 @@ public abstract class EntityParasiteBase extends EntityMob {
    }
 
    protected boolean func_184645_a(EntityPlayer player, EnumHand hand) {
-      if (!this.field_70170_p.field_72995_K) {
+      if (hand == EnumHand.MAIN_HAND && !this.field_70170_p.field_72995_K) {
          Item wea = player.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b();
          if (wea == SRPItems.itemEvolve) {
             this.killcount += (double)1.0E9F;
@@ -781,13 +1074,46 @@ public abstract class EntityParasiteBase extends EntityMob {
             this.func_70645_a(DamageSource.field_76377_j);
             this.func_70106_y();
          } else if (wea == SRPItems.itemVariant) {
-            this.canChangeVariant = true;
-            this.func_180482_a(this.field_70170_p.func_175649_E(new BlockPos(this)), (IEntityLivingData)null);
-            this.canChangeVariant = false;
+            this.cycleManualVariant();
+         }
+
+         return super.func_184645_a(player, hand);
+      } else {
+         return super.func_184645_a(player, hand);
+      }
+   }
+
+   public void func_70624_b(@Nullable EntityLivingBase entitylivingbaseIn) {
+      if (entitylivingbaseIn instanceof EntityPlayer && entitylivingbaseIn.func_70644_a(SRPPotions.THE_SIGN_E)) {
+         super.func_70624_b((EntityLivingBase)null);
+      } else if (this.targetNewCool <= 0 || entitylivingbaseIn == null) {
+         super.func_70624_b(entitylivingbaseIn);
+         if (entitylivingbaseIn != null && entitylivingbaseIn != this.last) {
+            this.doLast(entitylivingbaseIn);
+            this.last = entitylivingbaseIn;
+         }
+
+      }
+   }
+
+   public void setAttackTarget(@Nullable EntityLivingBase entitylivingbaseIn, int negative) {
+      this.func_70624_b(entitylivingbaseIn);
+      this.targetNewCool = negative;
+   }
+
+   protected void doLast(EntityLivingBase entitylivingbaseIn) {
+      if (entitylivingbaseIn != null) {
+         SRPWorldData data = SRPWorldData.get(this.field_70170_p);
+         if (data != null) {
+            if (data.nearestInfectionPosition(false, this.func_180425_c()) != null) {
+               entitylivingbaseIn.func_70690_d(new PotionEffect(SRPPotions.SPOT_E, 1200, 0, false, false));
+               if (SRPConfigSystems.useOneMind) {
+                  ParasiteEventEntity.alertOthers(this, entitylivingbaseIn, this.field_70170_p, 7);
+               }
+
+            }
          }
       }
-
-      return super.func_184645_a(player, hand);
    }
 
    public int canBeStored() {
@@ -838,18 +1164,6 @@ public abstract class EntityParasiteBase extends EntityMob {
       this.notOwner = in;
    }
 
-   public EntityParasiteBase getRooter() {
-      if (this.notOwner != null) {
-         if (this.notOwner.func_70089_S()) {
-            return this.notOwner;
-         }
-
-         this.SetRooter((EntityParasiteBase)null);
-      }
-
-      return null;
-   }
-
    public byte getParasiteStatus() {
       return (Byte)this.field_70180_af.func_187225_a(SPECIAL);
    }
@@ -874,26 +1188,45 @@ public abstract class EntityParasiteBase extends EntityMob {
       return this.phaseCreated;
    }
 
+   public byte getLevelCreated() {
+      return this.levelCreated;
+   }
+
    public int getSkin() {
       return ((Byte)this.field_70180_af.func_187225_a(SKIN)).intValue();
+   }
+
+   public int getMaxManualVariants() {
+      return 10;
+   }
+
+   public void cycleManualVariant() {
+      this.canChangeVariant = true;
+      int next = this.getSkin() + 1;
+      if (next >= this.getMaxManualVariants()) {
+         next = 0;
+      }
+
+      this.setSkin(next);
+      this.canChangeVariant = false;
    }
 
    public boolean getColdL() {
       return (Boolean)this.field_70180_af.func_187225_a(COLD_L);
    }
 
+   public boolean getDislo15() {
+      return (Boolean)this.field_70180_af.func_187225_a(DISLO15);
+   }
+
+   public void setDislo15(boolean in) {
+      this.field_70180_af.func_187227_b(DISLO15, in);
+   }
+
    public void setSkin(int texture) {
-      if (this.getSkin() == 120) {
-         if (!this.canChangeVariant) {
-            return;
-         }
-
-         if (this.field_70146_Z.nextInt(3) == 0) {
-            return;
-         }
+      if (this.getSkin() != 120 || this.canChangeVariant) {
+         this.field_70180_af.func_187227_b(SKIN, (byte)texture);
       }
-
-      this.field_70180_af.func_187227_b(SKIN, (byte)texture);
    }
 
    public int getCCDeathValue() {
@@ -920,14 +1253,25 @@ public abstract class EntityParasiteBase extends EntityMob {
       return this.type;
    }
 
+   public void func_70642_aH() {
+      if (!(Boolean)this.field_70180_af.func_187225_a(DISLO15)) {
+         super.func_70642_aH();
+      }
+   }
+
    public void func_70645_a(DamageSource cause) {
       super.func_70645_a(cause);
       if (!this.field_70170_p.field_72995_K) {
+         if (this.onDeathDislo(cause)) {
+            return;
+         }
+
          this.spawnCyst();
          ParasiteEventEntity.spawnBeckon(this.field_70170_p, cause, this);
          ParasiteEventEntity.leaveScent(this.field_70170_p, cause, this);
+         ParasiteEventWorld.setOriginInHealth(this.field_70170_p, this.func_180425_c(), (int)(-((double)this.func_110138_aP() * SRPConfigWorld.originParasiteDeath)), true);
          if (SRPConfigSystems.useEvolution && !this.func_70644_a(SRPPotions.DEBAR_E)) {
-            SRPSaveData.get(this.field_70170_p).setTotalKills(this.field_70170_p.field_73011_w.getDimension(), -this.valueEvDeath, true, this.field_70170_p, false);
+            SRPSaveData.get(this.field_70170_p, 39).setTotalKills(this.field_70170_p.field_73011_w.getDimension(), -this.valueEvDeath, true, this.field_70170_p, false, 18);
          }
 
          if (cause.func_76346_g() != null && cause.func_76346_g() instanceof EntityPlayer) {
@@ -937,13 +1281,79 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    }
 
-   private void checkWeapon(EntityPlayer playerIn) {
-      if (SRPConfigSystems.useScent) {
-         Item ga = playerIn.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b();
-         if ((ga instanceof WeaponToolMeleeBase || ga instanceof WeaponToolRangeBase) && this.field_70146_Z.nextInt(10) == 0) {
-            playerIn.func_70690_d(new PotionEffect(SRPPotions.PREY_E, 600, 0, false, false));
+   protected boolean onDeathDislo(DamageSource cause) {
+      ParasiteEventWorld.setDisloWorldPhase(this.field_70170_p, SRPAttributes.EVENTPARADEATH, SRPConfigSystems.chanceEventParaDeath, 0, (BlockPos)null);
+      SRPSaveData data = SRPSaveData.get(this.field_70170_p, 38);
+      if (this.disloNumberTwo) {
+         int count = data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 2);
+         if (count >= 1 && cause.func_76346_g() instanceof EntityLivingBase) {
+            count = (int)((float)count + this.func_110138_aP());
+            int furaa = data.getCurrentCodeDuration(this.field_70170_p.field_73011_w.getDimension(), 2);
+            SRPPotions.applyStackPotion(SRPPotions.JUGG_E, (EntityLivingBase)cause.func_76346_g(), furaa * 20 + 50, 1);
+            data.setCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 2, count, furaa, (World)null, false, 0);
+         }
+      }
+
+      if (this.disloNumberSeven) {
+         int count = data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 7);
+         if (count >= 1) {
+            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)7.0F);
+
+            for(EntityParasiteBase mob : this.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb)) {
+               mob.func_70691_i((float)count);
+            }
+
+            this.func_184185_a(SRPSounds.RATHOL_BOOM, 0.2F, 0.7F);
+            this.particleStatus((byte)7);
+         }
+      }
+
+      if (this.disloNumberEight) {
+         int count = data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 8);
+         if (count >= 1) {
+            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)7.0F);
+
+            for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
+               if (!(mob instanceof EntityParasiteBase)) {
+                  mob.func_70097_a(DamageSource.func_76358_a(this), (float)count);
+               }
+            }
          }
 
+         this.func_184185_a(SRPSounds.RATHOL_BOOM, 0.2F, 0.7F);
+         this.particleStatus((byte)7);
+      }
+
+      if (this.disloNumberNine) {
+         int count = data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 9);
+         if (count >= 1) {
+            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)7.0F);
+
+            for(EntityPlayer mob : this.field_70170_p.func_72872_a(EntityPlayer.class, axisalignedbb)) {
+               mob.func_71020_j((float)count);
+            }
+         }
+
+         this.func_184185_a(SRPSounds.RATHOL_BOOM, 0.2F, 0.7F);
+         this.particleStatus((byte)7);
+      }
+
+      if (this.disloNumberEighteen && data.getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 18) >= 1) {
+         this.field_70728_aV = 0;
+      }
+
+      return false;
+   }
+
+   private void checkWeapon(EntityPlayer playerIn) {
+      if (SRPConfigSystems.useScent) {
+         if (this.getLevelCreated() >= SRPConfigSystems.deveScentUse) {
+            Item ga = playerIn.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b();
+            if ((ga instanceof WeaponToolMeleeBase || ga instanceof WeaponToolRangeBase) && this.field_70146_Z.nextInt(10) == 0) {
+               playerIn.func_70690_d(new PotionEffect(SRPPotions.PREY_E, 600, 0, false, false));
+            }
+
+         }
       }
    }
 
@@ -974,7 +1384,7 @@ public abstract class EntityParasiteBase extends EntityMob {
       if (this.field_70725_aQ == 20) {
          if (!this.field_70170_p.field_72995_K && (this.func_70684_aJ() || this.field_70718_bc > 0 && this.func_146066_aG() && this.field_70170_p.func_82736_K().func_82766_b("doMobLoot")) && !this.func_70644_a(SRPPotions.DEBAR_E)) {
             if (SRPConfigSystems.useEvolution) {
-               if (SRPSaveData.get(this.field_70170_p).getEvolutionPhase(this.field_70170_p.field_73011_w.getDimension()) < SRPConfigSystems.evolutionPArasitesWithoutXP) {
+               if (SRPSaveData.get(this.field_70170_p, 37).getEvolutionPhase(this.field_70170_p.field_73011_w.getDimension()) < SRPConfigSystems.evolutionPArasitesWithoutXP) {
                   int i = this.func_70693_a(this.field_70717_bb);
                   i = ForgeEventFactory.getExperienceDrop(this, this.field_70717_bb, i);
 
@@ -1051,7 +1461,7 @@ public abstract class EntityParasiteBase extends EntityMob {
          this.field_70729_aU = true;
          this.func_70106_y();
          EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-         entityareaeffectcloud.setRadius(this.field_70130_N, this.field_70131_O);
+         entityareaeffectcloud.setRadius(this.field_70130_N * 1.5F, 0.5F);
          entityareaeffectcloud.setWaitTime(10);
          entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
          entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
@@ -1071,19 +1481,19 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    public boolean func_70601_bi() {
       if (SRPConfigSystems.useEvolution) {
-         if (this.phaseCreated >= SRPConfigSystems.evolutionSpawningIgnoreSunlight) {
+         if (this.phaseCreated >= SRPConfigSystems.evolutionSpawningIgnoreSunlight || this.phaseCreated == -1 && SRPConfigSystems.phaseLightlessMinusOne) {
             IBlockState iblockstate = this.field_70170_p.func_180495_p((new BlockPos(this)).func_177977_b());
-            return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_72820_D();
+            return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
          } else {
             IBlockState iblockstate = this.field_70170_p.func_180495_p((new BlockPos(this)).func_177977_b());
-            return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelOne() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_72820_D();
+            return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelOne() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
          }
       } else if (SRPConfig.ignoreL) {
          IBlockState iblockstate = this.field_70170_p.func_180495_p((new BlockPos(this)).func_177977_b());
-         return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_72820_D();
+         return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
       } else {
          IBlockState iblockstate = this.field_70170_p.func_180495_p((new BlockPos(this)).func_177977_b());
-         return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelOne() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_72820_D();
+         return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelOne() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
       }
    }
 
@@ -1124,6 +1534,13 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    }
 
+   public void reduceIdleChance(int chance, int amount) {
+      if (this.field_70146_Z.nextInt(chance) == 0) {
+         this.field_70708_bq -= amount;
+      }
+
+   }
+
    protected void storeBefDes() {
       if (this.dodFatherID != 0) {
          Entity dod = this.field_70170_p.func_73045_a(this.dodFatherID);
@@ -1135,7 +1552,7 @@ public abstract class EntityParasiteBase extends EntityMob {
    }
 
    protected boolean isValidLightLevelOne() {
-      if (this.field_70170_p.func_180494_b(this.func_180425_c()) instanceof BiomeParasite) {
+      if (this.field_70170_p.func_180494_b(this.func_180425_c()) instanceof BiomeParasiteBase) {
          return this.isValidLightLevelTwo();
       } else {
          BlockPos blockpos = new BlockPos(this.field_70165_t, this.func_174813_aQ().field_72338_b, this.field_70161_v);
@@ -1165,14 +1582,29 @@ public abstract class EntityParasiteBase extends EntityMob {
       }
    }
 
+   public void lookAt(Entity in) {
+      this.lookAt(in.field_70165_t, in.field_70163_u, in.field_70161_v);
+   }
+
+   public void lookAt(double x, double y, double z) {
+      double dx = x - this.field_70165_t;
+      double dy = y - (this.field_70163_u + (double)this.func_70047_e());
+      double dz = z - this.field_70161_v;
+      double yaw = Math.atan2(dz, dx) * (180D / Math.PI) - (double)90.0F;
+      double distance = Math.sqrt(dx * dx + dz * dz);
+      double pitch = -Math.atan2(dy, distance) * (180D / Math.PI);
+      this.field_70177_z = (float)yaw;
+      this.field_70125_A = (float)pitch;
+   }
+
    private boolean isInParasiteBiome() {
-      return this.field_70146_Z.nextInt(8) == 0 && this.field_70170_p.func_180494_b(this.func_180425_c()) instanceof BiomeParasite;
+      return this.field_70146_Z.nextInt(8) == 0 && this.field_70170_p.func_180494_b(this.func_180425_c()) instanceof BiomeParasiteBase;
    }
 
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
       IEntityLivingData floo = super.func_180482_a(difficulty, livingdata);
-      if (SRPConfigSystems.useEvolution) {
-         this.phaseCreated = SRPSaveData.get(this.field_70170_p).getEvolutionPhase(this.field_70170_p.field_73011_w.getDimension());
+      if (SRPConfigSystems.useEvolution && !this.field_70170_p.field_72995_K) {
+         this.phaseCreated = SRPSaveData.get(this.field_70170_p, 36).getEvolutionPhase(this.field_70170_p.field_73011_w.getDimension());
          if (this.phaseCreated >= SRPConfigSystems.evolutionParasiteStatIncrease) {
             this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b() * (double)(1.0F + SRPConfigSystems.evolutionParasiteStatIncreaseValue));
             this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111128_a(this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111125_b() * (double)(1.0F + SRPConfigSystems.evolutionParasiteStatIncreaseValue));
@@ -1185,8 +1617,11 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    protected boolean applyColdBiome() {
       Biome c = this.field_70170_p.func_180494_b(this.func_180425_c());
-      boolean flag = this.field_70146_Z.nextInt(1) == 0 && this.canChangeVariant;
-      if (!(c.func_180626_a(this.func_180425_c()) < 0.15F) && !c.func_150559_j() && !flag) {
+      if (c == null) {
+         return false;
+      } else if (this.isBiomeBlacklistedForFrozen(c)) {
+         return false;
+      } else if (!(c.func_180626_a(this.func_180425_c()) <= (float)SRPConfigWorld.frozenVariantTempThreshold) && !c.func_150559_j() && !this.canChangeVariant) {
          return false;
       } else {
          this.setSkin(120);
@@ -1197,14 +1632,49 @@ public abstract class EntityParasiteBase extends EntityMob {
       }
    }
 
+   private boolean isBiomeBlacklistedForFrozen(Biome biome) {
+      if (biome != null && biome.getRegistryName() != null) {
+         String biomeKey = biome.getRegistryName().toString();
+
+         for(String raw : SRPConfigWorld.frozenVariantBiomeBlacklist) {
+            if (raw != null && !raw.isEmpty() && biomeKey.equalsIgnoreCase(raw.trim())) {
+               return true;
+            }
+         }
+
+         return false;
+      } else {
+         return false;
+      }
+   }
+
    public void func_70014_b(NBTTagCompound compound) {
       super.func_70014_b(compound);
+      compound.func_74757_a("dsltwo", this.disloNumberTwo);
+      compound.func_74757_a("dslthree", this.disloNumberThree);
+      compound.func_74757_a("dslfour", this.disloNumberFour);
+      compound.func_74757_a("dslsix", this.disloNumberSix);
+      compound.func_74757_a("dslseven", this.disloNumberSeven);
+      compound.func_74757_a("dsleight", this.disloNumberEight);
+      compound.func_74757_a("dslnine", this.disloNumberNine);
+      compound.func_74768_a("dsleleven", this.disloNumberEleven);
+      compound.func_74768_a("dslfifteen", this.disloNumberFifteen);
+      compound.func_74757_a("dslfifteenb", (Boolean)this.field_70180_af.func_187225_a(DISLO15));
+      compound.func_74768_a("dslsixteen", this.disloNumberSixteen);
+      compound.func_74768_a("dslseventeen", this.disloNumberSeventeen);
+      compound.func_74757_a("dsleighteen", this.disloNumberEighteen);
+      compound.func_74768_a("dslnineteen", this.disloNumberNineteen);
+      compound.func_74780_a("dslnineteenv", this.disloNumberNineteenValue);
+      compound.func_74757_a("dsltyone", this.disloNumberTwentyone);
+      compound.func_74757_a("dsltytwo", this.disloNumberTwentytwo);
       compound.func_74768_a("parasitetype", this.getSkin());
       compound.func_74757_a("parasitedespawn", this.func_70692_ba());
       compound.func_74776_a("parasitekills", (float)this.getKillC());
       compound.func_74757_a("parasitecolob", this.getApplyColonyB());
       compound.func_74757_a("parasitecoldl", (Boolean)this.field_70180_af.func_187225_a(COLD_L));
       compound.func_74774_a("phasecreat", this.phaseCreated);
+      compound.func_74774_a("levelcreat", this.levelCreated);
+      compound.func_74774_a("paragener", this.paraGeneration);
       NBTTagList allResS = new NBTTagList();
       NBTTagList allResI = new NBTTagList();
       if (this.inbBlockName.size() == this.inbBlockNumber.size()) {
@@ -1226,6 +1696,74 @@ public abstract class EntityParasiteBase extends EntityMob {
 
    public void func_70037_a(NBTTagCompound compound) {
       super.func_70037_a(compound);
+      if (compound.func_150297_b("dsltwo", 99)) {
+         this.disloNumberTwo = compound.func_74767_n("dsltwo");
+      }
+
+      if (compound.func_150297_b("dslthree", 99)) {
+         this.disloNumberThree = compound.func_74767_n("dslthree");
+      }
+
+      if (compound.func_150297_b("dslfour", 99)) {
+         this.disloNumberFour = compound.func_74767_n("dslfour");
+      }
+
+      if (compound.func_150297_b("dslsix", 99)) {
+         this.disloNumberSix = compound.func_74767_n("dslsix");
+      }
+
+      if (compound.func_150297_b("dslseven", 99)) {
+         this.disloNumberSeven = compound.func_74767_n("dslseven");
+      }
+
+      if (compound.func_150297_b("dsleight", 99)) {
+         this.disloNumberEight = compound.func_74767_n("dsleight");
+      }
+
+      if (compound.func_150297_b("dslnine", 99)) {
+         this.disloNumberNine = compound.func_74767_n("dslnine");
+      }
+
+      if (compound.func_150297_b("dsleleven", 99)) {
+         this.disloNumberEleven = compound.func_74762_e("dsleleven");
+      }
+
+      if (compound.func_150297_b("dslfifteen", 99)) {
+         this.disloNumberFifteen = compound.func_74762_e("dslfifteen");
+      }
+
+      if (compound.func_150297_b("dslfifteenb", 99)) {
+         this.field_70180_af.func_187227_b(DISLO15, compound.func_74767_n("dslfifteenb"));
+      }
+
+      if (compound.func_150297_b("dslsixteen", 99)) {
+         this.disloNumberSixteen = compound.func_74762_e("dslsixteen");
+      }
+
+      if (compound.func_150297_b("dslseventeen", 99)) {
+         this.disloNumberSeventeen = compound.func_74762_e("dslseventeen");
+      }
+
+      if (compound.func_150297_b("dsleighteen", 99)) {
+         this.disloNumberEighteen = compound.func_74767_n("dsleighteen");
+      }
+
+      if (compound.func_150297_b("dslnineteen", 99)) {
+         this.disloNumberNineteen = compound.func_74762_e("dslnineteen");
+      }
+
+      if (compound.func_150297_b("dslnineteenv", 99)) {
+         this.disloNumberNineteenValue = compound.func_74769_h("dslnineteenv");
+      }
+
+      if (compound.func_150297_b("dsltyone", 99)) {
+         this.disloNumberTwentyone = compound.func_74767_n("dsltyone");
+      }
+
+      if (compound.func_150297_b("dsltytwo", 99)) {
+         this.disloNumberTwentytwo = compound.func_74767_n("dsltytwo");
+      }
+
       if (compound.func_150297_b("parasitetype", 99)) {
          this.setSkin(compound.func_74762_e("parasitetype"));
       }
@@ -1248,6 +1786,14 @@ public abstract class EntityParasiteBase extends EntityMob {
 
       if (compound.func_150297_b("phasecreat", 99)) {
          this.phaseCreated = compound.func_74771_c("phasecreat");
+      }
+
+      if (compound.func_150297_b("levelcreat", 99)) {
+         this.levelCreated = compound.func_74771_c("levelcreat");
+      }
+
+      if (compound.func_150297_b("paragener", 99)) {
+         this.paraGeneration = compound.func_74771_c("paragener");
       }
 
       if (compound.func_74764_b("srpinvblocksname")) {
@@ -1327,6 +1873,15 @@ public abstract class EntityParasiteBase extends EntityMob {
          case 37:
          case 38:
          case 39:
+         case 41:
+         case 42:
+         case 44:
+         case 45:
+         case 46:
+         case 47:
+         case 48:
+         case 49:
+         case 50:
          default:
             super.func_70103_a(id);
             break;
@@ -1352,14 +1907,34 @@ public abstract class EntityParasiteBase extends EntityMob {
             break;
          case 40:
             this.madeRng = 0;
-         case 41:
-         case 42:
             break;
          case 43:
             int iddd = Block.func_176210_f(this.field_70170_p.func_180495_p((new BlockPos(this.field_70165_t, this.field_70163_u, this.field_70161_v)).func_177977_b()));
 
             for(int i = 0; i <= 10; ++i) {
                this.field_70170_p.func_175688_a(EnumParticleTypes.BLOCK_CRACK, this.field_70165_t + (double)(this.field_70146_Z.nextFloat() * this.field_70130_N * 2.0F) - (double)this.field_70130_N, this.field_70163_u, this.field_70161_v + (double)(this.field_70146_Z.nextFloat() * this.field_70130_N * 2.0F) - (double)this.field_70130_N, this.field_70146_Z.nextGaussian() * 0.02, this.field_70146_Z.nextGaussian() * 0.02, this.field_70146_Z.nextGaussian() * 0.02, new int[]{iddd});
+            }
+            break;
+         case 51:
+            for(int i = 0; i <= 60; ++i) {
+               if (i % 4 == 0) {
+                  this.spawnParticles(SRPEnumParticle.GCLOUD, 150, 0, 0);
+               }
+
+               if (i % 5 == 0) {
+                  this.spawnParticles(SRPEnumParticle.GSPLASH, 2, -1, -1);
+               }
+            }
+            break;
+         case 52:
+            for(int i = 0; i <= 80; ++i) {
+               if (i % 3 == 0) {
+                  this.spawnParticles(SRPEnumParticle.GCLOUD, 200, 200, 0);
+               }
+
+               if (i % 5 == 0) {
+                  this.spawnParticles(SRPEnumParticle.GSPLASH, 3, -1, -1);
+               }
             }
       }
 
@@ -1453,6 +2028,11 @@ public abstract class EntityParasiteBase extends EntityMob {
       d4 = Math.min(d4, 0.6) * (Math.random() * (double)2.0F - (double)1.0F);
       d5 = Math.min(d5, 0.2) * (Math.random() * (double)2.0F - (double)1.0F);
       ParticleSpawner.spawnParticle(particleType, this.field_70165_t + (double)(this.field_70146_Z.nextFloat() * this.field_70130_N * 2.0F) - (double)this.field_70130_N, this.field_70163_u + (double)0.5F + (double)(this.field_70146_Z.nextFloat() * this.field_70131_O), this.field_70161_v + (double)(this.field_70146_Z.nextFloat() * this.field_70130_N * 2.0F) - (double)this.field_70130_N, d3, d4, d5, r, g, b);
+   }
+
+   @SideOnly(Side.CLIENT)
+   public void spawnParticles(EnumParticleTypes particleType, double d0, double d1, double d2, double d3, double d4, double d5) {
+      this.field_70170_p.func_175688_a(particleType, d0, d1, d2, d3, d4, d5, new int[0]);
    }
 
    @SideOnly(Side.CLIENT)
@@ -1558,8 +2138,8 @@ public abstract class EntityParasiteBase extends EntityMob {
                   }
                }
 
-               for(int k2 = -1 * this.BGrange; k2 <= 1 * this.BGrange; ++k2) {
-                  for(int l2 = -1 * this.BGrange; l2 <= 1 * this.BGrange; ++l2) {
+               for(int k2 = -1 * this.BGrange; k2 <= this.BGrange; ++k2) {
+                  for(int l2 = -1 * this.BGrange; l2 <= this.BGrange; ++l2) {
                      for(int j = 1 + offsetT; j <= this.BGheight + offsetT; ++j) {
                         double i3 = l1 + (double)k2;
                         double k = (double)(i1 + j);
@@ -1568,7 +2148,7 @@ public abstract class EntityParasiteBase extends EntityMob {
                         IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
                         Block block = iblockstate.func_177230_c();
                         float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
-                        if (bHard <= this.getBlockH() && bHard > 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != SRPBlocks.dodN && !(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && iblockstate.func_185904_a() != Material.field_151567_E) {
+                        if (bHard <= this.getBlockH() && bHard >= 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != SRPBlocks.dodN && !(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && iblockstate.func_185904_a() != Material.field_151567_E) {
                            String name = block.getRegistryName().toString();
                            if (!this.blockException(name) && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this, blockpos, iblockstate)) {
                               if (!SRPConfig.cystActive) {
@@ -1731,7 +2311,61 @@ public abstract class EntityParasiteBase extends EntityMob {
       }
    }
 
+   public boolean func_70965_a(MultiPartEntityPart dragonPart, DamageSource source, float damage) {
+      return damage > 0.0F;
+   }
+
+   public EntityParasiteBase getParent() {
+      return this;
+   }
+
+   public void updateHitboxes() {
+      for(EntityHitbox hb : this.hitboxes) {
+         if (hb != null) {
+            hb.func_70071_h_();
+         }
+      }
+
+   }
+
+   public void resetHitboxes(float scale) {
+      if (scale > this.prevHitboxScale) {
+         this.prevHitboxScale = scale;
+
+         for(EntityHitbox hb : this.hitboxes) {
+            if (hb != null) {
+               hb.resize(scale);
+            }
+         }
+      }
+
+   }
+
+   private void clearHitboxes() {
+      for(Entity hb : this.hitboxes) {
+         if (hb != null) {
+            hb.func_70106_y();
+            this.field_70170_p.func_72973_f(hb);
+         }
+      }
+
+   }
+
+   public void func_70106_y() {
+      if (this.hitboxes != null) {
+         this.clearHitboxes();
+      }
+
+      super.func_70106_y();
+   }
+
+   @Nonnull
+   public World func_82194_d() {
+      return this.field_70170_p;
+   }
+
    static {
+      DISLO15 = EntityDataManager.func_187226_a(EntityParasiteBase.class, DataSerializers.field_187198_h);
       SPECIAL = EntityDataManager.func_187226_a(EntityParasiteBase.class, DataSerializers.field_187191_a);
       SELFE = EntityDataManager.func_187226_a(EntityParasiteBase.class, DataSerializers.field_187192_b);
       SKIN = EntityDataManager.func_187226_a(EntityParasiteBase.class, DataSerializers.field_187191_a);
@@ -1751,7 +2385,7 @@ public abstract class EntityParasiteBase extends EntityMob {
       }
    }
 
-   public class EntityAIJumping extends EntityAIBase {
+   public static class EntityAIJumping extends EntityAIBase {
       private final EntityLiving parent;
       private int secs;
 

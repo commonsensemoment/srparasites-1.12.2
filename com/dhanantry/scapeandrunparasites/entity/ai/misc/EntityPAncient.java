@@ -8,7 +8,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.google.common.base.Predicate;
 import javax.annotation.Nullable;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -45,6 +44,7 @@ public abstract class EntityPAncient extends EntityPMalleable {
       this.regen = SRPConfig.ancientRegen * SRPConfig.globalHealthMultiplier;
       this.oneMindDeathValue = SRPConfig.ancientOneMindDeathV;
       this.valueEvDeath = SRPConfig.ancientLoosingEPValue;
+      this.setScentHPMultiplier(0.25F);
    }
 
    protected void fearPlayer(EntityLivingBase player) {
@@ -65,24 +65,6 @@ public abstract class EntityPAncient extends EntityPMalleable {
       } catch (Exception var3) {
       }
 
-   }
-
-   public boolean func_70652_k(Entity entityIn) {
-      boolean flag = super.func_70652_k(entityIn);
-      if (flag && entityIn instanceof EntityLivingBase && this.field_70146_Z.nextDouble() < (double)1.0F) {
-         EntityLivingBase target = (EntityLivingBase)entityIn;
-         if (!target.func_70644_a(SRPPotions.COTH_E)) {
-            if (target.func_70644_a(SRPPotions.EPEL_E)) {
-               if (this.field_70146_Z.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-               }
-            } else {
-               target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-            }
-         }
-      }
-
-      return flag;
    }
 
    public void func_180430_e(float distance, float damageMultiplier) {

@@ -8,12 +8,18 @@ import net.minecraft.util.ResourceLocation;
 
 public class RenderHostII extends RenderMalleable<EntityHostII> {
    public static final ResourceLocation TEXTUREM = new ResourceLocation("srparasites:textures/entity/monster/hostii.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
 
    public RenderHostII(RenderManager manager) {
       super(manager, new ModelHostII(), 0.0F);
    }
 
    protected ResourceLocation getEntityTexture(EntityHostII entity) {
-      return TEXTUREM;
+      switch (entity.getSkin()) {
+         case 120:
+            return TEXTURE_FROZEN;
+         default:
+            return TEXTUREM;
+      }
    }
 }

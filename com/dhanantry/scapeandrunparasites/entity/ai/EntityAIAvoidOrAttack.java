@@ -1,19 +1,23 @@
 package com.dhanantry.scapeandrunparasites.entity.ai;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import net.minecraft.entity.ai.EntityAIBase;
-import net.minecraft.init.MobEffects;
 import net.minecraft.util.math.AxisAlignedBB;
 
 public class EntityAIAvoidOrAttack extends EntityAIBase {
    private final EntityParasiteBase parent;
    private int tickss;
    private float light;
+   private int rangexz;
+   private int rangey;
 
-   public EntityAIAvoidOrAttack(EntityParasiteBase in, float lightR) {
+   public EntityAIAvoidOrAttack(EntityParasiteBase in, float lightR, int xz, int y) {
       this.parent = in;
       this.tickss = 20;
       this.light = lightR;
+      this.rangexz = xz;
+      this.rangey = y;
       this.parent.setWorkTask(false);
    }
 
@@ -28,13 +32,12 @@ public class EntityAIAvoidOrAttack extends EntityAIBase {
    }
 
    public void func_75246_d() {
-      float f = this.parent.func_70013_c();
-      if (this.parent.func_70644_a(MobEffects.field_76439_r) && this.parent.getParasiteType() < 16) {
+      if (this.parent.func_70644_a(SRPPotions.RAGE_E)) {
          this.parent.setWorkTask(true);
       } else {
-         if (f >= this.light) {
+         if (this.parent.func_70013_c() >= this.light) {
             boolean flag = true;
-            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.parent.field_70165_t, this.parent.field_70163_u, this.parent.field_70161_v, this.parent.field_70165_t + (double)1.0F, this.parent.field_70163_u + (double)1.0F, this.parent.field_70161_v + (double)1.0F)).func_72314_b((double)10.0F, (double)2.0F, (double)10.0F);
+            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.parent.field_70165_t, this.parent.field_70163_u, this.parent.field_70161_v, this.parent.field_70165_t + (double)1.0F, this.parent.field_70163_u + (double)1.0F, this.parent.field_70161_v + (double)1.0F)).func_72314_b((double)this.rangexz, (double)this.rangey, (double)this.rangexz);
 
             for(EntityParasiteBase mob : this.parent.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb)) {
                if (mob != this.parent && this.parent.func_70685_l(mob) && mob.func_70089_S()) {

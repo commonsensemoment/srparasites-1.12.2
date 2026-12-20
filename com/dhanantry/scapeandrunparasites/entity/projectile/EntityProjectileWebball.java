@@ -1,22 +1,24 @@
 package com.dhanantry.scapeandrunparasites.entity.projectile;
 
 import com.dhanantry.scapeandrunparasites.block.BlockWebBase;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
-import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import java.util.function.Consumer;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.world.EnumDifficulty;
+import net.minecraft.util.math.RayTraceResult.Type;
 import net.minecraft.world.World;
+import net.minecraftforge.event.ForgeEventFactory;
 
 public class EntityProjectileWebball extends EntitySRPProjectile {
+   private static final float WEB_BLIND_CHANCE = 0.3F;
+   private static final int WEB_BLIND_TICKS = 60;
+   private static final int WEB_BLIND_AMPLIFIER = 0;
    private byte type;
 
    public EntityProjectileWebball(World worldIn) {
@@ -43,37 +45,29 @@ public class EntityProjectileWebball extends EntitySRPProjectile {
 
    protected void func_70227_a(RayTraceResult result) {
       if (!this.field_70170_p.field_72995_K) {
-         if (SRPConfigMobs.dorpaWeb) {
-            this.setWebsAround();
-         } else if (result.field_72308_g != null && result.field_72308_g instanceof EntityLivingBase) {
+         boolean griefing = ForgeEventFactory.getMobGriefingEvent(this.field_70170_p, this);
+         Consumer<BlockPos> tryPlaceWeb = (pos) -> {
+            if (griefing && this.field_70170_p.func_175623_d(pos)) {
+               this.field_70170_p.func_180501_a(pos, Blocks.field_150321_G.func_176223_P(), 3);
+            }
+
+         };
+         if (result.field_72308_g instanceof EntityLivingBase) {
             EntityLivingBase target = (EntityLivingBase)result.field_72308_g;
-            if (target instanceof EntityParasiteBase) {
-               this.func_70106_y();
-               return;
+            if (target instanceof EntityPlayer && !target.func_70644_a(MobEffects.field_76440_q) && this.field_70146_Z.nextFloat() < 0.3F) {
+               target.func_70690_d(new PotionEffect(MobEffects.field_76440_q, 60, 0, false, true));
             }
 
-            int i = 3;
-            if (this.field_70170_p.func_175659_aa() == EnumDifficulty.NORMAL) {
-               i = 6;
-            } else if (this.field_70170_p.func_175659_aa() == EnumDifficulty.HARD) {
-               i = 9;
-            }
-
-            DamageSource damagesource;
-            if (this.field_70235_a == null) {
-               damagesource = DamageSource.func_76356_a(this, this);
-            } else {
-               damagesource = DamageSource.func_76356_a(this, this.field_70235_a);
-            }
-
-            target.func_70690_d(new PotionEffect(MobEffects.field_76421_d, i * 20, 1));
-            target.func_70097_a(damagesource, SRPAttributes.DORPA_RANGED_DAMAGE);
-            this.attackEntityAsMobMinimum(target, (EntityParasiteBase)this.field_70235_a);
+            BlockPos feet = new BlockPos(target.field_70165_t, Math.floor(target.func_174813_aQ().field_72338_b), target.field_70161_v);
+            tryPlaceWeb.accept(feet);
+         } else if (result.field_72313_a == Type.BLOCK) {
+            BlockPos placePos = result.func_178782_a().func_177972_a(result.field_178784_b);
+            tryPlaceWeb.accept(placePos);
          }
 
+         this.field_70170_p.func_72960_a(this, (byte)3);
          this.func_70106_y();
       }
-
    }
 
    public void func_70071_h_() {

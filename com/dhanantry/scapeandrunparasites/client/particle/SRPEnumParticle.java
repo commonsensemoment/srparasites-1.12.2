@@ -12,7 +12,13 @@ public enum SRPEnumParticle {
    GSPLASH("gsplash", 3, false),
    RHAPPY("rhappy", 4, false),
    BIOMASS("biomass", 5, false),
-   EEN("een", 6, false);
+   EEN("een", 6, false),
+   FLASH("flash", 7, false),
+   DOT("dot", 8, false),
+   WIND("wind", 9, false),
+   COOLER_FOG("coolerfog", 10, false),
+   RAGE("rage", 11, false),
+   BLOOD("blood", 12, false);
 
    private final String particleName;
    private final int particleID;

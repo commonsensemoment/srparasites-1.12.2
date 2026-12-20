@@ -1,12 +1,8 @@
 {
-  "parent": "block/cube_all",
+  "parent": "block/cube_column",
   "textures": {
-    "particle": "srparasites:blocks/parasitestain_feeler_down",
-    "down": "srparasites:blocks/parasitestain_feeler_down",
-    "up": "srparasites:blocks/parasitestain_feeler_up",
-    "east": "srparasites:blocks/parasitestain_feeler_side",
-    "west": "srparasites:blocks/parasitestain_feeler_side",
-    "north": "srparasites:blocks/parasitestain_feeler_side",
-    "south": "srparasites:blocks/parasitestain_feeler_side"
+    "particle": "srparasites:blocks/parasitestain_feeler",
+    "end": "srparasites:blocks/parasitestain_feeler",
+    "side": "srparasites:blocks/parasitestain_feeler_side"
   }
 }

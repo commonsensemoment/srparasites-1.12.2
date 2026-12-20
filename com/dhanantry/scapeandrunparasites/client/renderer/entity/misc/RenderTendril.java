@@ -8,16 +8,16 @@ import com.dhanantry.scapeandrunparasites.client.model.entity.misc.ModelTendrilD
 import com.dhanantry.scapeandrunparasites.client.model.entity.misc.ModelTendrilEsor;
 import com.dhanantry.scapeandrunparasites.client.model.entity.misc.ModelTendrilNogla;
 import com.dhanantry.scapeandrunparasites.client.model.entity.misc.ModelTendrilShyco;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityTendril;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.GlStateManager.Profile;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderTendril extends RenderLiving<EntityTendril> {
+public class RenderTendril extends RenderSRP<EntityTendril> {
    private static ModelBase shyco = new ModelTendrilShyco();
    private static ModelBase nogla = new ModelTendrilNogla();
    private static ModelBase bano = new ModelTendrilBano();

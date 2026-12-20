@@ -42,7 +42,7 @@ public class WorldGenCustomStructures implements IWorldGenerator {
       return y;
    }
 
-   public static void generateInPosition(WorldGenStructure generator, Random random, World world, BlockPos pos, int offset) {
-      generator.func_180709_b(world, random, new BlockPos(pos.func_177958_n() - offset, pos.func_177956_o(), pos.func_177952_p() - offset));
+   public static void generateInPosition(WorldGenStructure generator, Random random, World world, BlockPos pos, int offsetX, int offsetY, int offsetZ) {
+      generator.func_180709_b(world, random, new BlockPos(pos.func_177958_n() + offsetX, pos.func_177956_o() + offsetY, pos.func_177952_p() + offsetZ));
    }
 }

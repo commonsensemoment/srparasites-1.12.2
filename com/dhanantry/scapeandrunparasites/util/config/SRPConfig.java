@@ -10,6 +10,7 @@ import org.apache.logging.log4j.Level;
 public class SRPConfig {
    private static final String CATEGORY_GENERAL = "configuration_general";
    public static boolean allowMobs = true;
+   public static boolean worldGIU = true;
    public static boolean mobsKilledDropLoot = true;
    public static float globalHealthMultiplier = 1.0F;
    public static float globalArmorMultiplier = 1.0F;
@@ -27,21 +28,35 @@ public class SRPConfig {
    public static int dayTickValue = 24000;
    public static boolean thunderEnable = true;
    public static boolean easterEggs = true;
-   public static boolean useVinniT = false;
    public static double blockParticleChance = 0.05;
    public static double blockDropChance = 0.05;
    public static double blockSoundChance = 0.05;
    public static double parasiteNameTagChance = (double)1.0F;
+   public static boolean musicTrue = true;
+   public static int musicMin = 14420;
+   public static int musicMax = 18200;
    private static final String PROPERTIES_GENERAL = "parasite_properties";
    public static int worldMobCap = 40;
+   public static int worldSpawningMobCap = 20;
    public static int worldGnatCap = 20;
+   public static int worldBeckonSpawnsCap = 20;
+   public static int worldWaterCap = 3;
+   public static int worldAirCap = 3;
    public static int worldMobCapPlusPlayer = 5;
+   public static boolean mobCleanerEnabled = true;
    public static int incompleteCap = 10;
+   public static int nexusVenkrolCap = 5;
+   public static int nexusVenkrolDis = 32;
+   public static int nexusDodCap = 5;
+   public static int nexusDodDis = 32;
+   public static int nexusLeemCap = 5;
+   public static int nexusLeemDis = 32;
+   public static boolean nexusStructures = true;
    public static boolean canOrbAttack = true;
    public static boolean mobattacking = true;
    public static boolean paraGore = true;
    public static boolean explotionDamPara = true;
-   public static String[] mobattackingBlackList = new String[]{"srmonstress", "minecraft:creeper"};
+   public static String[] mobattackingBlackList = new String[]{"srmonstress", "minecraft:creeper", "minecraft:bat"};
    public static int BlockInfestedLimit = 1000;
    public static int BlockParasiteLimit = 2000;
    public static int BlockInfestedLimitCD = 300;
@@ -52,7 +67,7 @@ public class SRPConfig {
    public static float firemultyplier = 4.0F;
    public static boolean infectedAssimilation = true;
    public static float miniminiCap = 5.0F;
-   public static String[] parasiteGriefing = new String[]{"srparasites:sim_dragone;3;60;4", "srparasites:hi_golem;3;40;2", "srparasites:pri_longarms;1;60;1", "srparasites:pri_reeker;1;60;1", "srparasites:pri_summoner;1;60;1", "srparasites:pri_manducater;1;60;1", "srparasites:pri_yelloweye;1;60;1", "srparasites:pri_arachnida;1;60;1", "srparasites:pri_bolster;1;60;1", "srparasites:pri_vermin;1;60;1", "srparasites:beckon_si;3;60;1", "srparasites:dispatcher_si;3;60;1", "srparasites:ada_longarms;3;40;1", "srparasites:ada_reeker;3;40;1", "srparasites:ada_summoner;3;40;1", "srparasites:ada_manducater;3;40;2", "srparasites:ada_yelloweye;3;40;2", "srparasites:ada_arachnida;3;40;2", "srparasites:ada_bolster;3.5;20;2", "srparasites:beckon_sii;5.5;20;2", "srparasites:dispatcher_sii;5.5;20;2", "srparasites:warden;5;20;2", "srparasites:marauder;5;10;3", "srparasites:vigilante;5;20;2", "srparasites:overseer;5;20;2", "srparasites:bomber_light;5;20;2", "srparasites:grunt;3;20;1", "srparasites:monarch;5;20;4", "srparasites:beckon_siii;7;20;4", "srparasites:dispatcher_siii;7;20;4", "srparasites:wraith;15;20;5", "srparasites:bogle;15;20;5", "srparasites:haunter;15;20;5", "srparasites:carrier_colony;15;20;5", "srparasites:succor;15;20;2", "srparasites:bomber_heavy;15;20;5", "srparasites:beckon_siv;18;20;5", "srparasites:dispatcher_siv;18;20;5", "srparasites:kyphosis;7;20;3", "srparasites:sentry;7;20;3", "srparasites:anc_dreadnaut;9;5;4", "srparasites:anc_overlord;9;5;4", "srparasites:crux;4;30;2"};
+   public static String[] parasiteGriefing = new String[]{"srparasites:sim_dragone;3;60;4", "srparasites:hi_golem;3;40;2", "srparasites:mar_cow;1;40;1", "srparasites:mar_enderman;1;40;1", "srparasites:mar_bear;1;40;1", "srparasites:pri_longarms;1;60;1", "srparasites:pri_reeker;1;60;1", "srparasites:pri_summoner;1;60;1", "srparasites:pri_manducater;1;60;1", "srparasites:pri_yelloweye;1;60;1", "srparasites:pri_arachnida;1;60;1", "srparasites:pri_bolster;1;60;1", "srparasites:pri_vermin;1;60;1", "srparasites:pri_devourer;1;900;2", "srparasites:beckon_si;3;60;1", "srparasites:dispatcher_si;3;60;1", "srparasites:ada_longarms;3;40;1", "srparasites:ada_reeker;3;40;1", "srparasites:ada_summoner;3;40;1", "srparasites:ada_manducater;3;40;2", "srparasites:ada_yelloweye;3;40;2", "srparasites:ada_arachnida;3;40;2", "srparasites:ada_bolster;3.5;20;2", "srparasites:ada_devourer;3.5;540;3", "srparasites:beckon_sii;5.5;20;2", "srparasites:dispatcher_sii;5.5;20;2", "srparasites:warden;5;20;2", "srparasites:marauder;5;10;3", "srparasites:vigilante;5;20;2", "srparasites:overseer;5;20;2", "srparasites:bomber_light;5;20;2", "srparasites:grunt;3;20;1", "srparasites:monarch;5;20;4", "srparasites:beckon_siii;7;20;4", "srparasites:dispatcher_siii;7;20;4", "srparasites:wraith;15;60;5", "srparasites:bogle;15;60;5", "srparasites:haunter;15;60;5", "srparasites:carrier_colony;15;60;5", "srparasites:succor;15;60;2", "srparasites:bomber_heavy;15;60;5", "srparasites:beckon_siv;18;20;5", "srparasites:dispatcher_siv;18;20;5", "srparasites:kyphosis;7;20;3", "srparasites:sentry;7;20;3", "srparasites:anc_dreadnaut;9;5;4", "srparasites:anc_overlord;9;5;4", "srparasites:draconite;27;80;6", "srparasites:kirin;27;60;3", "srparasites:crux;4;30;2"};
    public static String[] parasiteWeakToMobs = new String[0];
    public static String[] parasiteWeakToItems = new String[0];
    public static String[] parasiteWeakToElse = new String[0];
@@ -62,7 +77,6 @@ public class SRPConfig {
    public static double tendrilHealth = 0.4;
    public static int fireTickWindow = 10;
    public static int adaptationNewDamageCooldon = 20;
-   public static int regenTimer = 80;
    public static boolean parasiteGenResidue = true;
    public static boolean cystActive = true;
    public static int cystDelay = 25;
@@ -73,7 +87,7 @@ public class SRPConfig {
    public static int orbFoodMult = 5;
    public static double variantChance = 0.33;
    public static double infectedFollow = (double)16.0F;
-   public static int infectedCap = 1;
+   public static int infectedCap = 2;
    public static boolean infecteddespawn = true;
    public static float infectedBleedingChance = 0.2F;
    public static float infectedMinDamage = 0.5F;
@@ -83,6 +97,14 @@ public class SRPConfig {
    public static int infectedLoosingEPValue = 1;
    public static double infectedSneakPen = (double)0.8F;
    public static float infectedInviPen = 0.7F;
+   public static double assimaraFollow = (double)24.0F;
+   public static int assimaraCap = 5;
+   public static boolean assimaradespawn = true;
+   public static float assimaraMinDamage = 1.1F;
+   public static int assimaraOneMindDeathV = 5;
+   public static int assimaraLoosingEPValue = 5;
+   public static double assimaraSneakPen = (double)0.8F;
+   public static float assimaraInviPen = 0.7F;
    public static double feralFollow = (double)20.0F;
    public static int feralCap = 3;
    public static boolean feraldespawn = true;
@@ -94,17 +116,29 @@ public class SRPConfig {
    public static double feralSneakPen = (double)1.0F;
    public static float feralInviPen = 1.0F;
    public static double feralKills = (double)60.0F;
+   public static float feralFoodSteal = 1.0F;
+   public static float feralRegen = 3.0F;
+   public static double feralMult = 0.3;
+   public static double hijackedFollow = (double)24.0F;
+   public static int hijackedCap = 5;
+   public static boolean hijackeddespawn = true;
+   public static float hijackedMinDamage = 1.3F;
+   public static int hijackedOneMindDeathV = 5;
+   public static int hijackedXPValue = 11;
+   public static int hijackedLoosingEPValue = 5;
+   public static double hijackedSneakPen = (double)0.8F;
+   public static float hijackedInviPen = 0.7F;
    public static float primitivePointRed = 0.05F;
    public static int primitivePointCap = 12;
    public static int primitivePointDamCap = 5;
    public static double primitiveChanceLe = 0.7;
    public static double primitiveChanceLeFire = 0.7;
    public static double primitiveFollow = (double)24.0F;
-   public static double primitiveKills = (double)5.0F;
-   public static int primitiveCap = 3;
+   public static double primitiveKills = (double)10.0F;
+   public static int primitiveCap = 6;
    public static boolean primitivedespawn = true;
-   public static float primitiveMinDamage = 1.0F;
-   public static float primitiveRegen = 0.05F;
+   public static float primitiveMinDamage = 2.0F;
+   public static float primitiveRegen = 4.0F;
    public static int primitiveOneMindDeathV = 20;
    public static int primitiveXPValue = 30;
    public static int primitiveRemainValue = 15;
@@ -122,11 +156,11 @@ public class SRPConfig {
    public static double adaptedChanceLe = 0.8;
    public static double adaptedChanceLeFire = (double)0.5F;
    public static double adaptedFollow = (double)32.0F;
-   public static double adaptedKills = (double)10.0F;
-   public static int adaptedCap = 5;
+   public static double adaptedKills = (double)30.0F;
+   public static int adaptedCap = 9;
    public static boolean adapteddespawn = true;
-   public static float adaptedMinDamage = 1.5F;
-   public static float adaptedRegen = 0.1F;
+   public static float adaptedMinDamage = 4.0F;
+   public static float adaptedRegen = 7.0F;
    public static int adaptedOneMindDeathV = 60;
    public static int adaptedXPValue = 55;
    public static int adaptedRemainValue = 20;
@@ -147,7 +181,7 @@ public class SRPConfig {
    public static int ancientCap = 5;
    public static boolean ancientdespawn = true;
    public static float ancientMinDamage = 2.5F;
-   public static float ancientRegen = 0.3F;
+   public static float ancientRegen = 30.0F;
    public static int ancientOneMindDeathV;
    public static int ancientXPValue = 5000;
    public static int ancientLoosingEPValue = 1;
@@ -157,10 +191,10 @@ public class SRPConfig {
    public static double pureChanceLe = 0.95;
    public static double pureChanceLeFire = 0.3;
    public static double pureFollow = (double)32.0F;
-   public static int pureCap = 7;
+   public static int pureCap = 13;
    public static boolean puredespawn = true;
-   public static float pureMinDamage = 2.0F;
-   public static float pureRegen = 0.3F;
+   public static float pureMinDamage = 7.0F;
+   public static float pureRegen = 14.0F;
    public static int pureOneMindDeathV = 130;
    public static int pureXPValue = 75;
    public static int pureRemainValue = 25;
@@ -180,10 +214,10 @@ public class SRPConfig {
    public static double preeminentChanceLe = (double)1.0F;
    public static double preeminentChanceLeFire = 0.3;
    public static double preeminentFollow = (double)80.0F;
-   public static int preeminentCap = 15;
+   public static int preeminentCap = 18;
    public static boolean preeminentdespawn = true;
-   public static float preeminentMinDamage = 4.0F;
-   public static float preeminentRegen = 0.3F;
+   public static float preeminentMinDamage = 10.0F;
+   public static float preeminentRegen = 20.0F;
    public static int preeminentOneMindDeathV;
    public static int preeminentXPValue = 200;
    public static int preeminentRemainValue = 25;
@@ -197,6 +231,29 @@ public class SRPConfig {
    public static double preeminentSneakPen = (double)1.0F;
    public static float preeminentInviPen = 1.0F;
    public static boolean preeminentWalls = false;
+   public static float derivedPointRed = 0.2F;
+   public static int derivedPointCap = 5;
+   public static int derivedPointDamCap = 30;
+   public static double derivedChanceLe = (double)1.0F;
+   public static double derivedChanceLeFire = 0.1;
+   public static double derivedFollow = (double)80.0F;
+   public static int derivedCap = 25;
+   public static boolean deriveddespawn = true;
+   public static float derivedMinDamage = 14.0F;
+   public static float derivedRegen = 25.0F;
+   public static int derivedOneMindDeathV;
+   public static int derivedXPValue = 350;
+   public static int derivedRemainValue = 20;
+   public static int derivedLoosingEPValue = 45000;
+   public static float derivedFoodSteal = 8.0F;
+   public static int derivedItemOrbCooldown = 20;
+   public static double derivedFoodChance = (double)0.5F;
+   public static int derivedFoodAmount = 10;
+   public static double derivedSneakPen = (double)1.0F;
+   public static float derivedInviPen = 1.0F;
+   public static boolean derivedWalls = true;
+   public static float derivedHackHealing = 0.01F;
+   public static String[] derivedHackingEffects = new String[]{"140;minecraft:mining_fatigue;1", "140;minecraft:nausea;1", "140;minecraft:blindness;1", "140;minecraft:hunger;1", "140;minecraft:weakness;1", "140;srparasites:bleed;1", "140;srparasites:effectneg;1", "140;srparasites:effectpos;1", "140;srparasites:muscleout;1", "140;srparasites:overheating;1", "140;srparasites:indeaf;1", "140;srparasites:novision;1", "140;srparasites:braining;1"};
    public static float nexussiPointRed = 0.07F;
    public static int nexussiPointCap = 10;
    public static int nexussiPointDamCap = 5;
@@ -213,7 +270,7 @@ public class SRPConfig {
    public static double nexussiiChanceLe = (double)0.8F;
    public static double nexussiiChanceLeFire = (double)0.5F;
    public static double nexussiiFollow = (double)32.0F;
-   public static int nexussiiCap = 7;
+   public static int nexussiiCap = 8;
    public static int nexussiiLoosingEPValue = 15;
    public static int nexussiiMinGrowTime = 300;
    public static int nexussiiMaxGrowTime = 360;
@@ -223,7 +280,7 @@ public class SRPConfig {
    public static double nexussiiiChanceLe = (double)0.9F;
    public static double nexussiiiChanceLeFire = (double)0.3F;
    public static double nexussiiiFollow = (double)48.0F;
-   public static int nexussiiiCap = 10;
+   public static int nexussiiiCap = 14;
    public static int nexussiiiLoosingEPValue = 150;
    public static int nexussiiiMinGrowTime = 600;
    public static int nexussiiiMaxGrowTime = 1200;
@@ -232,8 +289,8 @@ public class SRPConfig {
    public static int nexussivPointDamCap = 23;
    public static double nexussivChanceLe = (double)0.9F;
    public static double nexussivChanceLeFire = (double)0.1F;
-   public static double nexussivFollow = (double)64.0F;
-   public static int nexussivCap = 15;
+   public static double nexussivFollow = (double)128.0F;
+   public static int nexussivCap = 20;
    public static int nexussivCapUpgrade = 30;
    public static int nexussivLoosingEPValue = 20000;
    public static float turretPointRed = 0.16F;
@@ -244,7 +301,7 @@ public class SRPConfig {
    public static double turretFollow = (double)32.0F;
    public static int turretCap = 6;
    public static float turretMinDamage = 2.0F;
-   public static float turretRegen = 0.3F;
+   public static float turretRegen = 10.0F;
    public static int turretXPValue = 75;
    public static int turretLoosingEPValue = 1000;
    public static String[] damageTypeBlackListMob = new String[0];
@@ -260,19 +317,23 @@ public class SRPConfig {
    public static int reinforcerNidusMult = 3;
    public static int reinforcerNidusStart = 15;
    public static boolean canTargetBlock = true;
-   public static String[] stackablePotionsLimit = new String[0];
+   public static String[] stackablePotionsLimit = new String[]{"srparasites:coth;2"};
    private static final String PROPERTIES_GENERALSIM = "parasite_properties_assimilated";
+   private static final String PROPERTIES_GENERALMAR = "parasite_properties_assimara";
    private static final String PROPERTIES_GENERALFERAL = "parasite_properties_feral";
+   private static final String PROPERTIES_GENERALHI = "parasite_properties_hijacked";
    private static final String PROPERTIES_GENERALPRI = "parasite_properties_primitive";
    private static final String PROPERTIES_GENERALADA = "parasite_properties_adapted";
    private static final String PROPERTIES_GENERALPUR = "parasite_properties_pure";
    private static final String PROPERTIES_GENERALPRE = "parasite_properties_preeminent";
+   private static final String PROPERTIES_GENERALDER = "parasite_properties_derived";
    private static final String PROPERTIES_GENERALANC = "parasite_properties_ancient";
    private static final String PROPERTIES_GENERALNEX = "parasite_properties_nexus";
    private static final String PROPERTIES_GENERALTURR = "parasite_properties_deterrent";
    private static final String GEAR_CATEGORY = "tools";
    public static int weapon_living_durability = 1000;
    public static int weapon_livingSentient_HP_needed = 50000;
+   public static int weapon_livingSentient_DAMAGE_needed = 90000;
    public static boolean armorCoth = true;
    public static int livingDura = 1000;
    public static int livingHelm = 4;
@@ -330,8 +391,9 @@ public class SRPConfig {
    public static int weapon_bow_sentient_damageCap = 2;
 
    private static void initGeneralConfig(Configuration cfg) {
-      cfg.addCustomCategoryComment("configuration_general", "General configuration \nVersion:1.9.21\n\nItems IDs:\nsrparasites:ada_summoner_drop \nsrparasites:ada_yelloweye_drop \nsrparasites:ada_manducater_drop \nsrparasites:ada_reeker_drop \nsrparasites:ada_longarms_drop \nsrparasites:ada_bolster_drop \nsrparasites:ada_arachnida_drop \nsrparasites:ada_devourer_drop \nsrparasites:assimilated_flesh \nsrparasites:beckon_drop \nsrparasites:dispatcher_drop \nsrparasites:itemtab \nsrparasites:itemthrow \nsrparasites:evclock \nsrparasites:dried_tendons \nsrparasites:infectious_blade_fragment \nsrparasites:living_core \nsrparasites:vile_shell \nsrparasites:hardened_bone_handle \nsrparasites:bone \nsrparasites:lurecomponent1 \nsrparasites:lurecomponent2 \nsrparasites:lurecomponent3 \nsrparasites:lurecomponent4 \nsrparasites:lurecomponent5 \nsrparasites:lurecomponent6 \nsrparasites:itemmobspawner_dorpa \nsrparasites:itemmobspawner_infbear \nsrparasites:itemmobspawner_infhuman \nsrparasites:itemmobspawner_infhumanhead \nsrparasites:itemmobspawner_infenderman \nsrparasites:itemmobspawner_infendermanhead \nsrparasites:itemmobspawner_infcow \nsrparasites:itemmobspawner_infcowhead \nsrparasites:itemmobspawner_infsheep \nsrparasites:itemmobspawner_infsheephead \nsrparasites:itemmobspawner_infwolf \nsrparasites:itemmobspawner_infwolfhead \nsrparasites:itemmobspawner_infpig \nsrparasites:itemmobspawner_infpighead \nsrparasites:itemmobspawner_infvillager \nsrparasites:itemmobspawner_infvillagerhead \nsrparasites:itemmobspawner_inhoos \nsrparasites:itemmobspawner_inhoom \nsrparasites:itemmobspawner_infhorse \nsrparasites:itemmobspawner_infhorsehead \nsrparasites:itemmobspawner_infplayer \nsrparasites:itemmobspawner_infplayerhead \nsrparasites:itemmobspawner_infdragone \nsrparasites:itemmobspawner_infdragonehead \nsrparasites:itemmobspawner_host \nsrparasites:itemmobspawner_hostii \nsrparasites:itemmobspawner_heed \nsrparasites:itemmobspawner_cruxa \nsrparasites:itemmobspawner_mes \nsrparasites:itemmobspawner_lesh \nsrparasites:itemmobspawner_shyco \nsrparasites:itemmobspawner_canra \nsrparasites:itemmobspawner_nogla \nsrparasites:itemmobspawner_hull \nsrparasites:itemmobspawner_emana \nsrparasites:itemmobspawner_bano \nsrparasites:itemmobspawner_ranrac \nsrparasites:itemmobspawner_lum \nsrparasites:itemmobspawner_shycoadapted \nsrparasites:itemmobspawner_canraadapted \nsrparasites:itemmobspawner_noglaadapted \nsrparasites:itemmobspawner_hulladapted \nsrparasites:itemmobspawner_emanaadapted \nsrparasites:itemmobspawner_banoadapted \nsrparasites:itemmobspawner_ranracadapted \nsrparasites:itemmobspawner_lodo \nsrparasites:itemmobspawner_mudo \nsrparasites:itemmobspawner_nuuh \nsrparasites:itemmobspawner_rathol \nsrparasites:itemmobspawner_buthol \nsrparasites:itemmobspawner_venkrol \nsrparasites:itemmobspawner_venkrolsii \nsrparasites:itemmobspawner_venkrolsiii \nsrparasites:itemmobspawner_venkrolsiv \nsrparasites:itemmobspawner_tonro \nsrparasites:itemmobspawner_unvo \nsrparasites:itemmobspawner_nak \nsrparasites:itemmobspawner_dod \nsrparasites:itemmobspawner_dodsii \nsrparasites:itemmobspawner_dodsiii \nsrparasites:itemmobspawner_dodsiv \nsrparasites:itemmobspawner_alafha \nsrparasites:itemmobspawner_ganro \nsrparasites:itemmobspawner_omboo \nsrparasites:itemmobspawner_esor \nsrparasites:itemmobspawner_orch \nsrparasites:itemmobspawner_flog \nsrparasites:itemmobspawner_anged \nsrparasites:itemmobspawner_jinjo \nsrparasites:itemmobspawner_vesta \nsrparasites:itemmobspawner_pheon \nsrparasites:itemmobspawner_lencia \nsrparasites:itemmobspawner_elvia \nsrparasites:itemmobspawner_oronco \nsrparasites:itemmobspawner_terla \nsrparasites:itemmobspawner_pod \nsrparasites:weapon_scythe \nsrparasites:weapon_scythe_sentient \nsrparasites:weapon_axe \nsrparasites:weapon_axe_sentient \nsrparasites:weapon_sword \nsrparasites:weapon_sword_sentient \nsrparasites:weapon_cleaver \nsrparasites:weapon_cleaver_sentient \nsrparasites:weapon_bow \nsrparasites:weapon_bow_sentient \n ");
+      cfg.addCustomCategoryComment("configuration_general", "General configuration \nVersion:1.10.9\n\nItems IDs:\nsrparasites:ada_summoner_drop \nsrparasites:ada_yelloweye_drop \nsrparasites:ada_manducater_drop \nsrparasites:ada_reeker_drop \nsrparasites:ada_longarms_drop \nsrparasites:ada_bolster_drop \nsrparasites:ada_arachnida_drop \nsrparasites:ada_devourer_drop \nsrparasites:assimilated_flesh \nsrparasites:beckon_drop \nsrparasites:dispatcher_drop \nsrparasites:itemtab \nsrparasites:itemthrow \nsrparasites:evclock \nsrparasites:dried_tendons \nsrparasites:infectious_blade_fragment \nsrparasites:living_core \nsrparasites:vile_shell \nsrparasites:hardened_bone_handle \nsrparasites:bone \nsrparasites:lurecomponent1 \nsrparasites:lurecomponent2 \nsrparasites:lurecomponent3 \nsrparasites:lurecomponent4 \nsrparasites:lurecomponent5 \nsrparasites:lurecomponent6 \nsrparasites:itemmobspawner_dorpa \nsrparasites:itemmobspawner_infbear \nsrparasites:itemmobspawner_infhuman \nsrparasites:itemmobspawner_infhumanhead \nsrparasites:itemmobspawner_infenderman \nsrparasites:itemmobspawner_infendermanhead \nsrparasites:itemmobspawner_infcow \nsrparasites:itemmobspawner_infcowhead \nsrparasites:itemmobspawner_infsheep \nsrparasites:itemmobspawner_infsheephead \nsrparasites:itemmobspawner_infwolf \nsrparasites:itemmobspawner_infwolfhead \nsrparasites:itemmobspawner_infpig \nsrparasites:itemmobspawner_infpighead \nsrparasites:itemmobspawner_infvillager \nsrparasites:itemmobspawner_infvillagerhead \nsrparasites:itemmobspawner_inhoos \nsrparasites:itemmobspawner_inhoom \nsrparasites:itemmobspawner_infhorse \nsrparasites:itemmobspawner_infhorsehead \nsrparasites:itemmobspawner_infplayer \nsrparasites:itemmobspawner_infplayerhead \nsrparasites:itemmobspawner_infdragone \nsrparasites:itemmobspawner_infdragonehead \nsrparasites:itemmobspawner_host \nsrparasites:itemmobspawner_hostii \nsrparasites:itemmobspawner_heed \nsrparasites:itemmobspawner_cruxa \nsrparasites:itemmobspawner_mes \nsrparasites:itemmobspawner_lesh \nsrparasites:itemmobspawner_shyco \nsrparasites:itemmobspawner_canra \nsrparasites:itemmobspawner_nogla \nsrparasites:itemmobspawner_hull \nsrparasites:itemmobspawner_emana \nsrparasites:itemmobspawner_bano \nsrparasites:itemmobspawner_ranrac \nsrparasites:itemmobspawner_lum \nsrparasites:itemmobspawner_shycoadapted \nsrparasites:itemmobspawner_canraadapted \nsrparasites:itemmobspawner_noglaadapted \nsrparasites:itemmobspawner_hulladapted \nsrparasites:itemmobspawner_emanaadapted \nsrparasites:itemmobspawner_banoadapted \nsrparasites:itemmobspawner_ranracadapted \nsrparasites:itemmobspawner_lodo \nsrparasites:itemmobspawner_mudo \nsrparasites:itemmobspawner_nuuh \nsrparasites:itemmobspawner_rathol \nsrparasites:itemmobspawner_buthol \nsrparasites:itemmobspawner_venkrol \nsrparasites:itemmobspawner_venkrolsii \nsrparasites:itemmobspawner_venkrolsiii \nsrparasites:itemmobspawner_venkrolsiv \nsrparasites:itemmobspawner_tonro \nsrparasites:itemmobspawner_unvo \nsrparasites:itemmobspawner_nak \nsrparasites:itemmobspawner_dod \nsrparasites:itemmobspawner_dodsii \nsrparasites:itemmobspawner_dodsiii \nsrparasites:itemmobspawner_dodsiv \nsrparasites:itemmobspawner_alafha \nsrparasites:itemmobspawner_ganro \nsrparasites:itemmobspawner_omboo \nsrparasites:itemmobspawner_esor \nsrparasites:itemmobspawner_orch \nsrparasites:itemmobspawner_flog \nsrparasites:itemmobspawner_anged \nsrparasites:itemmobspawner_jinjo \nsrparasites:itemmobspawner_vesta \nsrparasites:itemmobspawner_pheon \nsrparasites:itemmobspawner_lencia \nsrparasites:itemmobspawner_elvia \nsrparasites:itemmobspawner_oronco \nsrparasites:itemmobspawner_terla \nsrparasites:itemmobspawner_pod \nsrparasites:weapon_scythe \nsrparasites:weapon_scythe_sentient \nsrparasites:weapon_axe \nsrparasites:weapon_axe_sentient \nsrparasites:weapon_sword \nsrparasites:weapon_sword_sentient \nsrparasites:weapon_cleaver \nsrparasites:weapon_cleaver_sentient \nsrparasites:weapon_bow \nsrparasites:weapon_bow_sentient \n ");
       allowMobs = cfg.getBoolean("Mobs Enabled", "configuration_general", allowMobs, "Set to false if you want to disable mobs.");
+      worldGIU = cfg.getBoolean("World Creation UI Enabled", "configuration_general", worldGIU, "Set to false if you want to disable SRP world creation options.");
       globalHealthMultiplier = cfg.getFloat("Global Health Multiplier", "configuration_general", 1.0F, 0.01F, 100.0F, "Global health multiplier for all the mobs.");
       globalArmorMultiplier = cfg.getFloat("Global Armor Multiplier", "configuration_general", 1.0F, 0.01F, 100.0F, "Global armor multiplier for all the mobs.");
       globalDamageMultiplier = cfg.getFloat("Global Damage Multiplier", "configuration_general", 1.0F, 0.01F, 100.0F, "Global damage multiplier for all the mobs.");
@@ -343,17 +405,19 @@ public class SRPConfig {
       entitiesWillAvoid = cfg.getStringList("Mobs with new avoid task", "configuration_general", entitiesWillAvoid, "Mobs that will avoid the parasites. Ex: \"minecraft:zombie\" or just \"minecraft\" for a whole mod.");
       entitiesWillAvoidWhite = cfg.getBoolean("Mobs with new avoid task Inverted", "configuration_general", entitiesWillAvoidWhite, "Set to true if you want to use the list as a BlackList.");
       vanillaEggs = cfg.getBoolean("Vanilla Mob Eggs", "configuration_general", vanillaEggs, "Set to true if you want to active the vanilla spawn eggs for the mobs.");
-      ignoreL = cfg.getBoolean("Mobs Ignore Sun", "configuration_general", ignoreL, "Set to true to allow mobs to ignore sunlight when naturally spawning.");
+      ignoreL = cfg.getBoolean("Mobs Ignore Sun", "configuration_general", ignoreL, "Set to true to allow mobs to ignore sunlight when naturally spawning, this option is ignored if playing with Evolution Phases.");
       spawnDays = cfg.getInt("Mobs ticks required", "configuration_general", spawnDays, 0, 2147483640, "Number of ticks required for the mobs to spawn.");
       dayTickValue = cfg.getInt("Day Tick Value", "configuration_general", dayTickValue, 1, 2147483640, "How long in ticks a complete day is (useful if Nodes or Colonies are activated).");
       thunderEnable = cfg.getBoolean("Mod LightningBolt", "configuration_general", thunderEnable, "Set to false if you want to disable the use of EntityLightningBolt by this mod.");
       easterEggs = cfg.getBoolean("Mod Easter Eggs", "configuration_general", easterEggs, "Set to false if you want to disable Easter Eggs.");
-      useVinniT = cfg.getBoolean("Mod Weapons Second Texture", "configuration_general", useVinniT, "Set to true if you want to change texture for weapons.");
       blockParticleChance = (double)cfg.getFloat("Block Particle Spawn", "configuration_general", (float)blockParticleChance, 0.0F, 1.0F, "Chance to spawn (1=100%) block particles when broken by parasites.");
       blockDropChance = (double)cfg.getFloat("Block Drops Spawn", "configuration_general", (float)blockDropChance, 0.0F, 1.0F, "Chance to spawn (1=100%) block drops when broken by parasites.");
       blockSoundChance = (double)cfg.getFloat("Block Sound Play", "configuration_general", (float)blockSoundChance, 0.0F, 1.0F, "Chance to play (1=100%) block sound when broken by parasites.");
       parasiteNameTagChance = (double)cfg.getFloat("Mod Easter Egg (Nametags)", "configuration_general", (float)parasiteNameTagChance, 0.0F, 1.0F, "Chance to spawn an adventurer/thrall with a nametag.");
       mobsKilledDropLoot = cfg.getBoolean("Mobs No Loot If Parasite", "configuration_general", mobsKilledDropLoot, "Set to false if you want mobs to drop loot if killed by parasites.");
+      musicMin = cfg.getInt("Music Phase Min", "configuration_general", musicMin, 1, 2147483640, "Minimum value in ticks at which music will be played.");
+      musicMax = cfg.getInt("Music Phase Max", "configuration_general", musicMax, 1, 2147483640, "Maximum value in ticks at which music will be played.");
+      musicTrue = cfg.getBoolean("Music Enabled", "configuration_general", musicTrue, "Set to false if you want to disable OST.");
    }
 
    private static void initPropertiesConfig(Configuration cfg) {
@@ -386,11 +450,10 @@ public class SRPConfig {
       damageCapBlackListItem = cfg.getStringList("Damage Cap BlackList Items", "parasite_properties", damageCapBlackListItem, "Damage (Only Items) that will ignore damage cap");
       damageCapBlackListElse = cfg.getStringList("Damage Cap BlackList Else", "parasite_properties", damageCapBlackListElse, "Damage (Everything that is not Mob or Item) that will ignore damage cap");
       damageCapBlackListWhite = cfg.getBoolean("Damage Cap BlackList Inverted", "parasite_properties", damageCapBlackListWhite, "Set to true if you want to use the list as a WhiteList.");
-      regenTimer = cfg.getInt("Regen Timer", "parasite_properties", regenTimer, 0, 1024, "Amount of ticks that the parasites need to be out of combat to start regenerating.");
       cystItemBlackList = cfg.getStringList("Cyst Item BlackList", "parasite_properties", cystItemBlackList, "Items that cannot be consumed by the cyst block");
       cystDelay = cfg.getInt("Cyst Delay", "parasite_properties", cystDelay, 0, 1024, "How many seconds does a Cyst Block have to wait before it eats items.");
-      BlockInfestedLimit = cfg.getInt("Block Limit For Beckon Infestation", "parasite_properties", BlockInfestedLimit, 0, 1024, "Every x number of transformed blocks there will be a cooldown.");
-      BlockParasiteLimit = cfg.getInt("Block Limit For Biome Infestation", "parasite_properties", BlockParasiteLimit, 0, 1024, "Every x number of transformed blocks there will be a cooldown.");
+      BlockInfestedLimit = cfg.getInt("Block Limit For Beckon Infestation", "parasite_properties", BlockInfestedLimit, 0, 8192, "Every x number of transformed blocks there will be a cooldown.");
+      BlockParasiteLimit = cfg.getInt("Block Limit For Biome Infestation", "parasite_properties", BlockParasiteLimit, 0, 8192, "Every x number of transformed blocks there will be a cooldown.");
       BlockInfestedLimitCD = cfg.getInt("Block Limit For Beckon Infestation Cooldown", "parasite_properties", BlockInfestedLimitCD, 0, 1024, "Cooldown value in ticks.");
       BlockParasiteLimitCD = cfg.getInt("Block Limit For Biome Infestation Cooldown", "parasite_properties", BlockParasiteLimitCD, 0, 1024, "Cooldown value in ticks.");
       paraGore = cfg.getBoolean("Remain Blocks", "parasite_properties", paraGore, "Set to true if you want parasites to place sometimes Remain Blocks when killed.");
@@ -401,9 +464,14 @@ public class SRPConfig {
       cystActive = cfg.getBoolean("Cyst Enabled", "parasite_properties", cystActive, "Set to true if you want parasites to store blocks in their inventory and then place them in a cyst.");
       cystConsumePoint = cfg.getInt("Cyst Item Value", "parasite_properties", cystConsumePoint, 0, 1024, "Amount of points (EP) generated each time a Cyst block consume an item.");
       convertedDespawn = cfg.getBoolean("Mobs Converted Despawn", "parasite_properties", convertedDespawn, "Set to true if you want converted mobs or merged ones to despawn.");
-      worldGnatCap = cfg.getInt("Gnat Cap", "parasite_properties", worldMobCap, 0, 50000, "Gnats will not be spawned by Vermin or spawned naturally if the local number is greater than this. Natural Gnat spawns will respect the base + player caps.");
-      worldMobCap = cfg.getInt("Mob Cap", "parasite_properties", worldMobCap, 0, 50000, "Parasites will not spawn if local number is greater than this.");
+      worldGnatCap = cfg.getInt("Mob Gnat Cap", "parasite_properties", worldGnatCap, 0, 50000, "Gnats will not be spawned by Vermin or spawned naturally if the local number is greater than this. Natural Gnat spawns will respect the base + player caps.");
+      worldWaterCap = cfg.getInt("Mob Water Cap", "parasite_properties", worldWaterCap, 0, 500, "Water mobs will not be spawned naturally if the local number is greater than this.");
+      worldAirCap = cfg.getInt("Mob Air Cap", "parasite_properties", worldAirCap, 0, 500, "Air mobs will not be spawned naturally if the local number is greater than this.");
+      worldMobCap = cfg.getInt("Mob Cap Total", "parasite_properties", worldMobCap, 0, 50000, "Parasites will not spawn (by Scent/Effects) if local number is greater than this.");
+      worldSpawningMobCap = cfg.getInt("Mob Cap Spawning", "parasite_properties", worldSpawningMobCap, 0, 50000, "Parasites will not naturally spawn if local number is greater than this.");
+      worldBeckonSpawnsCap = cfg.getInt("Beckon Mob Spawn Caps", "parasite_properties", worldBeckonSpawnsCap, 0, 50000, "Beckons will summon biomass should the mob cap not exceed the base cap and this limit added together.");
       worldMobCapPlusPlayer = cfg.getInt("Mob Cap Per Player", "parasite_properties", worldMobCapPlusPlayer, 0, 50000, "Each Player will increase the mob cap by this value.");
+      mobCleanerEnabled = cfg.getBoolean("Mob Cleaner Enabled", "parasite_properties", mobCleanerEnabled, "Set to true if you want the Mob Cleaner to remove parasites from the world if they become too numerous.");
       doTileDrops = cfg.getBoolean("Mob doTileDrops", "parasite_properties", doTileDrops, "Set to true if the blocks broken by parasites should have drops.");
       orbFoodMult = cfg.getInt("Orb Exhaustion Multiplier", "parasite_properties", orbFoodMult, 0, 100, "Exhaustion multiplier if affected by an orb.");
       variantChance = (double)cfg.getFloat("Variant Spawn Chance", "parasite_properties", (float)variantChance, 0.0F, 1.0F, "Chance (1=100%) for parasites to spawn as a variant if available.");
@@ -411,7 +479,14 @@ public class SRPConfig {
       canOrbAttack = cfg.getBoolean("Orb Attacking", "parasite_properties", canOrbAttack, "Set to false if you dont want the parasites to spawn orbs.");
       stackablePotionsLimit = cfg.getStringList("Limit Potion Amplifiers", "parasite_properties", stackablePotionsLimit, "List of stackable effects amplifiers limits." + mobW3);
       incompleteCap = cfg.getInt("Incomplete Cap", "parasite_properties", incompleteCap, 0, 50, "Incomplete forms will not spawn from COTH if local number is greater than this.");
+      nexusVenkrolCap = cfg.getInt("Nexus Beckon Cap", "parasite_properties", nexusVenkrolCap, 0, 50, "Beckons will not spawn from RS, Remains, Infested Blocks if the local number is greater than this.");
+      nexusVenkrolDis = cfg.getInt("Nexus Beckon Distance", "parasite_properties", nexusVenkrolDis, 0, 50, "Minimum distance Beckons need to be from each other in order to spawn*.");
+      nexusDodCap = cfg.getInt("Nexus Dispatcher Cap", "parasite_properties", nexusDodCap, 0, 50, "Dispatcher will not spawn from Nidus if the local number is greater than this.");
+      nexusDodDis = cfg.getInt("Nexus Dispatcher Distance", "parasite_properties", nexusDodDis, 0, 50, "Minimum distance Dispatcher need to be from each other in order to spawn*.");
+      nexusLeemCap = cfg.getInt("Nexus Rooter Cap", "parasite_properties", nexusLeemCap, 0, 50, "Rooters will not spawn from other Nexus versions if the local number is greater than this.");
+      nexusLeemDis = cfg.getInt("Nexus Rooter Distance", "parasite_properties", nexusLeemDis, 0, 50, "Minimum distance Rooters need to be from each other in order to spawn*.");
       miniminiCap = cfg.getFloat("Minimum Damage Special Attack Cap", "parasite_properties", miniminiCap, 0.0F, 1000.0F, "Special attacks will not deal minimum damage if the victim's life is below this value.");
+      nexusStructures = cfg.getBoolean("Nexus Structures", "parasite_properties", nexusStructures, "Set to false if you dont want nexus versions to generate structures.");
    }
 
    private static void initPropertiesConfigSim(Configuration cfg) {
@@ -431,6 +506,17 @@ public class SRPConfig {
       feralKills = (double)cfg.getFloat("Kills for Feral Stage", "parasite_properties_assimilated", (float)feralKills, 0.0F, 100.0F, "How many kills Assimilated versions need for the Feral stage.");
    }
 
+   private static void initPropertiesConfigMar(Configuration cfg) {
+      assimaraCap = cfg.getInt("Version Assimara Damage Cap", "parasite_properties_assimara", assimaraCap, 1, 100, "Minimum number of hits required to kill Assimara versions.");
+      assimaradespawn = cfg.getBoolean("Version Assimara Despawn", "parasite_properties_assimara", assimaradespawn, "Set to true for Assimara versions to despawn.");
+      assimaraFollow = (double)cfg.getFloat("Version Assimara Follow Range", "parasite_properties_assimara", (float)assimaraFollow, 0.0F, 128.0F, "Follow range.");
+      assimaraMinDamage = cfg.getFloat("Version Assimara Minimum Damage", "parasite_properties_assimara", assimaraMinDamage, 0.0F, 1024.0F, "Minimum Damage for Assimara versions.");
+      assimaraOneMindDeathV = cfg.getInt("Version Assimara Scent Death Value", "parasite_properties_assimara", assimaraOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
+      assimaraLoosingEPValue = cfg.getInt("Version Assimara Death Penalty Evolution Value", "parasite_properties_assimara", assimaraLoosingEPValue, 0, 1000000000, "How many points parasites will lose when it is killed.");
+      assimaraSneakPen = (double)cfg.getFloat("Version Assimara Sneak Penalty", "parasite_properties_assimara", (float)assimaraSneakPen, 0.0F, 1.0F, "Penalty for parasites when someone is sneaking, the lower the value the higher the chance of not being seen, vanilla value is 0.800000011920929.");
+      assimaraInviPen = cfg.getFloat("Version Assimara Invisible Penalty", "parasite_properties_assimara", assimaraInviPen, 0.0F, 1.0F, "Penalty for parasites when someone is invisible, the lower the value the higher the chance of not being seen, vanilla value is 0.7.");
+   }
+
    private static void initPropertiesConfigFeral(Configuration cfg) {
       feralCap = cfg.getInt("Version Feral Damage Cap", "parasite_properties_feral", feralCap, 1, 100, "Minimum number of hits required to kill Feral versions.");
       feraldespawn = cfg.getBoolean("Version Feral Despawn", "parasite_properties_feral", feraldespawn, "Set to true for Feral versions to despawn.");
@@ -442,6 +528,21 @@ public class SRPConfig {
       feralLoosingEPValue = cfg.getInt("Version Feral Death Penalty Evolution Value", "parasite_properties_feral", feralLoosingEPValue, 0, 1000000000, "How many points parasites will lose when it is killed.");
       feralSneakPen = (double)cfg.getFloat("Version Feral Sneak Penalty", "parasite_properties_feral", (float)feralSneakPen, 0.0F, 1.0F, "Penalty for parasites when someone is sneaking, the lower the value the higher the chance of not being seen, vanilla value is 0.800000011920929.");
       feralInviPen = cfg.getFloat("Version Feral Invisible Penalty", "parasite_properties_feral", feralInviPen, 0.0F, 1.0F, "Penalty for parasites when someone is invisible, the lower the value the higher the chance of not being seen, vanilla value is 0.7.");
+      feralFoodSteal = cfg.getFloat("Version Feral Exhaustion", "parasite_properties_feral", feralFoodSteal, 0.0F, 1.0F, "Will increase exhaustion level by this value when it hits you.");
+      feralRegen = cfg.getFloat("Version Feral Regen", "parasite_properties_feral", feralRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
+      feralMult = (double)cfg.getFloat("Version Feral Remain Spawn", "parasite_properties_feral", (float)feralMult, 0.0F, 1.0F, "Chance to spawn remains when receiving damage");
+   }
+
+   private static void initPropertiesConfigHi(Configuration cfg) {
+      hijackedCap = cfg.getInt("Version Hijacked Damage Cap", "parasite_properties_hijacked", hijackedCap, 1, 100, "Minimum number of hits required to kill Hijacked versions.");
+      hijackeddespawn = cfg.getBoolean("Version Hijacked Despawn", "parasite_properties_hijacked", hijackeddespawn, "Set to true for Hijacked versions to despawn.");
+      hijackedFollow = (double)cfg.getFloat("Version Hijacked Follow Range", "parasite_properties_hijacked", (float)hijackedFollow, 0.0F, 128.0F, "Follow range.");
+      hijackedMinDamage = cfg.getFloat("Version Hijacked Minimum Damage", "parasite_properties_hijacked", hijackedMinDamage, 0.0F, 1024.0F, "Minimum Damage for Hijacked versions.");
+      hijackedOneMindDeathV = cfg.getInt("Version Hijacked Scent Death Value", "parasite_properties_hijacked", hijackedOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
+      hijackedXPValue = cfg.getInt("Version Hijacked XP Value", "parasite_properties_hijacked", hijackedXPValue, 1, 50000, "XP value.");
+      hijackedLoosingEPValue = cfg.getInt("Version Hijacked Death Penalty Evolution Value", "parasite_properties_hijacked", hijackedLoosingEPValue, 0, 1000000000, "How many points parasites will lose when it is killed.");
+      hijackedSneakPen = (double)cfg.getFloat("Version Hijacked Sneak Penalty", "parasite_properties_hijacked", (float)hijackedSneakPen, 0.0F, 1.0F, "Penalty for parasites when someone is sneaking, the lower the value the higher the chance of not being seen, vanilla value is 0.800000011920929.");
+      hijackedInviPen = cfg.getFloat("Version Hijacked Invisible Penalty", "parasite_properties_hijacked", hijackedInviPen, 0.0F, 1.0F, "Penalty for parasites when someone is invisible, the lower the value the higher the chance of not being seen, vanilla value is 0.7.");
    }
 
    private static void initPropertiesConfigPri(Configuration cfg) {
@@ -455,7 +556,7 @@ public class SRPConfig {
       adaptedKills = (double)cfg.getFloat("Kills for Adapted Stage", "parasite_properties_primitive", (float)adaptedKills, 0.0F, 100.0F, "How many kills Primitive versions need for the Adapted stage.");
       primitiveFollow = (double)cfg.getFloat("Version Primitive Follow Range", "parasite_properties_primitive", (float)primitiveFollow, 0.0F, 128.0F, "Follow range.");
       primitiveMinDamage = cfg.getFloat("Version Primitive Minimum Damage", "parasite_properties_primitive", primitiveMinDamage, 0.0F, 1024.0F, "Minimum Damage for Primitive versions.");
-      primitiveRegen = cfg.getFloat("Version Primitive Regen", "parasite_properties_primitive", primitiveRegen, 0.0F, 1024.0F, "How much they will heal if not in combat.");
+      primitiveRegen = cfg.getFloat("Version Primitive Regen", "parasite_properties_primitive", primitiveRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
       primitiveOneMindDeathV = cfg.getInt("Version Primitive Scent Death Value", "parasite_properties_primitive", primitiveOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
       primitiveXPValue = cfg.getInt("Version Primitive XP Value", "parasite_properties_primitive", primitiveXPValue, 1, 50000, "XP value.");
       primitiveRemainValue = cfg.getInt("Version Primitive Remain Value", "parasite_properties_primitive", primitiveRemainValue, 1, 50000, "Life points required to be rebuilt.");
@@ -479,7 +580,7 @@ public class SRPConfig {
       adapteddespawn = cfg.getBoolean("Version Adapted Despawn", "parasite_properties_adapted", adapteddespawn, "Set to true for adapted versions to despawn.");
       adaptedFollow = (double)cfg.getFloat("Version Adapted Follow Range", "parasite_properties_adapted", (float)adaptedFollow, 0.0F, 128.0F, "Follow range.");
       adaptedMinDamage = cfg.getFloat("Version Adapted Minimum Damage", "parasite_properties_adapted", adaptedMinDamage, 0.0F, 1024.0F, "Minimum Damage for Adapted versions.");
-      adaptedRegen = cfg.getFloat("Version Adapted Regen", "parasite_properties_adapted", adaptedRegen, 0.0F, 1024.0F, "How much they will heal if not in combat.");
+      adaptedRegen = cfg.getFloat("Version Adapted Regen", "parasite_properties_adapted", adaptedRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
       adaptedOneMindDeathV = cfg.getInt("Version Adapted Scent Death Value", "parasite_properties_adapted", adaptedOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
       adaptedXPValue = cfg.getInt("Version Adapted XP Value", "parasite_properties_adapted", adaptedXPValue, 1, 50000, "XP value.");
       adaptedRemainValue = cfg.getInt("Version Adapted Remain Value", "parasite_properties_adapted", adaptedRemainValue, 1, 50000, "Life points required to be rebuilt.");
@@ -503,7 +604,7 @@ public class SRPConfig {
       puredespawn = cfg.getBoolean("Version Pure Despawn", "parasite_properties_pure", puredespawn, "Set to true for pure mobs to despawn.");
       pureFollow = (double)cfg.getFloat("Version Pure Follow Range", "parasite_properties_pure", (float)pureFollow, 0.0F, 128.0F, "Follow range.");
       pureMinDamage = cfg.getFloat("Version Pure Minimum Damage", "parasite_properties_pure", pureMinDamage, 0.0F, 1024.0F, "Minimum Damage for Pure versions.");
-      pureRegen = cfg.getFloat("Version Pure Regen", "parasite_properties_pure", pureRegen, 0.0F, 1024.0F, "How much they will heal if not in combat.");
+      pureRegen = cfg.getFloat("Version Pure Regen", "parasite_properties_pure", pureRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
       pureOneMindDeathV = cfg.getInt("Version Pure Scent Death Value", "parasite_properties_pure", pureOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
       pureXPValue = cfg.getInt("Version Pure XP Value", "parasite_properties_pure", pureXPValue, 1, 50000, "XP value.");
       pureRemainValue = cfg.getInt("Version Pure Remain Value", "parasite_properties_pure", pureRemainValue, 1, 50000, "Life points required to be rebuilt.");
@@ -529,7 +630,7 @@ public class SRPConfig {
       preeminentdespawn = cfg.getBoolean("Version Preeminent Despawn", "parasite_properties_preeminent", preeminentdespawn, "Set to true for preeminent mobs to despawn.");
       preeminentFollow = (double)cfg.getFloat("Version Preeminent Follow Range", "parasite_properties_preeminent", (float)preeminentFollow, 0.0F, 128.0F, "Follow range.");
       preeminentMinDamage = cfg.getFloat("Version Preeminent Minimum Damage", "parasite_properties_preeminent", preeminentMinDamage, 0.0F, 1024.0F, "Minimum Damage for Preeminent versions.");
-      preeminentRegen = cfg.getFloat("Version Preeminent Regen", "parasite_properties_preeminent", preeminentRegen, 0.0F, 1024.0F, "How much they will heal if not in combat.");
+      preeminentRegen = cfg.getFloat("Version Preeminent Regen", "parasite_properties_preeminent", preeminentRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
       preeminentOneMindDeathV = cfg.getInt("Version Preeminent Scent Death Value", "parasite_properties_preeminent", preeminentOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
       preeminentXPValue = cfg.getInt("Version Preeminent XP Value", "parasite_properties_preeminent", preeminentXPValue, 1, 50000, "XP value.");
       preeminentRemainValue = cfg.getInt("Version Preeminent Remain Value", "parasite_properties_preeminent", preeminentRemainValue, 1, 50000, "Life points required to be rebuilt.");
@@ -544,6 +645,32 @@ public class SRPConfig {
       preeminentWalls = cfg.getBoolean("Version Preeminent Can't See Through Walls", "parasite_properties_preeminent", preeminentWalls, "Set to false if you want the view check to be performed when searching for enemies.");
    }
 
+   private static void initPropertiesConfigDer(Configuration cfg) {
+      derivedPointRed = cfg.getFloat("Version Derived Point Reduction Value", "parasite_properties_derived", derivedPointRed, 0.0F, 100.0F, "Value for each point, used to reduce damage taken.");
+      derivedPointCap = cfg.getInt("Version Derived Point Reduction Cap", "parasite_properties_derived", derivedPointCap, 0, 100, "Cap of points used to reduce damage taken.");
+      derivedPointDamCap = cfg.getInt("Version Derived Point Reduction Total Cap", "parasite_properties_derived", derivedPointDamCap, 0, 1000, "How many damage types the version can learn and adapt.");
+      derivedChanceLe = (double)cfg.getFloat("Version Derived Point Chance to Learn", "parasite_properties_derived", (float)derivedChanceLe, 0.0F, 1.0F, "Chance to adapt (1=100%) to the damage.");
+      derivedChanceLeFire = (double)cfg.getFloat("Version Derived Point Chance to Fail", "parasite_properties_derived", (float)derivedChanceLeFire, 0.0F, 1.0F, "Chance to fail adaptation if its on fire (1=100%).");
+      derivedCap = cfg.getInt("Version Derived Damage Cap", "parasite_properties_derived", derivedCap, 1, 100, "Minimum number of hits required to kill Derived versions.");
+      deriveddespawn = cfg.getBoolean("Version Derived Despawn", "parasite_properties_derived", deriveddespawn, "Set to true for derived versions to despawn.");
+      derivedFollow = (double)cfg.getFloat("Version Derived Follow Range", "parasite_properties_derived", (float)derivedFollow, 0.0F, 128.0F, "Follow range.");
+      derivedMinDamage = cfg.getFloat("Version Derived Minimum Damage", "parasite_properties_derived", derivedMinDamage, 0.0F, 1024.0F, "Minimum Damage for Derived versions.");
+      derivedRegen = cfg.getFloat("Version Derived Regen", "parasite_properties_derived", derivedRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
+      derivedOneMindDeathV = cfg.getInt("Version Derived Scent Death Value", "parasite_properties_derived", derivedOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
+      derivedXPValue = cfg.getInt("Version Derived XP Value", "parasite_properties_derived", derivedXPValue, 1, 50000, "XP value.");
+      derivedRemainValue = cfg.getInt("Version Derived Remain Value", "parasite_properties_derived", derivedRemainValue, 1, 50000, "Life points required to be rebuilt.");
+      derivedLoosingEPValue = cfg.getInt("Version Derived Death Penalty Evolution Value", "parasite_properties_derived", derivedLoosingEPValue, 0, 1000000000, "How many points parasites will lose when it is killed.");
+      derivedFoodSteal = cfg.getFloat("Version Derived Exhaustion", "parasite_properties_derived", derivedFoodSteal, 0.0F, 100.0F, "Will increase exhaustion level by this value when it hits you.");
+      derivedItemOrbCooldown = cfg.getInt("Version Derived Orb Item Cooldown", "parasite_properties_derived", derivedItemOrbCooldown, 0, 1000000000, "Cooldown (seconds) added to items by their orb.");
+      derivedFoodChance = (double)cfg.getFloat("Version Derived Food Item Chance", "parasite_properties_derived", (float)derivedFoodChance, 0.0F, 1.0F, "Chance (1=100%) of contaminating food when hitting you.");
+      derivedFoodAmount = cfg.getInt("Version Derived Food Item Amount", "parasite_properties_derived", derivedFoodAmount, 0, 1000000000, "Maximum amount of food to be contaminated.");
+      derivedSneakPen = (double)cfg.getFloat("Version Derived Sneak Penalty", "parasite_properties_derived", (float)derivedSneakPen, 0.0F, 1.0F, "Penalty for parasites when someone is sneaking, the lower the value the higher the chance of not being seen, vanilla value is 0.800000011920929.");
+      derivedInviPen = cfg.getFloat("Version Derived Invisible Penalty", "parasite_properties_derived", derivedInviPen, 0.0F, 1.0F, "Penalty for parasites when someone is invisible, the lower the value the higher the chance of not being seen, vanilla value is 0.7.");
+      derivedWalls = cfg.getBoolean("Version Derived Can't See Through Walls", "parasite_properties_derived", derivedWalls, "Set to false if you want the view check to be performed when searching for enemies.");
+      derivedHackHealing = cfg.getFloat("Version Derived NeuroLock Healing", "parasite_properties_derived", derivedHackHealing, 0.0F, 1.0F, "Each positive effect will heal this by % amount, multiplied by amplifier -ticks:potioneffect:startingamplifier-");
+      derivedHackingEffects = cfg.getStringList("Version Derived NeuroLock Effects", "parasite_properties_derived", derivedHackingEffects, "List of effects what will apply to its target");
+   }
+
    private static void initPropertiesConfigAnc(Configuration cfg) {
       ancientPointRed = cfg.getFloat("Version Ancient Point Reduction Value", "parasite_properties_ancient", ancientPointRed, 0.0F, 100.0F, "Value for each point, used to reduce damage taken.");
       ancientPointCap = cfg.getInt("Version Ancient Point Reduction Cap", "parasite_properties_ancient", ancientPointCap, 0, 100, "Cap of points used to reduce damage taken.");
@@ -554,7 +681,7 @@ public class SRPConfig {
       ancientdespawn = cfg.getBoolean("Version Ancient Despawn", "parasite_properties_ancient", ancientdespawn, "Set to true for ancient mobs to despawn.");
       ancientFollow = (double)cfg.getFloat("Version Ancient Follow Range", "parasite_properties_ancient", (float)ancientFollow, 0.0F, 128.0F, "Follow range.");
       ancientMinDamage = cfg.getFloat("Version Ancient Minimum Damage", "parasite_properties_ancient", ancientMinDamage, 0.0F, 1024.0F, "Minimum Damage for Ancient versions.");
-      ancientRegen = cfg.getFloat("Version Ancient Regen", "parasite_properties_ancient", ancientRegen, 0.0F, 1024.0F, "How much they will heal if not in combat.");
+      ancientRegen = cfg.getFloat("Version Ancient Regen", "parasite_properties_ancient", ancientRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
       ancientOneMindDeathV = cfg.getInt("Version Ancient Scent Death Value", "parasite_properties_ancient", ancientOneMindDeathV, 1, 1000, "Death value set in EntityParasiticScent, used if parasite_collective_consciousness is enabled.");
       ancientXPValue = cfg.getInt("Version Ancient XP Value", "parasite_properties_ancient", ancientXPValue, 1, 50000, "XP value.");
       ancientLoosingEPValue = cfg.getInt("Version Ancient Death Penalty Evolution Value", "parasite_properties_ancient", ancientLoosingEPValue, 0, 1000000000, "How many points parasites will lose when it is killed.");
@@ -614,7 +741,7 @@ public class SRPConfig {
       turretCap = cfg.getInt("Deterrent Damage Cap", "parasite_properties_deterrent", turretCap, 1, 100, "Minimum number of hits required to kill a Deterrent.");
       turretFollow = (double)cfg.getFloat("Deterrent Follow Range", "parasite_properties_deterrent", (float)turretFollow, 0.0F, 128.0F, "Follow range.");
       turretMinDamage = cfg.getFloat("Deterrent Minimum Damage", "parasite_properties_deterrent", turretMinDamage, 0.0F, 1024.0F, "Minimum Damage for Deterrent versions.");
-      turretRegen = cfg.getFloat("Version Deterrent Regen", "parasite_properties_deterrent", turretRegen, 0.0F, 1024.0F, "How much they will heal if not in combat.");
+      turretRegen = cfg.getFloat("Version Deterrent Regen", "parasite_properties_deterrent", turretRegen, 0.0F, 1024.0F, "How much they will heal each second if available.");
       turretXPValue = cfg.getInt("Version Deterrent XP Value", "parasite_properties_deterrent", turretXPValue, 1, 50000, "XP value.");
       turretLoosingEPValue = cfg.getInt("Version Deterrent Death Penalty Evolution Value", "parasite_properties_deterrent", turretLoosingEPValue, 0, 1000000000, "How many points parasites will lose when it is killed.");
    }
@@ -624,6 +751,7 @@ public class SRPConfig {
       cfg.addCustomCategoryComment("tools", "Tools");
       weapon_living_durability = cfg.getInt("Living Weapons Durability", "tools", weapon_living_durability, 0, 10000, "Durability for the Living Weapons.");
       weapon_livingSentient_HP_needed = cfg.getInt("Living Weapons HP Evolve", "tools", weapon_livingSentient_HP_needed, 0, 2000000000, "Value needed in order for Living weapons to evolve into Sentient Weapons.");
+      weapon_livingSentient_DAMAGE_needed = cfg.getInt("Living Armor DAMAGE Evolve", "tools", weapon_livingSentient_DAMAGE_needed, 0, 2000000000, "Value needed in order for Living armor to evolve into Sentient Armor.");
       weapon_scythe_damage = cfg.getInt("Scythe Living Damage", "tools", weapon_scythe_damage, 0, 1024, "Damage for the Living Scythe.");
       weapon_scythe_range = cfg.getFloat("Scythe Living Range", "tools", weapon_scythe_range, 0.0F, 100.0F, "Range for the Living Scythe.");
       weapon_scythe_S_damage = cfg.getInt("Scythe Sentient Damage", "tools", weapon_scythe_S_damage, 0, 1024, "Damage for the Sentient Scythe.");
@@ -695,11 +823,14 @@ public class SRPConfig {
          initGeneralConfig(cfg);
          initPropertiesConfig(cfg);
          initPropertiesConfigSim(cfg);
+         initPropertiesConfigMar(cfg);
          initPropertiesConfigFeral(cfg);
+         initPropertiesConfigHi(cfg);
          initPropertiesConfigPri(cfg);
          initPropertiesConfigAda(cfg);
          initPropertiesConfigPure(cfg);
          initPropertiesConfigPreeminent(cfg);
+         initPropertiesConfigDer(cfg);
          initPropertiesConfigAnc(cfg);
          initPropertiesConfigNex(cfg);
          initPropertiesConfigDet(cfg);

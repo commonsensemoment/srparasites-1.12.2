@@ -4,7 +4,11 @@
     "model": "srparasites:parasitemouth"
   },
   "variants": {
-    "normal": { "model": "srparasites:parasitemouth" },
-    "inventory": [{}]
+    "normal": {
+      "model": "srparasites:parasitemouth"
+    },
+    "inventory": [
+      {}
+    ]
   }
 }

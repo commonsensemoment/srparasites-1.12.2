@@ -16,8 +16,8 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -28,7 +28,6 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.DifficultyInstance;
@@ -40,6 +39,10 @@ public class EntityBano extends EntityPPrimitive {
    public EntityBano(World worldIn) {
       super(worldIn);
       this.func_70105_a(0.9F, 2.9F);
+   }
+
+   protected boolean canRandomBlock() {
+      return false;
    }
 
    public int getParasiteIDRegister() {
@@ -79,7 +82,7 @@ public class EntityBano extends EntityPPrimitive {
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && entityIn instanceof EntityLivingBase) {
          switch (this.getSkin()) {
@@ -134,10 +137,6 @@ public class EntityBano extends EntityPPrimitive {
       }
 
       this.body = in;
-   }
-
-   public static void registerFixesBano(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityBano.class);
    }
 
    public void func_70074_a(EntityLivingBase entityLivingIn) {

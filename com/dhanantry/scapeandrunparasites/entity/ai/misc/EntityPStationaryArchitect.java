@@ -1,19 +1,24 @@
 package com.dhanantry.scapeandrunparasites.entity.ai.misc;
 
 import com.dhanantry.scapeandrunparasites.block.BlockInfestedStain;
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteFog;
 import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityBomb;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteBase;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
@@ -31,7 +36,6 @@ public abstract class EntityPStationaryArchitect extends EntityPStationary imple
    protected boolean convert = true;
    protected int[] mobID;
    protected int[] mobPT;
-   protected boolean rsSpawned = false;
    protected byte stage;
    protected float body;
    public int neededTime;
@@ -82,7 +86,6 @@ public abstract class EntityPStationaryArchitect extends EntityPStationary imple
          --this.topParticles;
       }
 
-      this.freeDead();
       if (this.bombC > 0) {
          --this.bombC;
       }
@@ -90,34 +93,62 @@ public abstract class EntityPStationaryArchitect extends EntityPStationary imple
    }
 
    protected boolean func_184645_a(EntityPlayer player, EnumHand hand) {
-      Item wea = player.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b();
-      if (wea == SRPItems.itemEvolve) {
-         this.canChangeVariant = true;
-         this.setActualT(100000000);
-         this.setActualT(100000000);
+      if (hand == EnumHand.MAIN_HAND && !this.field_70170_p.field_72995_K) {
+         Item wea = player.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b();
+         if (wea == SRPItems.itemEvolve) {
+            this.canChangeVariant = true;
+            this.setActualT(100000000);
+            this.setActualT(100000000);
+            return true;
+         } else if (wea == SRPItems.itembase) {
+            this.generateStructure();
+            return true;
+         } else {
+            return super.func_184645_a(player, hand);
+         }
+      } else {
+         return super.func_184645_a(player, hand);
       }
-
-      return super.func_184645_a(player, hand);
    }
 
-   protected void freeDead() {
-      if (!this.field_70170_p.field_72995_K && this.field_70128_L) {
-         if (this.convert || this.getRSChance(this.phaseCreated) == (double)0.0F) {
-            World world = this.field_70170_p;
-            BlockPos floor = (new BlockPos(this)).func_177977_b();
-            Block bbb = world.func_180495_p(floor).func_177230_c();
-            if (bbb == SRPBlocks.InfestedStain || bbb == SRPBlocks.InfestedRubble) {
-               int meta = bbb.func_176201_c(world.func_180495_p(floor));
-               if (meta <= SRPConfigSystems.rsBlockRevertStage && meta <= this.stage || this.getRSChance(this.phaseCreated) == (double)0.0F) {
-                  this.field_70170_p.func_175656_a(floor, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, 5));
-                  world.func_175654_a(floor, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, 5).func_177230_c(), 40, 5);
+   public void func_70645_a(DamageSource cause) {
+      super.func_70645_a(cause);
+      if (!this.field_70170_p.field_72995_K) {
+         int i1 = this.func_180425_c().func_177956_o();
+         double l1 = (double)this.func_180425_c().func_177958_n();
+         double i2 = (double)this.func_180425_c().func_177952_p();
+         int BGrange = 2;
+
+         for(int k2 = -1 * BGrange; k2 <= 1 * BGrange; ++k2) {
+            for(int l2 = -1 * BGrange; l2 <= 1 * BGrange; ++l2) {
+               for(int j = -1 * BGrange; j <= 1 * BGrange; ++j) {
+                  double i3 = l1 + (double)k2;
+                  double k = (double)(i1 + j);
+                  double l = i2 + (double)l2;
+                  BlockPos blockpos = new BlockPos(i3, k, l);
+                  IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
+                  Block block = iblockstate.func_177230_c();
+                  if (block == SRPBlocks.ParasiteFog) {
+                     this.field_70170_p.func_175656_a(blockpos, SRPBlocks.ParasiteFog.func_176223_P().func_177226_a(BlockParasiteFog.STAGE, 2));
+                  }
                }
             }
          }
 
-         if (this.rsSpawned) {
-            SRPWorldData data = SRPWorldData.get(this.field_70170_p);
-            data.setCurrentV(-1);
+         if (SRPConfigWorld.originActivated) {
+            return;
+         }
+
+         if (this.convert || ParasiteEventEntity.getRSchance(this.field_70170_p) == (double)0.0F || !SRPConfigSystems.useEvolution && (double)SRPConfigSystems.rschance == (double)0.0F) {
+            BlockPos floor = (new BlockPos(this)).func_177977_b();
+            Block bbb = this.field_70170_p.func_180495_p(floor).func_177230_c();
+            if (bbb == SRPBlocks.InfestedStain || bbb == SRPBlocks.InfestedRubble) {
+               int meta = bbb.func_176201_c(this.field_70170_p.func_180495_p(floor));
+               if (meta <= SRPConfigSystems.rsBlockRevertStage && meta <= this.stage || ParasiteEventEntity.getRSchance(this.field_70170_p) == (double)0.0F) {
+                  this.field_70170_p.func_175656_a(floor, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, 5));
+                  this.field_70170_p.func_175654_a(floor, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, 5).func_177230_c(), 40, 5);
+               }
+            }
          }
       }
 
@@ -145,8 +176,8 @@ public abstract class EntityPStationaryArchitect extends EntityPStationary imple
    public int IDable() {
       int flag = 0;
 
-      for(int i = 0; i < this.mobID.length; ++i) {
-         if (this.mobID[i] == -777) {
+      for(int j : this.mobID) {
+         if (j == -777) {
             ++flag;
          }
       }
@@ -192,69 +223,67 @@ public abstract class EntityPStationaryArchitect extends EntityPStationary imple
       this.actualP += i;
    }
 
-   public void setRSSpawned(boolean in) {
-      this.rsSpawned = in;
-   }
-
-   public boolean getRSSpawned() {
-      return this.rsSpawned;
-   }
-
    public abstract float getBombDamage();
 
+   public abstract void generateStructure();
+
    public boolean func_70692_ba() {
-      return this.field_70170_p.func_180494_b(this.func_180425_c()) instanceof BiomeParasite ? true : super.func_70692_ba();
+      return this.field_70170_p.func_180494_b(this.func_180425_c()) instanceof BiomeParasiteBase ? true : super.func_70692_ba();
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
-      float red = this.getParasiteStatus() == 0 ? 0.4F : 1.0F;
-      boolean flag = super.func_70097_a(source, amount * red);
-      if (flag && this.bombC == 0 && source != DamageSource.field_76380_i) {
-         if (!(source.func_76346_g() instanceof EntityLivingBase)) {
-            return flag;
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
+      if (source == DamageSource.field_76376_m && this.func_70644_a(MobEffects.field_76436_u) && amount == 1.0F) {
+         this.func_70691_i(1.0F * this.genePoisonHealing);
+         return false;
+      } else {
+         float red = this.getParasiteStatus() == 0 ? 0.4F : 1.0F;
+         boolean flag = super.func_70097_a(source, amount * red);
+         if (flag && this.bombC == 0 && source != DamageSource.field_76380_i) {
+            if (!(source.func_76346_g() instanceof EntityLivingBase)) {
+               return flag;
+            }
+
+            if (source.func_76346_g().func_70068_e(this) > (double)36.0F) {
+               return flag;
+            }
+
+            for(int i = 0; i < this.stage * 2; ++i) {
+               double d0 = (double)((float)this.field_70165_t + this.field_70170_p.field_73012_v.nextFloat());
+               double d1 = (double)((float)this.field_70163_u + this.field_70170_p.field_73012_v.nextFloat());
+               double d2 = (double)((float)this.field_70161_v + this.field_70170_p.field_73012_v.nextFloat());
+               double d3 = d0 - this.field_70165_t;
+               double d4 = d1 - this.field_70163_u;
+               double d5 = d2 - this.field_70161_v;
+               double d6 = (double)MathHelper.func_76133_a(d3 * d3 + d4 * d4 + d5 * d5);
+               d3 /= d6;
+               d4 /= d6;
+               d5 /= d6;
+               double d7 = (double)0.5F / (d6 / (double)4.0F + 0.1);
+               d7 *= (double)(this.field_70170_p.field_73012_v.nextFloat() * this.field_70170_p.field_73012_v.nextFloat() + 0.65F);
+               d3 *= d7;
+               d4 = d4 * d7 * (double)this.stage * (double)3.0F;
+               d5 *= d7;
+               EntityBomb bomb = new EntityBomb(this.field_70170_p, this, false);
+               bomb.setFuse(60);
+               bomb.setStren(0.0F);
+               bomb.setSkin(1);
+               bomb.setDamage(this.getBombDamage(), this.stage);
+               bomb.field_70125_A -= -20.0F;
+               bomb.func_82149_j(this);
+               bomb.setMotion(d3, d4, d5, 0.35, (double)((float)this.stage / 10.0F * 2.0F));
+               this.field_70170_p.func_72838_d(bomb);
+               bomb.updateSTR();
+            }
+
+            this.bombC = 80;
          }
 
-         if (source.func_76346_g().func_70068_e(this) > (double)36.0F) {
-            return flag;
-         }
-
-         for(int i = 0; i < this.stage * 2; ++i) {
-            double d0 = (double)((float)this.field_70165_t + this.field_70170_p.field_73012_v.nextFloat());
-            double d1 = (double)((float)this.field_70163_u + this.field_70170_p.field_73012_v.nextFloat());
-            double d2 = (double)((float)this.field_70161_v + this.field_70170_p.field_73012_v.nextFloat());
-            double d3 = d0 - this.field_70165_t;
-            double d4 = d1 - this.field_70163_u;
-            double d5 = d2 - this.field_70161_v;
-            double d6 = (double)MathHelper.func_76133_a(d3 * d3 + d4 * d4 + d5 * d5);
-            d3 /= d6;
-            d4 /= d6;
-            d5 /= d6;
-            double d7 = (double)0.5F / (d6 / (double)4.0F + 0.1);
-            d7 *= (double)(this.field_70170_p.field_73012_v.nextFloat() * this.field_70170_p.field_73012_v.nextFloat() + 0.65F);
-            d3 *= d7;
-            d4 = d4 * d7 * (double)this.stage * (double)3.0F;
-            d5 *= d7;
-            EntityBomb bomb = new EntityBomb(this.field_70170_p, this, false);
-            bomb.setFuse(60);
-            bomb.setStren(0.0F);
-            bomb.setSkin(1);
-            bomb.setDamage(this.getBombDamage(), this.stage);
-            bomb.field_70125_A -= -20.0F;
-            bomb.func_82149_j(this);
-            bomb.setMotion(d3, d4, d5, 0.35, (double)((float)this.stage / 10.0F * 2.0F));
-            this.field_70170_p.func_72838_d(bomb);
-            bomb.updateSTR();
-         }
-
-         this.bombC = 80;
+         return flag;
       }
-
-      return flag;
    }
 
    public void func_70014_b(NBTTagCompound compound) {
       super.func_70014_b(compound);
-      compound.func_74757_a("belongtors", this.getRSSpawned());
       compound.func_74768_a("tickse", this.actualTime);
       compound.func_74768_a("neededtime", this.neededTime);
       compound.func_74757_a("cangrowto", this.canGrowTo);
@@ -262,10 +291,6 @@ public abstract class EntityPStationaryArchitect extends EntityPStationary imple
 
    public void func_70037_a(NBTTagCompound compound) {
       super.func_70037_a(compound);
-      if (compound.func_150297_b("belongtors", 99)) {
-         this.setRSSpawned(compound.func_74767_n("belongtors"));
-      }
-
       if (compound.func_150297_b("tickse", 99)) {
          this.actualTime = compound.func_74762_e("tickse");
       }

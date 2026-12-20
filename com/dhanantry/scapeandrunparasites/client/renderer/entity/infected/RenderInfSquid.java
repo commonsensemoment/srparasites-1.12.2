@@ -1,12 +1,12 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfSquid;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfSquid;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderInfSquid extends RenderLiving<EntityInfSquid> {
+public class RenderInfSquid extends RenderSRP<EntityInfSquid> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/squid.png");
 
    public RenderInfSquid(RenderManager manager) {

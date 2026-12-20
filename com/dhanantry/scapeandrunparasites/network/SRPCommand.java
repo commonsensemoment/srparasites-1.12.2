@@ -2,6 +2,7 @@ package com.dhanantry.scapeandrunparasites.network;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommand;
 import net.minecraft.command.ICommandSender;
@@ -69,7 +70,7 @@ public class SRPCommand implements ICommand {
       List<String> atm = new ArrayList();
       atm.add("sentry");
       atm.add("carrier_heavy");
-      return atm;
+      return args.length == 1 ? CommandBase.func_175762_a(args, atm) : atm;
    }
 
    public boolean func_82358_a(String[] args, int index) {

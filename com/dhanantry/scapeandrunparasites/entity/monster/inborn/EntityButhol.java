@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackSwell;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINearestAttackableTargetStatus;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
@@ -13,6 +14,7 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import com.google.common.base.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.entity.EntityLiving;
@@ -35,7 +37,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -44,7 +45,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
 
-public class EntityButhol extends EntityParasiteBase {
+public class EntityButhol extends EntityParasiteBase implements EntityCanFly {
    private EntityAIFlightLimits flightLimit;
    private int maxY;
    protected static final DataParameter<Byte> VEX_FLAGS;
@@ -163,6 +164,7 @@ public class EntityButhol extends EntityParasiteBase {
                   if (!(mob instanceof EntityParasiteBase)) {
                      mob.func_70097_a(DamageSource.field_82727_n, (float)this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111126_e());
                      SRPPotions.applyStackPotion(SRPPotions.VIRA_E, mob, 400, 1);
+                     mob.func_70690_d(new PotionEffect(SRPPotions.VOMIT_E, 400, 0, false, true));
                   }
                }
 
@@ -182,6 +184,7 @@ public class EntityButhol extends EntityParasiteBase {
                for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
                   if (!(mob instanceof EntityParasiteBase)) {
                      SRPPotions.applyStackPotion(SRPPotions.VIRA_E, mob, 400, 1);
+                     mob.func_70690_d(new PotionEffect(SRPPotions.VOMIT_E, 400, 0, false, true));
                   }
                }
 
@@ -189,7 +192,7 @@ public class EntityButhol extends EntityParasiteBase {
                this.field_70729_aU = true;
                this.func_70106_y();
                this.spawnLingeringCloud();
-               ParasiteEventEntity.spawnM(this, SRPConfigMobs.butholMobs, 0, false, this.func_95999_t());
+               ParasiteSummon.spawnM(this, SRPConfigMobs.butholMobs, 0, false, this.func_95999_t());
             }
 
       }
@@ -199,7 +202,7 @@ public class EntityButhol extends EntityParasiteBase {
       switch (this.getSkin()) {
          case 1:
             EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-            entityareaeffectcloud.setRadius(this.field_70130_N * 3.0F, this.field_70131_O);
+            entityareaeffectcloud.setRadius(this.field_70130_N * 3.5F, 0.5F);
             entityareaeffectcloud.setWaitTime(10);
             entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
             entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
@@ -210,7 +213,7 @@ public class EntityButhol extends EntityParasiteBase {
             return;
          default:
             EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-            entityareaeffectcloud.setRadius(this.field_70130_N * 2.0F, this.field_70131_O);
+            entityareaeffectcloud.setRadius(this.field_70130_N * 3.5F, 0.5F);
             entityareaeffectcloud.setWaitTime(10);
             entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
             entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
@@ -219,10 +222,6 @@ public class EntityButhol extends EntityParasiteBase {
             entityareaeffectcloud.addEffect(new PotionEffect(SRPPotions.VIRA_E, 3600, 0, false, false));
             this.field_70170_p.func_72838_d(entityareaeffectcloud);
       }
-   }
-
-   public static void registerFixesButhol(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityButhol.class);
    }
 
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {

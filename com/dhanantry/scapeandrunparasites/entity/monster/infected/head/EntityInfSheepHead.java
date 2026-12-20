@@ -13,15 +13,18 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
+import net.minecraft.entity.ai.EntityAILeapAtTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
@@ -32,7 +35,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -41,6 +43,7 @@ public class EntityInfSheepHead extends EntityPInfected {
       super(worldIn);
       this.func_70105_a(0.7F, 0.7F);
       this.killcount = (double)-10.0F;
+      this.attackSpeedT = 15;
    }
 
    public int getParasiteIDRegister() {
@@ -53,15 +56,16 @@ public class EntityInfSheepHead extends EntityPInfected {
 
    protected void func_184651_r() {
       this.field_70714_bg.func_75776_a(0, new EntityAISkill(this, 40, 100, 3, true, 14));
-      this.setskillLeapValues(0.7F, (double)1.5F, 0);
+      this.setskillLeapValues(0.7F, (double)2.5F, 0);
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimming(this));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
+      this.field_70714_bg.func_75776_a(2, new EntityAILeapAtTarget(this, 0.4F));
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F));
-      this.field_70714_bg.func_75776_a(4, new EntityAIAvoidOrAttack(this, 0.5F));
+      this.field_70714_bg.func_75776_a(4, new EntityAIAvoidOrAttack(this, 0.5F, 10, 2));
       this.field_70714_bg.func_75776_a(5, new EntityAIAvoidEntityStatus(this, EntityLivingBase.class, new Predicate<EntityLivingBase>() {
-         public boolean apply(@Nullable EntityLivingBase entity) {
-            return !(entity instanceof EntityWaterMob) && !(entity instanceof EntityCreeper) && !(entity instanceof EntityParasiteBase) && !(entity instanceof EntityAnimal);
+         public boolean apply(@Nullable EntityLivingBase e) {
+            return !(e instanceof EntityWaterMob) && !(e instanceof EntityCreeper) && !(e instanceof EntityParasiteBase) && !(e instanceof EntityAnimal);
          }
       }, 8.0F, 1.3));
       this.field_70715_bh.func_75776_a(5, new EntityAINearestAttackableTarget(this, EntityInhooM.class, true));
@@ -81,7 +85,7 @@ public class EntityInfSheepHead extends EntityPInfected {
       return 0.6F;
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (entityIn instanceof EntityInhooM && entityIn.func_70089_S() && this.func_70089_S()) {
          ParasiteEventEntity.spawnNext(this, new EntityInfSheep(this.field_70170_p), true, false);
          ((EntityParasiteBase)entityIn).particleStatus((byte)7);
@@ -89,6 +93,13 @@ public class EntityInfSheepHead extends EntityPInfected {
          return true;
       } else {
          return super.func_70652_k(entityIn);
+      }
+   }
+
+   public void func_70636_d() {
+      super.func_70636_d();
+      if (!this.field_70170_p.field_72995_K && SRPConfigSystems.disloGiveBodies && this.func_70089_S() && this.srpTicks == 10 && SRPSaveData.get(this.field_70170_p, 44).getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 20) >= 1) {
+         ParasiteEventEntity.spawnNext(this, new EntityInfSheep(this.field_70170_p), true, false);
       }
    }
 
@@ -112,10 +123,6 @@ public class EntityInfSheepHead extends EntityPInfected {
       } else {
          return true;
       }
-   }
-
-   public static void registerFixesInfSheepHead(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfSheepHead.class);
    }
 
    public void func_180430_e(float distance, float damageMultiplier) {

@@ -13,15 +13,14 @@ import com.dhanantry.scapeandrunparasites.entity.monster.EntityWave;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityMudo;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityBomb;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
-import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.google.common.base.Predicate;
 import java.util.List;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
@@ -45,7 +44,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
@@ -107,7 +105,7 @@ public class EntityHost extends EntityPMalleable implements IRangedAttackMob, En
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatusAOE(this, 1.3, false, (double)0.0F, (double)3.0F, true));
       this.field_70714_bg.func_75776_a(6, new EntityAIAttackMeleeRangeSwitch(this, 8.0F));
-      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, 1.3, 50, 8.0F));
+      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, 1.3, 50, 8.0F, false));
       this.field_70714_bg.func_75776_a(2, new EntityAISkill(this, 40, (int)SRPConfig.primitiveFollow, 2, false, 1, true));
    }
 
@@ -295,7 +293,7 @@ public class EntityHost extends EntityPMalleable implements IRangedAttackMob, En
 
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       if (this.field_70170_p.field_72995_K) {
          return false;
       } else if (source == DamageSource.field_76368_d) {
@@ -343,25 +341,12 @@ public class EntityHost extends EntityPMalleable implements IRangedAttackMob, En
       }
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (this.getBurrowed() && !(this.field_70131_O < 1.0F)) {
          boolean flag = super.func_70652_k(entityIn);
          if (flag) {
             this.buriedC += 160;
             if (this.field_70146_Z.nextInt(3) == 0) {
-            }
-
-            if (entityIn instanceof EntityLivingBase && this.field_70146_Z.nextDouble() < (double)SRPConfigSystems.cothPrimitive) {
-               EntityLivingBase target = (EntityLivingBase)entityIn;
-               if (!target.func_70644_a(SRPPotions.COTH_E)) {
-                  if (target.func_70644_a(SRPPotions.EPEL_E)) {
-                     if (this.field_70146_Z.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                        target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-                     }
-                  } else {
-                     target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-                  }
-               }
             }
          }
 
@@ -384,18 +369,22 @@ public class EntityHost extends EntityPMalleable implements IRangedAttackMob, En
       this.attackTimer = 0.0F;
       this.field_70170_p.func_72960_a(this, (byte)13);
       boolean flag = false;
-      this.func_184185_a(SRPSounds.SWIPE, 1.0F, 1.0F);
-      this.func_184185_a(SRPSounds.SWIPE, 1.0F, 2.0F);
-      this.func_184185_a(SRPSounds.SWIPE, 2.0F, 1.0F);
-      AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)3.0F);
+      if (this.getBurrowed() && !(this.field_70131_O < 1.0F)) {
+         this.func_184185_a(SRPSounds.SWIPE, 1.0F, 1.0F);
+         this.func_184185_a(SRPSounds.SWIPE, 1.0F, 1.25F);
+         this.func_184185_a(SRPSounds.SWIPE, 2.0F, 1.0F);
+         AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)3.0F);
 
-      for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
-         if (mob != this && !(mob instanceof EntityParasiteBase) && this.func_70685_l(mob) && this.func_70652_k(mob)) {
-            flag = true;
+         for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
+            if (mob != this && !(mob instanceof EntityParasiteBase) && this.func_70685_l(mob) && this.func_70652_k(mob)) {
+               flag = true;
+            }
          }
-      }
 
-      return flag;
+         return flag;
+      } else {
+         return false;
+      }
    }
 
    public boolean func_96092_aw() {
@@ -416,7 +405,7 @@ public class EntityHost extends EntityPMalleable implements IRangedAttackMob, En
    }
 
    protected SoundEvent func_184639_G() {
-      return !this.getBurrowed() ? SRPSounds.HOST_UN : SRPSounds.HOST_GROWL;
+      return !this.getBurrowed() ? SRPSounds.HOST_UN : SRPSounds.HOST_EM;
    }
 
    protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
@@ -437,10 +426,6 @@ public class EntityHost extends EntityPMalleable implements IRangedAttackMob, En
 
    public float func_70047_e() {
       return this.field_70131_O;
-   }
-
-   public static void registerFixesHost(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityHost.class);
    }
 
    @SideOnly(Side.CLIENT)

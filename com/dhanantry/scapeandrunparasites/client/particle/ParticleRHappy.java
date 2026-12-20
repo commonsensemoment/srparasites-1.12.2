@@ -6,11 +6,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 
 public class ParticleRHappy extends Particle {
-   public static final ResourceLocation PARTICLES_TEXTURE = new ResourceLocation("srparasites", "particle/rhappy");
+   public static final ResourceLocation REDHAPPY = new ResourceLocation("srparasites", "particle/rhappy");
 
    protected ParticleRHappy(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn) {
       super(worldIn, xCoordIn, yCoordIn, zCoordIn);
-      this.func_187117_a(Minecraft.func_71410_x().func_147117_R().func_110572_b(PARTICLES_TEXTURE.toString()));
+      this.func_187117_a(Minecraft.func_71410_x().func_147117_R().func_110572_b(REDHAPPY.toString()));
       this.field_70544_f = 2.0F;
       this.field_70547_e = 40;
       if (ySpeedIn == (double)0.0F && (xSpeedIn != (double)0.0F || zSpeedIn != (double)0.0F)) {

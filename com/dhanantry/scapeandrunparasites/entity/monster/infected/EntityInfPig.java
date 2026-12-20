@@ -10,12 +10,11 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLesh;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerPig;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
@@ -25,7 +24,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -91,7 +89,7 @@ public class EntityInfPig extends EntityPInfected implements EntityCanMelt {
       }
 
       if (this.field_70725_aQ == 20 && !this.field_70170_p.field_72995_K && this.field_70146_Z.nextDouble() <= SRPAttributes.INFPIG_HEADCHANCE) {
-         ParasiteEventEntity.spawnM(this, new String[]{"srparasites:sim_pighead;1;1"}, 0, false, this.func_95999_t());
+         ParasiteSummon.spawnM(this, new String[]{"srparasites:sim_pighead;1;1"}, 0, false, this.func_95999_t());
       }
 
    }
@@ -163,15 +161,11 @@ public class EntityInfPig extends EntityPInfected implements EntityCanMelt {
 
    protected void selfExplode() {
       super.selfExplode();
-      ParasiteEventEntity.spawnM(this, new String[]{SRPConfigMobs.infpigmob}, 0, false, this.func_95999_t());
+      ParasiteSummon.spawnM(this, new String[]{SRPConfigMobs.infpigmob}, 0, false, this.func_95999_t());
    }
 
    public float func_70047_e() {
       return this.field_70131_O * 0.8F;
-   }
-
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfPig.class);
    }
 
    protected SoundEvent func_184639_G() {
@@ -186,8 +180,8 @@ public class EntityInfPig extends EntityPInfected implements EntityCanMelt {
       return SRPSounds.INFECTEDPIG_DEATH;
    }
 
-   public EntityPFeral getFeral() {
-      return new EntityFerPig(this.field_70170_p);
+   public EntityPFeral getFeral(World in) {
+      return new EntityFerPig(in);
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {

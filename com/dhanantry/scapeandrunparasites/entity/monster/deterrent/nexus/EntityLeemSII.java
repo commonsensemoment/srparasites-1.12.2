@@ -1,18 +1,24 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.deterrent.nexus;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINexusGrow;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPRooster;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPRooter;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import java.util.Arrays;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-public class EntityLeemSII extends EntityPRooster {
+public class EntityLeemSII extends EntityPRooter {
    public EntityLeemSII(World worldIn) {
       super(worldIn);
       this.func_70105_a(1.2F, 5.2F);
@@ -22,13 +28,12 @@ public class EntityLeemSII extends EntityPRooster {
       this.buried = 0.1;
       this.setParasiteStatus(3);
       this.damageCap = SRPConfig.nexussiCap;
-      this.pointCap = SRPConfig.nexussiPointCap;
-      this.pointReduction = SRPConfig.nexussiPointRed;
-      this.chanceLearn = SRPConfig.nexussiChanceLe;
-      this.chanceLearnFire = SRPConfig.nexussiChanceLeFire;
-      this.DamageTypeCap = SRPConfig.nexussiPointDamCap;
+      this.pointCap = SRPConfig.nexussiiPointCap;
+      this.pointReduction = SRPConfig.nexussiiPointRed;
+      this.chanceLearn = SRPConfig.nexussiiChanceLe;
+      this.chanceLearnFire = SRPConfig.nexussiiChanceLeFire;
+      this.DamageTypeCap = SRPConfig.nexussiiPointDamCap;
       this.stage = 2;
-      this.field_70728_aV = SRPAttributes.XP_INFECTED * 2;
       this.totalP = SRPConfigMobs.leemsiilimit;
       this.mobID = new int[SRPConfigMobs.leemsiilimit];
       this.mobPT = new int[SRPConfigMobs.leemsiilimit];
@@ -36,13 +41,10 @@ public class EntityLeemSII extends EntityPRooster {
       this.leemRangeEffect = SRPConfigMobs.leemsiiRangeEffect;
       this.leemBalls = SRPConfigMobs.leemsiilimit;
       this.leemCooldownReset = SRPConfigMobs.leemsiiCooldown;
-
-      for(int i = 0; i < this.mobID.length; ++i) {
-         this.mobID[i] = -777;
-      }
-
+      Arrays.fill(this.mobID, -777);
       this.neededTime = this.setGT(SRPConfig.nexusMinGrowTime, SRPConfig.nexusMaxGrowTime);
       this.valueEvDeath = SRPConfig.nexussiiLoosingEPValue;
+      this.rangeB = 2;
    }
 
    public int getParasiteIDRegister() {
@@ -56,12 +58,12 @@ public class EntityLeemSII extends EntityPRooster {
 
    protected void func_110147_ax() {
       super.func_110147_ax();
-      this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(SRPAttributes.VENKROL_HEALTH);
-      this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111128_a(SRPAttributes.VENKROL_ARMOR);
+      this.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(SRPAttributes.VENKROLSII_HEALTH);
+      this.func_110148_a(SharedMonsterAttributes.field_188791_g).func_111128_a(SRPAttributes.VENKROLSII_ARMOR);
       this.func_110148_a(SharedMonsterAttributes.field_111263_d).func_111128_a((double)0.0F);
-      this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(SRPAttributes.VENKROL_ATTACK_DAMAGE);
+      this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(SRPAttributes.VENKROLSII_ATTACK_DAMAGE);
       this.func_110148_a(SharedMonsterAttributes.field_111266_c).func_111128_a((double)1.0F);
-      this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(SRPConfig.nexussiFollow);
+      this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(SRPConfig.nexussiiFollow);
    }
 
    public void func_70636_d() {
@@ -86,5 +88,24 @@ public class EntityLeemSII extends EntityPRooster {
 
    public float getBombDamage() {
       return (float)SRPAttributes.VENKROL_ATTACK_DAMAGE;
+   }
+
+   public void func_70645_a(DamageSource cause) {
+      if (!this.field_70170_p.field_72995_K) {
+         if (!SRPConfigWorld.coloniesActivated && !this.canChangeVariant) {
+            super.func_70645_a(cause);
+         } else if (ParasiteEventWorld.numberofColonies(this.field_70170_p) < 1 && !this.canChangeVariant) {
+            super.func_70645_a(cause);
+         } else {
+            ParasiteEventEntity.checkColony(this.field_70170_p, cause, this);
+            ParasiteEventEntity.spawnNext(this, new EntityLeem(this.field_70170_p), true, false);
+         }
+      }
+
+   }
+
+   protected boolean onDeathDislo(DamageSource cause) {
+      ParasiteEventWorld.setDisloWorldPhase(this.field_70170_p, SRPAttributes.EVENTPARANEXUSIID, SRPConfigSystems.chanceEventParaNexusIID, 0, (BlockPos)null);
+      return super.onDeathDislo(cause);
    }
 }

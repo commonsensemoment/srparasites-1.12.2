@@ -12,7 +12,9 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
@@ -31,7 +33,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -92,10 +93,6 @@ public class EntityGothol extends EntityParasiteBase {
       return SRPSounds.CARRIER_DEATH;
    }
 
-   public static void registerFixesRathol(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityGothol.class);
-   }
-
    public void func_70014_b(NBTTagCompound compound) {
       super.func_70014_b(compound);
       compound.func_74777_a("Fuse", (short)this.fuseTime);
@@ -132,7 +129,7 @@ public class EntityGothol extends EntityParasiteBase {
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       return true;
    }
 
@@ -168,6 +165,7 @@ public class EntityGothol extends EntityParasiteBase {
                   if (!(mob instanceof EntityParasiteBase)) {
                      mob.func_70097_a(DamageSource.field_82727_n, (float)this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111126_e());
                      SRPPotions.applyStackPotion(SRPPotions.VIRA_E, mob, 400, 4);
+                     mob.func_70690_d(new PotionEffect(SRPPotions.VOMIT_E, 500, 0, false, true));
                   }
                }
 
@@ -187,6 +185,7 @@ public class EntityGothol extends EntityParasiteBase {
                for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
                   if (!(mob instanceof EntityParasiteBase)) {
                      SRPPotions.applyStackPotion(SRPPotions.VIRA_E, mob, 400, 2);
+                     mob.func_70690_d(new PotionEffect(SRPPotions.VOMIT_E, 500, 0, false, true));
                   }
                }
 
@@ -194,7 +193,7 @@ public class EntityGothol extends EntityParasiteBase {
                this.field_70729_aU = true;
                this.func_70106_y();
                this.spawnLingeringCloud();
-               ParasiteEventEntity.spawnM(this, SRPConfigMobs.gotholMobs, 0, false, this.func_95999_t());
+               ParasiteSummon.spawnM(this, SRPConfigMobs.gotholMobs, 0, false, this.func_95999_t());
             }
 
       }
@@ -204,7 +203,7 @@ public class EntityGothol extends EntityParasiteBase {
       switch (this.getSkin()) {
          case 1:
             EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-            entityareaeffectcloud.setRadius(this.field_70130_N * 2.0F, this.field_70131_O);
+            entityareaeffectcloud.setRadius(this.field_70130_N * 2.5F, 0.5F);
             entityareaeffectcloud.setWaitTime(4);
             entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() * 2);
             entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
@@ -215,7 +214,7 @@ public class EntityGothol extends EntityParasiteBase {
             return;
          default:
             EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-            entityareaeffectcloud.setRadius(this.field_70130_N * 2.0F, this.field_70131_O);
+            entityareaeffectcloud.setRadius(this.field_70130_N * 2.5F, 0.5F);
             entityareaeffectcloud.setWaitTime(10);
             entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() * 2);
             entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());

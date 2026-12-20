@@ -2,8 +2,10 @@ package com.dhanantry.scapeandrunparasites.entity.monster.primitive;
 
 import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
+import com.dhanantry.scapeandrunparasites.entity.EntityHitbox;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPrimitive;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
@@ -22,7 +24,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import java.util.List;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -38,7 +39,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -46,7 +46,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class EntityIki extends EntityPPrimitive implements EntityCanShoot {
+public class EntityIki extends EntityPPrimitive implements EntityCanShoot, EntityCanFly {
+   private EntityHitbox back;
    protected static final DataParameter<Byte> VEX_FLAGS;
    private int count;
 
@@ -62,6 +63,8 @@ public class EntityIki extends EntityPPrimitive implements EntityCanShoot {
          this.field_70714_bg.func_75776_a(3, new EntityAIFlightLimits(this, SRPConfigMobs.emanaMaxY, true));
       }
 
+      this.back = new EntityHitbox(this, -1.6F, 1.2F, -0.2F, 1.6F, 1.6F, 0.5F);
+      this.hitboxes = new EntityHitbox[]{this.back};
    }
 
    public int getParasiteIDRegister() {
@@ -84,9 +87,9 @@ public class EntityIki extends EntityPPrimitive implements EntityCanShoot {
       super.func_184651_r();
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(3, new EntityAIFlightAttack(this, SRPConfig.primitiveFollow));
-      this.field_70714_bg.func_75776_a(6, new AIMoveRandom());
       this.field_70714_bg.func_75776_a(4, new AIChargeAttack());
       this.field_70714_bg.func_75776_a(5, new AIBomb(this));
+      this.field_70714_bg.func_75776_a(7, new AIMoveRandom());
    }
 
    protected void func_110147_ax() {
@@ -154,10 +157,6 @@ public class EntityIki extends EntityPPrimitive implements EntityCanShoot {
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesEmana(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityIki.class);
    }
 
    private boolean getVexFlag(int mask) {

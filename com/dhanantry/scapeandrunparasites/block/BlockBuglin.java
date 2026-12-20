@@ -2,19 +2,23 @@ package com.dhanantry.scapeandrunparasites.block;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityLodo;
+import com.dhanantry.scapeandrunparasites.init.SRPSoundTypes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import java.util.List;
 import java.util.Random;
 import javax.annotation.Nullable;
-import net.minecraft.block.SoundType;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.EnumFacing;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
@@ -29,7 +33,7 @@ public class BlockBuglin extends BlockBase {
 
    public BlockBuglin(String name, float hardness, boolean creative, boolean tickRandom, float resistance) {
       super(Material.field_151583_m, name, hardness, creative, tickRandom, resistance);
-      this.func_149672_a(SoundType.field_185850_c);
+      this.func_149672_a(SRPSoundTypes.TUNNEL);
       this.func_180632_j(this.field_176227_L.func_177621_b());
    }
 
@@ -96,5 +100,43 @@ public class BlockBuglin extends BlockBase {
 
    public BlockFaceShape func_193383_a(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
       return BlockFaceShape.UNDEFINED;
+   }
+
+   protected boolean canBlockStay(World worldIn, BlockPos pos) {
+      BlockPos down = pos.func_177977_b();
+      IBlockState below = worldIn.func_180495_p(down);
+      return below.isSideSolid(worldIn, down, EnumFacing.UP);
+   }
+
+   public boolean func_176196_c(World worldIn, BlockPos pos) {
+      return super.func_176196_c(worldIn, pos) && this.canBlockStay(worldIn, pos);
+   }
+
+   public void func_176213_c(World worldIn, BlockPos pos, IBlockState state) {
+      super.func_176213_c(worldIn, pos, state);
+      if (!worldIn.field_72995_K && !this.canBlockStay(worldIn, pos)) {
+         worldIn.func_175655_b(pos, false);
+      }
+
+   }
+
+   public void func_189540_a(IBlockState state, World worldIn, BlockPos pos, Block blockIn, BlockPos fromPos) {
+      super.func_189540_a(state, worldIn, pos, blockIn, fromPos);
+      if (!worldIn.field_72995_K && !this.canBlockStay(worldIn, pos)) {
+         worldIn.func_175655_b(pos, false);
+      }
+
+   }
+
+   public void func_180663_b(World worldIn, BlockPos pos, IBlockState state) {
+      if (!worldIn.field_72995_K && worldIn.func_175697_a(pos, 1) && worldIn.func_175659_aa() != EnumDifficulty.PEACEFUL) {
+         Entity ent = EntityList.func_188429_b(new ResourceLocation("srparasites", "buglin"), worldIn);
+         if (ent != null) {
+            ent.func_70107_b((double)pos.func_177958_n() + (double)0.5F, (double)pos.func_177956_o(), (double)pos.func_177952_p() + (double)0.5F);
+            worldIn.func_72838_d(ent);
+         }
+      }
+
+      super.func_180663_b(worldIn, pos, state);
    }
 }

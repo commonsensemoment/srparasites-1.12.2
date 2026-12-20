@@ -9,15 +9,15 @@ import com.dhanantry.scapeandrunparasites.entity.monster.EntityWave;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
-import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
@@ -80,7 +80,7 @@ public class EntityTonro extends EntityPStationary implements EntityCutomAttack 
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag) {
          entityIn.field_70181_x += 0.5000000059604645;
@@ -110,8 +110,16 @@ public class EntityTonro extends EntityPStationary implements EntityCutomAttack 
       return 3.8F;
    }
 
-   public static void registerFixesTonro(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityTonro.class);
+   protected SoundEvent func_184639_G() {
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.TONRO_GROWL;
+   }
+
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return this.field_70146_Z.nextBoolean() && this.getHitStatus() > 0 ? SRPSounds.MOBSILENCE : SRPSounds.TONRO_HURT;
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.TONRO_DEATH;
    }
 
    @SideOnly(Side.CLIENT)

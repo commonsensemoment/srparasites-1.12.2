@@ -1,5 +1,6 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.ancient;
 
+import com.dhanantry.scapeandrunparasites.entity.EntityBodyModel;
 import com.dhanantry.scapeandrunparasites.entity.EntityDamage;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAncientSummon;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackProjectile;
@@ -14,7 +15,7 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import java.util.Random;
-import net.minecraft.entity.EntityLiving;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -30,7 +31,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.BossInfoServer;
@@ -53,6 +53,8 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
    private int minY;
    private EntityAIFlightLimits flightLimit;
    private final BossInfoServer bossInfo;
+   private EntityBodyModel leftTendril;
+   private EntityBodyModel rightTendril;
 
    public EntityOronco(World worldIn) {
       super(worldIn);
@@ -73,6 +75,10 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
       this.health60 = true;
       this.health40 = true;
       this.health20 = true;
+      this.leftTendril = new EntityBodyModel(this, 0.6F, 2.0F, 1.0F, 2.17F, 1.4F, 1, 1, true);
+      this.rightTendril = new EntityBodyModel(this, 0.6F, 2.0F, 1.0F, 2.17F, 1.4F, -1, 2, true);
+      this.leftTendril.setSkin(1);
+      this.rightTendril.setSkin(1);
    }
 
    public int getParasiteIDRegister() {
@@ -107,6 +113,14 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
 
    public void func_70636_d() {
       super.func_70636_d();
+      if (this.rightTendril != null) {
+         this.rightTendril.func_70071_h_();
+      }
+
+      if (this.leftTendril != null) {
+         this.leftTendril.func_70071_h_();
+      }
+
       if (this.field_70122_E && !this.field_70170_p.field_72995_K) {
          this.field_70765_h.func_75642_a(this.field_70165_t, this.field_70163_u + (double)5.0F, this.field_70161_v, (double)0.5F);
       }
@@ -128,6 +142,20 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
       this.func_189654_d(true);
    }
 
+   public void func_70106_y() {
+      if (this.leftTendril != null) {
+         this.field_70170_p.func_72973_f(this.leftTendril);
+         this.leftTendril = null;
+      }
+
+      if (this.rightTendril != null) {
+         this.field_70170_p.func_72973_f(this.rightTendril);
+         this.rightTendril = null;
+      }
+
+      super.func_70106_y();
+   }
+
    protected void func_70619_bc() {
       super.func_70619_bc();
       this.bossInfo.func_186735_a(this.func_110143_aJ() / this.func_110138_aP());
@@ -146,7 +174,7 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
       this.bossInfo.func_186761_b(player);
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag && source != DamageSource.field_76380_i) {
          if (source.func_76346_g() instanceof EntityPlayerMP) {
@@ -180,33 +208,35 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
    }
 
    private void damageBody(int in) {
-      if (in == 0 && this.livingTENUR()) {
-         this.livingTENUR(false);
-         EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
-         ten.func_82149_j(this);
-         this.field_70170_p.func_72838_d(ten);
-         ten.setSkin(1);
-      } else if (in == 1 && this.livingTENUL()) {
-         this.livingTENUL(false);
-         EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
-         ten.func_82149_j(this);
-         this.field_70170_p.func_72838_d(ten);
-         ten.setSkin(1);
-      } else if (in == 2 && this.livingTENRA()) {
-         this.livingTENRA(false);
-         EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
-         ten.func_82149_j(this);
-         this.field_70170_p.func_72838_d(ten);
-      } else if (in == 3 && this.livingTENLA()) {
-         this.livingTENLA(false);
-         EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
-         ten.func_82149_j(this);
-         this.field_70170_p.func_72838_d(ten);
-      } else {
-         in = (in + 1) % 4;
-         this.damageBody(in);
-      }
+      if (this.livingTENUR() || this.livingTENUL() || this.livingTENRA() || this.livingTENLA()) {
+         if (in == 0 && this.livingTENUR()) {
+            this.livingTENUR(false);
+            EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
+            ten.func_82149_j(this);
+            this.field_70170_p.func_72838_d(ten);
+            ten.setSkin(1);
+         } else if (in == 1 && this.livingTENUL()) {
+            this.livingTENUL(false);
+            EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
+            ten.func_82149_j(this);
+            this.field_70170_p.func_72838_d(ten);
+            ten.setSkin(1);
+         } else if (in == 2 && this.livingTENRA()) {
+            this.livingTENRA(false);
+            EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
+            ten.func_82149_j(this);
+            this.field_70170_p.func_72838_d(ten);
+         } else if (in == 3 && this.livingTENLA()) {
+            this.livingTENLA(false);
+            EntityOroncoTen ten = new EntityOroncoTen(this.field_70170_p);
+            ten.func_82149_j(this);
+            this.field_70170_p.func_72838_d(ten);
+         } else {
+            in = (in + 1) % 4;
+            this.damageBody(in);
+         }
 
+      }
    }
 
    public int func_184649_cE() {
@@ -243,10 +273,6 @@ public class EntityOronco extends EntityPAncient implements EntityCanShoot {
 
    protected float func_70599_aP() {
       return 5.0F;
-   }
-
-   public static void registerFixesOronco(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityOronco.class);
    }
 
    public boolean livingTENUR() {

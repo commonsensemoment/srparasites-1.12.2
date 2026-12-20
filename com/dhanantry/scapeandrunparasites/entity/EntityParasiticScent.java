@@ -1,15 +1,15 @@
 package com.dhanantry.scapeandrunparasites.entity;
 
+import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationary;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityBiomass;
-import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.EntityRof;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.network.SRPPacketMovingSound;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.entity.Entity;
@@ -18,15 +18,24 @@ import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.monster.EntityCreeper;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.MobEffects;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
+import net.minecraft.util.text.translation.I18n;
+import net.minecraft.world.BossInfoServer;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
+import net.minecraft.world.BossInfo.Color;
+import net.minecraft.world.BossInfo.Overlay;
 
 public class EntityParasiticScent extends Entity {
+   private final BossInfoServer bossInfo;
+   private boolean phaseI;
    private byte scentState;
    private int lifeTicks;
    private int currentL;
@@ -45,12 +54,46 @@ public class EntityParasiticScent extends Entity {
    private boolean hasCheckedForOthers;
    private byte loopLife;
    private byte failing;
+   private static final String SCENT_HOST_TAG = "SRPScentBuffed";
+   private double originalHostMaxHealth;
+   private boolean hostBuffApplied;
    private EntityLivingBase targetScent;
+   private EntityLivingBase hostLiving;
+
+   public void func_96094_a(String name) {
+      super.func_96094_a(name);
+      this.bossInfo.func_186739_a(this.func_145748_c_());
+   }
+
+   public void func_184178_b(EntityPlayerMP player) {
+      super.func_184178_b(player);
+      this.bossInfo.func_186760_a(player);
+
+      for(EntityPlayer entityPlayer : this.field_70170_p.field_73010_i) {
+         SRPMain.network.sendToDimension(new SRPPacketMovingSound(102), this.field_70170_p.field_73011_w.getDimension());
+      }
+
+   }
+
+   public void func_184203_c(EntityPlayerMP player) {
+      super.func_184203_c(player);
+      this.bossInfo.func_186761_b(player);
+
+      for(EntityPlayer entityPlayer : this.field_70170_p.field_73010_i) {
+         SRPMain.network.sendToDimension(new SRPPacketMovingSound(103), this.field_70170_p.field_73011_w.getDimension());
+      }
+
+   }
 
    public EntityParasiticScent(World worldIn) {
       super(worldIn);
-      this.lifeTicks = 200;
+      this.bossInfo = (BossInfoServer)(new BossInfoServer(this.func_145748_c_(), Color.RED, Overlay.PROGRESS)).func_186741_a(false);
+      this.originalHostMaxHealth = (double)-1.0F;
+      this.hostBuffApplied = false;
+      this.lifeTicks = 600;
       this.followTargetScent = false;
+      this.phaseI = true;
+      this.dangerToUs = 100;
       this.loopLife = 103;
    }
 
@@ -70,73 +113,111 @@ public class EntityParasiticScent extends Entity {
    public void func_70071_h_() {
       super.func_70071_h_();
       if (!this.field_70170_p.field_72995_K) {
-         if (!this.hasCheckedForOthers) {
-            if (!this.checkIfScentAlone(this)) {
+         if (this.phaseI) {
+            if (this.currentL != 600) {
+               ++this.currentL;
+            }
+
+            if (this.hostLiving == null) {
+               if (this.currentL % 20 == 0 && this.currentL >= 300) {
+                  AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)80.0F);
+                  List<EntityParasiteBase> moblist = this.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb);
+                  if (!moblist.isEmpty()) {
+                     EntityParasiteBase pickedHost = (EntityParasiteBase)moblist.get(this.field_70170_p.field_73012_v.nextInt(moblist.size()));
+                     if (pickedHost.getEntityData().func_74767_n("SRPScentBuffed")) {
+                        return;
+                     }
+
+                     this.hostLiving = pickedHost;
+                     this.hostLiving.func_70690_d(new PotionEffect(MobEffects.field_188423_x, this.currentL, 3, false, true));
+                     if (this.hostLiving.func_110148_a(SharedMonsterAttributes.field_111267_a) != null) {
+                        this.originalHostMaxHealth = this.hostLiving.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b();
+                        double newMax = this.originalHostMaxHealth * (double)10.0F;
+                        this.hostLiving.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(newMax);
+                        this.hostLiving.func_70606_j((float)newMax);
+                        this.hostLiving.getEntityData().func_74757_a("SRPScentBuffed", true);
+                        this.hostBuffApplied = true;
+                     }
+                  }
+               }
+            } else if (!this.hostLiving.func_70089_S()) {
                this.func_70106_y();
                return;
             }
 
-            this.hasCheckedForOthers = true;
-         }
+            this.bossInfo.func_186735_a(((float)this.currentL + 1.0F) / (float)this.lifeTicks);
+            if (this.currentL == 600) {
+               --this.dangerToUs;
+               if (this.dangerToUs == 0) {
+                  this.phaseI = false;
+               }
+            }
 
-         if (SRPConfigSystems.deleteifnoCC && SRPSaveData.get(this.field_70170_p).getEvolutionPhase(this.field_70170_p.field_73011_w.getDimension()) < SRPConfigSystems.evolutionOneMind) {
-            this.func_70106_y();
          } else {
-            ++this.currentL;
-            if (this.currentL <= this.lifeTicks && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.loopLife >= 0) {
-               if (this.getTargetToKill() == null) {
-                  if (this.scentState > 1) {
+            float hea = ((float)this.currentL + 1.0F) / (float)this.lifeTicks;
+            this.bossInfo.func_186735_a(hea);
+            if (this.scentState >= 5) {
+               this.currentL -= 20;
+            }
+
+            if (this.currentL > 0 && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.loopLife >= 0 && this.hostLiving != null) {
+               if (!this.hostLiving.func_70089_S()) {
+                  this.func_70106_y();
+               } else {
+                  if (this.getTargetToKill() == null) {
+                     if (this.scentState > 1) {
+                        this.scentState = 1;
+                        return;
+                     }
+                  } else if (this.getTargetToKill().func_70068_e(this) > (double)4096.0F) {
+                     if (this.dieAfterKilling) {
+                        this.func_70106_y();
+                        return;
+                     }
+
+                     this.setTargetToKill((EntityLivingBase)null, false);
                      this.scentState = 1;
                      return;
                   }
-               } else if (this.getTargetToKill().func_70068_e(this) > (double)4096.0F) {
-                  if (this.dieAfterKilling) {
-                     this.func_70106_y();
-                     return;
-                  }
 
-                  this.setTargetToKill((EntityLivingBase)null, false);
-                  this.scentState = 1;
-                  return;
-               }
-
-               if (this.delay > 0) {
-                  --this.delay;
-               } else {
-                  this.scentFollower();
-                  if (this.getTargetToKill() instanceof EntityPlayer) {
-                     EntityPlayer pa = (EntityPlayer)this.getTargetToKill();
-                     if (pa.func_175149_v() || pa.func_184812_l_()) {
-                        this.setTargetToKill((EntityLivingBase)null, false);
-                        return;
-                     }
-                  }
-
-                  switch (this.scentState) {
-                     case 0:
-                        if (this.field_70146_Z.nextInt(3) == 0) {
-                           this.scentObserver();
+                  if (this.delay > 0) {
+                     --this.delay;
+                  } else {
+                     this.scentFollower();
+                     if (this.getTargetToKill() instanceof EntityPlayer) {
+                        EntityPlayer pa = (EntityPlayer)this.getTargetToKill();
+                        if (pa.func_175149_v() || pa.func_184812_l_()) {
+                           this.setTargetToKill((EntityLivingBase)null, false);
+                           return;
                         }
+                     }
 
-                        this.scentListener();
-                        break;
-                     case 1:
-                        this.scentObserver();
-                        this.scentListener();
-                     case 2:
-                     case 3:
-                     default:
-                        break;
-                     case 4:
-                        this.scentTactical();
-                        break;
-                     case 5:
-                        this.scentAttacker();
-                        break;
-                     case 6:
-                        this.scentBuilder();
+                     switch (this.scentState) {
+                        case 0:
+                           if (this.field_70146_Z.nextInt(3) == 0) {
+                              this.scentObserver();
+                           }
+
+                           this.scentListener();
+                           break;
+                        case 1:
+                           this.scentObserver();
+                           this.scentListener();
+                        case 2:
+                        case 3:
+                        default:
+                           break;
+                        case 4:
+                           this.scentTactical();
+                           break;
+                        case 5:
+                           this.scentAttacker();
+                           break;
+                        case 6:
+                           this.scentBuilder();
+                     }
+
                   }
-
                }
             } else {
                this.func_70106_y();
@@ -149,9 +230,7 @@ public class EntityParasiticScent extends Entity {
       if (this.active >= this.scentReaction && this.getTargetToKill() != null) {
          this.scentState = 4;
          this.active = 2;
-         this.warnPlayers("Scent is active");
-         this.lifeTicks = 20 * SRPConfigSystems.scentLifeTactical;
-         this.currentL = 0;
+         this.warnPlayers(I18n.func_74838_a("srp.msg.scent.active"));
       }
 
    }
@@ -179,8 +258,6 @@ public class EntityParasiticScent extends Entity {
                   }
                }
 
-            } else if (this.dieAfterKilling) {
-               this.func_70106_y();
             } else {
                AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)80.0F);
                List<EntityLivingBase> moblist = this.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb);
@@ -210,8 +287,6 @@ public class EntityParasiticScent extends Entity {
                   }
 
                   this.setTargetToKill(target, false);
-               } else {
-                  this.currentL += 100;
                }
 
             }
@@ -226,19 +301,11 @@ public class EntityParasiticScent extends Entity {
       } else {
          if (this.getTargetToKill() != null) {
             ++this.active;
-         } else {
-            if (this.field_70173_aa % 80 == 0) {
-               --this.active;
-               if (this.active <= 0) {
-                  this.lifeTicks = 20 * SRPConfigSystems.scentLifeObserver;
-                  this.currentL = 0;
-                  this.scentState = 1;
-                  return;
-               }
-            }
-
-            if (this.dieAfterKilling) {
-               this.func_70106_y();
+         } else if (this.field_70173_aa % 80 == 0) {
+            --this.active;
+            if (this.active <= 0) {
+               this.scentState = 1;
+               return;
             }
          }
 
@@ -250,7 +317,6 @@ public class EntityParasiticScent extends Entity {
          this.scentState = 6;
       } else {
          this.delay = 100;
-         this.lifeTicks += 100;
          this.scentState = 4;
       }
 
@@ -269,8 +335,6 @@ public class EntityParasiticScent extends Entity {
          ++limit;
          if (a >= horde) {
             this.delay = 100 + a * 20;
-            this.lifeTicks = 20 * SRPConfigSystems.scentLifeTactical;
-            this.currentL = 0;
             this.scentState = 4;
             return;
          }
@@ -286,11 +350,6 @@ public class EntityParasiticScent extends Entity {
    private void scentFollower() {
       if (this.followTargetScent) {
          if (this.getTargetToKill() == null) {
-            if (this.dieAfterKilling) {
-               this.func_70106_y();
-               return;
-            }
-
             this.setTargetToKill((EntityLivingBase)null, false);
             this.followTargetScent = false;
             return;
@@ -380,13 +439,8 @@ public class EntityParasiticScent extends Entity {
       if (this.targetScent == null) {
          return null;
       } else if (!this.targetScent.func_70089_S()) {
-         if (this.dieAfterKilling) {
-            this.func_70106_y();
-            return null;
-         } else {
-            this.targetScent = null;
-            return null;
-         }
+         this.targetScent = null;
+         return null;
       } else {
          return this.targetScent;
       }
@@ -580,29 +634,47 @@ public class EntityParasiticScent extends Entity {
                axisalignedbb = (new AxisAlignedBB((double)poss.func_177958_n(), (double)poss.func_177956_o(), (double)poss.func_177952_p(), (double)(poss.func_177958_n() + 1), (double)(poss.func_177956_o() + 1), (double)(poss.func_177952_p() + 1))).func_72314_b((double)minDist, (double)5.0F, (double)minDist);
                this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb);
                this.updateScentOLevel();
-               EntityRof samuel = new EntityRof(this.field_70170_p);
-               samuel.func_70107_b((double)poss.func_177958_n() + (double)0.5F, (double)poss.func_177956_o(), (double)poss.func_177952_p() + (double)0.5F);
-               if (!samuel.field_70170_p.func_184144_a(samuel, samuel.func_174813_aQ().func_72321_a((double)1.0F, (double)7.0F, (double)1.0F)).isEmpty()) {
-                  samuel.func_70106_y();
-                  System.out.println("hitbox skill issue");
-                  return 0;
-               } else {
-                  samuel.dangerArea = this.getareaValue();
-                  samuel.maxmob = this.maxmob;
-                  samuel.minmob = this.minmob;
-                  samuel.setPeek(true);
-                  samuel.setBuried();
-                  samuel.func_70624_b(this.getTargetToKill());
-                  this.field_70170_p.func_72838_d(samuel);
-                  this.field_70170_p.func_72960_a(samuel, (byte)50);
-                  samuel.targetScent = this.getTargetToKill();
-                  return 1;
-               }
+               ParasiteEventEntity.spawnUnitFromRof(this.field_70170_p, this.getTargetToKill(), poss, this.getMob(), this.minmob, this.maxmob);
+               return 1;
             }
          } else {
             return 0;
          }
       }
+   }
+
+   private String[] getMob() {
+      String[] mob = new String[]{"minecraft:zombie"};
+      switch (this.getareaValue()) {
+         case 0:
+            mob = SRPConfigSystems.scentLevelZero;
+            break;
+         case 1:
+            mob = SRPConfigSystems.scentLevelOne;
+            break;
+         case 2:
+            mob = SRPConfigSystems.scentLevelTwo;
+            break;
+         case 3:
+            mob = SRPConfigSystems.scentLevelThree;
+            break;
+         case 4:
+            mob = SRPConfigSystems.scentLevelFour;
+            break;
+         case 5:
+            mob = SRPConfigSystems.scentLevelFive;
+            break;
+         case 6:
+            mob = SRPConfigSystems.scentLevelSix;
+            break;
+         case 7:
+            mob = SRPConfigSystems.scentLevelSeven;
+            break;
+         case 8:
+            mob = SRPConfigSystems.scentLevelEight;
+      }
+
+      return mob;
    }
 
    private byte getareaValue() {
@@ -673,13 +745,21 @@ public class EntityParasiticScent extends Entity {
 
    public void func_70100_b_(EntityPlayer entityIn) {
       if (this.field_70173_aa % 20 == 0 && !entityIn.field_70170_p.field_72995_K) {
-         System.out.println("\n id " + this.func_145782_y() + "\n scent state " + this.scentState + "\n active " + this.active + "\n danger " + this.dangerToUs + "\n delay " + this.delay + "\n total life " + this.lifeTicks + "\n current life " + this.currentL + "\n targetScent is null " + (this.getTargetToKill() == null) + "\n level " + this.scentLevel + "\n targetScent name " + (this.getTargetToKill() != null ? this.getTargetToKill().getClass().toString() : " b ") + "\n min max mob " + this.minmob + " " + this.maxmob + "\n loop " + this.loopLife + "\n fail " + this.failing);
+         System.out.println("\n scent state " + this.scentState + "\n active " + this.active + "\n reaction " + this.scentReaction + "\n danger " + this.dangerToUs + "\n delay " + this.delay + "\n total life " + this.lifeTicks + "\n current life " + this.currentL + "\n targetScent is null " + (this.getTargetToKill() == null) + "\n level " + this.scentLevel + "\n targetScent name " + (this.getTargetToKill() != null ? this.getTargetToKill().getClass().toString() : " b ") + "\n min max mob " + this.minmob + " " + this.maxmob + "\n loop " + this.loopLife + "\n fail " + this.failing);
       }
 
       super.func_70100_b_(entityIn);
    }
 
    protected void func_70037_a(NBTTagCompound compound) {
+      if (compound.func_150297_b("parasitehostbuffapplied", 1)) {
+         this.hostBuffApplied = compound.func_74767_n("parasitehostbuffapplied");
+      }
+
+      if (compound.func_150297_b("parasitehostoriginalmax", 6)) {
+         this.originalHostMaxHealth = compound.func_74769_h("parasitehostoriginalmax");
+      }
+
       if (compound.func_150297_b("parasitescenttype", 99)) {
          this.scentState = compound.func_74771_c("parasitescenttype");
       }
@@ -728,9 +808,19 @@ public class EntityParasiticScent extends Entity {
          this.followTargetScent = compound.func_74767_n("parasitescentfollowing");
       }
 
+      if (compound.func_150297_b("parasitescentphase", 99)) {
+         this.phaseI = compound.func_74767_n("parasitescentphase");
+      }
+
+      if (compound.func_150297_b("parasitehost", 99)) {
+         this.hostLiving = (EntityLivingBase)this.field_70170_p.func_73045_a(compound.func_74762_e("parasitehost"));
+      }
+
    }
 
    protected void func_70014_b(NBTTagCompound compound) {
+      compound.func_74757_a("parasitehostbuffapplied", this.hostBuffApplied);
+      compound.func_74780_a("parasitehostoriginalmax", this.originalHostMaxHealth);
       compound.func_74774_a("parasitescenttype", this.scentState);
       compound.func_74774_a("parasitescentactive", this.active);
       compound.func_74774_a("parasitescentlevel", this.scentLevel);
@@ -743,5 +833,34 @@ public class EntityParasiticScent extends Entity {
       compound.func_74774_a("parasitescentfailing", this.failing);
       compound.func_74757_a("parasitescentdyeing", this.dieAfterKilling);
       compound.func_74757_a("parasitescentfollowing", this.followTargetScent);
+      compound.func_74757_a("parasitescentphase", this.phaseI);
+      if (this.hostLiving != null) {
+         compound.func_74768_a("parasitehost", this.hostLiving.func_145782_y());
+      }
+
+   }
+
+   private void cleanupHostBuff() {
+      if (this.hostBuffApplied && this.hostLiving != null) {
+         if (this.hostLiving.func_110148_a(SharedMonsterAttributes.field_111267_a) != null && this.hostLiving.func_70089_S()) {
+            double restore = this.originalHostMaxHealth > (double)0.0F ? this.originalHostMaxHealth : this.hostLiving.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111125_b() / (double)10.0F;
+            this.hostLiving.func_110148_a(SharedMonsterAttributes.field_111267_a).func_111128_a(restore);
+            if ((double)this.hostLiving.func_110143_aJ() > restore) {
+               this.hostLiving.func_70606_j((float)restore);
+            }
+         }
+
+         this.hostLiving.getEntityData().func_82580_o("SRPScentBuffed");
+         this.hostBuffApplied = false;
+         this.originalHostMaxHealth = (double)-1.0F;
+      }
+   }
+
+   public void func_70106_y() {
+      if (!this.field_70170_p.field_72995_K) {
+         this.cleanupHostBuff();
+      }
+
+      super.func_70106_y();
    }
 }

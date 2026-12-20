@@ -2,10 +2,8 @@ package com.dhanantry.scapeandrunparasites.entity.monster.inborn;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.world.World;
 
 public class EntityMor extends EntityParasiteBase {
@@ -41,10 +39,6 @@ public class EntityMor extends EntityParasiteBase {
 
    public float func_70047_e() {
       return 0.8F;
-   }
-
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityMor.class);
    }
 
    public void func_70014_b(NBTTagCompound compound) {

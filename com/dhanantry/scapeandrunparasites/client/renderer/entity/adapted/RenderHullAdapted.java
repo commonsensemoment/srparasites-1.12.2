@@ -11,8 +11,9 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
 public class RenderHullAdapted extends RenderMalleable<EntityHullAdapted> {
-   public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/hulla.png");
-   public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/hullah.png");
+   public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/hulla_old.png");
+   public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/hullah_old.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
    private float secShadow = 1.0F;
 
    public RenderHullAdapted(RenderManager manager) {
@@ -34,6 +35,8 @@ public class RenderHullAdapted extends RenderMalleable<EntityHullAdapted> {
       switch (entity.getSkin()) {
          case 7:
             return TEXTUREH;
+         case 120:
+            return TEXTURE_FROZEN;
          default:
             return TEXTURES;
       }

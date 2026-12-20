@@ -123,7 +123,7 @@ public class EntityDamage extends Entity {
                         IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
                         Block block = iblockstate.func_177230_c();
                         float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
-                        if (((double)bHard <= 0.3 && bHard > 0.0F || block instanceof IMetaName) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this.getCaster(), blockpos, iblockstate)) {
+                        if (((double)bHard <= 0.3 && bHard >= 0.0F || block instanceof IMetaName) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this.getCaster(), blockpos, iblockstate)) {
                            flag = this.field_70170_p.func_175655_b(blockpos, true) || flag;
                         }
                      }

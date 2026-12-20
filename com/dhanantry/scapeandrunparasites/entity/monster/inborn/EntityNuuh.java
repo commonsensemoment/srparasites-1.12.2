@@ -17,6 +17,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -31,16 +32,13 @@ import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.MobEffects;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateClimber;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
@@ -74,21 +72,42 @@ public class EntityNuuh extends EntityPMalleable {
       this.oneMindDeathValue = SRPConfig.pureOneMindDeathV;
       this.regenEff = 3;
       this.adaptationCap = 0.95F;
+      this.attackSpeedT = 6;
+   }
+
+   protected void func_184651_r() {
+      this.field_70714_bg.func_75776_a(0, new EntityAISkill(this, 20, 100, 5, true, 14));
+      this.setskillLeapValues(0.8F, (double)2.0F, 0);
+      this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.12));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F));
+      this.field_70714_bg.func_75776_a(3, new EntityAILeapAtTarget(this, 0.4F));
+      this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
+      this.field_70714_bg.func_75776_a(2, new EntityAIEvadeDash(this, 10, 2, 1, (double)1.0F, 15));
+      this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
    }
 
    public int getParasiteIDRegister() {
       return 76;
    }
 
-   protected void func_184651_r() {
-      this.field_70714_bg.func_75776_a(0, new EntityAISkill(this, 20, 100, 5, true, 14));
-      this.setskillLeapValues(0.8F, (double)2.0F, 0);
-      this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
-      this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.12));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F, 6));
-      this.field_70714_bg.func_75776_a(3, new EntityAILeapAtTarget(this, 0.4F));
-      this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
-      this.field_70714_bg.func_75776_a(2, new EntityAIEvadeDash(this, 10, 2, 1, (double)1.0F, 15));
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
+      EntityLivingBase src = source.func_76346_g() instanceof EntityLivingBase ? (EntityLivingBase)source.func_76346_g() : null;
+      boolean took = super.func_70097_a(source, amount);
+      if (this.field_70170_p.field_72995_K) {
+         return took;
+      } else {
+         if (src instanceof EntityPlayer && this.func_70089_S()) {
+            EntityPlayer player = (EntityPlayer)src;
+            this.func_70604_c(player);
+            this.func_70624_b(player);
+         }
+
+         return took;
+      }
+   }
+
+   public void func_70636_d() {
+      super.func_70636_d();
    }
 
    protected void func_110147_ax() {
@@ -101,33 +120,8 @@ public class EntityNuuh extends EntityPMalleable {
       this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a((double)32.0F);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
-      boolean flag = super.func_70652_k(entityIn);
-      if (flag && entityIn instanceof EntityLivingBase) {
-         switch (this.getSkin()) {
-            case 5:
-               SRPPotions.applyStackPotion(SRPPotions.VIRA_E, (EntityLivingBase)entityIn, 100, 0);
-               break;
-            case 6:
-               SRPPotions.applyStackPotion(SRPPotions.BLEED_E, (EntityLivingBase)entityIn, 100, 0);
-         }
-
-         ((EntityLivingBase)entityIn).func_70690_d(new PotionEffect(MobEffects.field_76421_d, 40, 3));
-         if (entityIn instanceof EntityLivingBase && this.field_70146_Z.nextDouble() < (double)SRPConfigSystems.cothPure) {
-            EntityLivingBase target = (EntityLivingBase)entityIn;
-            if (!target.func_70644_a(SRPPotions.COTH_E)) {
-               if (target.func_70644_a(SRPPotions.EPEL_E)) {
-                  if (this.field_70146_Z.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                     target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-                  }
-               } else {
-                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-               }
-            }
-         }
-      }
-
-      return flag;
+   public boolean func_70652_k(@Nonnull Entity target) {
+      return super.func_70652_k(target);
    }
 
    public void func_180430_e(float distance, float damageMultiplier) {
@@ -138,10 +132,6 @@ public class EntityNuuh extends EntityPMalleable {
    }
 
    public void func_70110_aj() {
-   }
-
-   public double func_70042_X() {
-      return (double)(this.field_70131_O * 0.5F);
    }
 
    protected PathNavigate func_175447_b(World worldIn) {
@@ -222,10 +212,6 @@ public class EntityNuuh extends EntityPMalleable {
 
    }
 
-   public static void registerFixesMudo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityNuuh.class);
-   }
-
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
       IEntityLivingData floo = super.func_180482_a(difficulty, livingdata);
       if (this.field_70146_Z.nextDouble() < SRPConfig.variantChance || this.phaseCreated >= SRPConfigSystems.evolutionParasiteAlwaysVariant || this.canChangeVariant) {
@@ -242,15 +228,15 @@ public class EntityNuuh extends EntityPMalleable {
    }
 
    protected SoundEvent func_184639_G() {
-      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.MOBSILENCE;
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.NUUH_GROWL;
    }
 
    protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
-      return SRPSounds.MOBSILENCE;
+      return SRPSounds.NUUH_HURT;
    }
 
    protected SoundEvent func_184615_bR() {
-      return SRPSounds.MOBSILENCE;
+      return SRPSounds.NUUH_DEATH;
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {

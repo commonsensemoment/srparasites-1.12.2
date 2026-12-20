@@ -1,14 +1,14 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.feral;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.feral.ModelFerEnderman;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerEnderman;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderFerEnderman extends RenderLiving<EntityFerEnderman> {
+public class RenderFerEnderman extends RenderSRP<EntityFerEnderman> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/ferenderman.png");
 
    public RenderFerEnderman(RenderManager manager) {

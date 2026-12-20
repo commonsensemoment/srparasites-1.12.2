@@ -1,5 +1,6 @@
 package com.dhanantry.scapeandrunparasites.entity.ai;
 
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanHaveBodies;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPCosmical;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPDispatcher;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPreeminent;
@@ -187,22 +188,232 @@ public class EntityAIDodAttack extends EntityAIBase {
 
    private boolean spawnDet(EntityLivingBase in, EntityPStationary entityout, int max, int mini, boolean addId) {
       boolean flagN = entityout.getParasiteIDRegister() == 72;
-      if (flagN && this.cooldownNak > 0) {
+      if (flagN) {
+         List<Entity> serverList = this.parent.field_70170_p.field_72996_f;
+         int count = 0;
+
+         for(int x = 0; x < serverList.size(); ++x) {
+            if (serverList.get(x) instanceof EntityNak) {
+               ++count;
+            }
+         }
+
+         if (count >= 7) {
+            entityout.func_70106_y();
+            return false;
+         }
+
+         if (this.cooldownNak > 0) {
+            entityout.func_70106_y();
+            return false;
+         }
+      }
+
+      if (entityout.getParasiteIDRegister() == 30) {
+         List<Entity> serverList = this.parent.field_70170_p.field_72996_f;
+         int count = 0;
+
+         for(int x = 0; x < serverList.size(); ++x) {
+            if (serverList.get(x) instanceof EntityUnvo) {
+               ++count;
+            }
+         }
+
+         if (count >= 7) {
+            return false;
+         }
+      }
+
+      boolean tele = entityout.getParasiteIDRegister() == 74;
+      if (tele) {
+         List<Entity> serverList = this.parent.field_70170_p.field_72996_f;
+         int count = 0;
+
+         for(int x = 0; x < serverList.size(); ++x) {
+            if (serverList.get(x) instanceof EntityParasiteBase) {
+               ++count;
+            }
+         }
+
+         if (count >= SRPConfig.worldMobCap) {
+            return false;
+         }
+      }
+
+      if (this.parent.getMobList().size() <= 0 && tele) {
          entityout.func_70106_y();
          return false;
       } else {
-         boolean tele = entityout.getParasiteIDRegister() == 74;
-         if (this.parent.getMobList().size() <= 0 && tele) {
-            entityout.func_70106_y();
-            return false;
-         } else {
-            Random rand = new Random();
-            double x = in.field_70165_t;
-            double y = in.field_70163_u;
-            double z = in.field_70161_v;
-            double randomx = (double)(rand.nextInt(max) + mini);
-            double randomz = (double)(rand.nextInt(max) + mini);
-            double negative = (double)rand.nextInt(2);
+         Random rand = new Random();
+         double x = in.field_70165_t;
+         double y = in.field_70163_u;
+         double z = in.field_70161_v;
+         double randomx = (double)(rand.nextInt(max) + mini);
+         double randomz = (double)(rand.nextInt(max) + mini);
+         double negative = (double)rand.nextInt(2);
+         if (negative == (double)0.0F) {
+            randomx *= (double)-1.0F;
+         }
+
+         negative = (double)rand.nextInt(2);
+         if (negative == (double)0.0F) {
+            randomz *= (double)-1.0F;
+         }
+
+         int limit = 0;
+         boolean flag = true;
+
+         while(flag) {
+            if (limit >= 5) {
+               entityout.func_70106_y();
+               return false;
+            }
+
+            BlockPos pos = new BlockPos(x + randomx, y, z + randomz);
+            pos = ParasiteEventEntity.getFloor(this.parent.field_70170_p, pos, 5);
+            if (pos != null) {
+               this.parent.field_70170_p.func_180495_p(pos);
+               if (this.parent.field_70170_p.func_180495_p(pos.func_177977_b()).func_185917_h()) {
+                  float bHard = 0.0F;
+                  IBlockState state2 = this.parent.field_70170_p.func_180495_p(pos.func_177977_b());
+                  float atm = state2.func_185887_b(this.parent.field_70170_p, pos.func_177977_b());
+                  if (atm <= 0.0F) {
+                     randomx = (double)(rand.nextInt(max) + mini);
+                     randomz = (double)(rand.nextInt(max) + mini);
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomx *= (double)-1.0F;
+                     }
+
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomz *= (double)-1.0F;
+                     }
+
+                     ++limit;
+                     continue;
+                  }
+
+                  bHard += atm;
+                  state2 = this.parent.field_70170_p.func_180495_p(pos.func_177979_c(2));
+                  atm = state2.func_185887_b(this.parent.field_70170_p, pos.func_177979_c(2));
+                  if (atm <= 0.0F) {
+                     randomx = (double)(rand.nextInt(max) + mini);
+                     randomz = (double)(rand.nextInt(max) + mini);
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomx *= (double)-1.0F;
+                     }
+
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomz *= (double)-1.0F;
+                     }
+
+                     ++limit;
+                     continue;
+                  }
+
+                  bHard += atm;
+                  state2 = this.parent.field_70170_p.func_180495_p(pos.func_177979_c(3));
+                  atm = state2.func_185887_b(this.parent.field_70170_p, pos.func_177979_c(3));
+                  if (atm <= 0.0F) {
+                     randomx = (double)(rand.nextInt(max) + mini);
+                     randomz = (double)(rand.nextInt(max) + mini);
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomx *= (double)-1.0F;
+                     }
+
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomz *= (double)-1.0F;
+                     }
+
+                     ++limit;
+                     continue;
+                  }
+
+                  bHard += atm;
+                  if (bHard >= this.maxHardness) {
+                     randomx = (double)(rand.nextInt(max) + mini);
+                     randomz = (double)(rand.nextInt(max) + mini);
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomx *= (double)-1.0F;
+                     }
+
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomz *= (double)-1.0F;
+                     }
+
+                     ++limit;
+                     continue;
+                  }
+
+                  AxisAlignedBB axisalignedbb = (new AxisAlignedBB((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p(), (double)(pos.func_177958_n() + 1), (double)(pos.func_177956_o() + 1), (double)(pos.func_177952_p() + 1))).func_186662_g((double)2.0F);
+                  List<EntityLivingBase> moblist = this.parent.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb);
+                  if (moblist.isEmpty()) {
+                     entityout.func_70012_b(x + randomx, y, z + randomz, this.parent.field_70177_z, this.parent.field_70125_A);
+                     if (this.parent.field_70170_p.func_184144_a(entityout, entityout.func_174813_aQ()).isEmpty()) {
+                        entityout.func_180482_a(this.parent.field_70170_p.func_175649_E(new BlockPos(entityout)), (IEntityLivingData)null);
+                        entityout.func_70624_b(in);
+                        if (tele) {
+                           this.resistanceI.add(entityout.func_145782_y());
+                           String name = this.parent.getParasiteStored();
+                           if (name == null) {
+                              entityout.func_70106_y();
+                              return false;
+                           }
+
+                           ((EntityDodT)entityout).setTele(name, this.stage);
+                        } else {
+                           this.parent.setActualParasites(1);
+                           this.parent.addID(entityout.func_145782_y(), 1);
+                        }
+
+                        entityout.setPeek(true);
+                        entityout.setBuried();
+                        if (this.parent.func_70027_ad()) {
+                           entityout.func_70015_d(8);
+                        }
+
+                        this.parent.field_70170_p.func_72838_d(entityout);
+                        this.tickss = (double)10.0F;
+                        this.parent.field_70170_p.func_72960_a(entityout, (byte)50);
+                        if (entityout.getParasiteIDRegister() == 74) {
+                           ((EntityDodT)entityout).setFather(this.parent);
+                        } else if (flagN) {
+                           ((EntityNak)entityout).setFather(this.parent);
+                           this.cooldownNak = 40;
+                        }
+
+                        flag = false;
+                        return true;
+                     }
+
+                     randomx = (double)(rand.nextInt(max) + mini);
+                     randomz = (double)(rand.nextInt(max) + mini);
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomx *= (double)-1.0F;
+                     }
+
+                     negative = (double)rand.nextInt(2);
+                     if (negative == (double)0.0F) {
+                        randomz *= (double)-1.0F;
+                     }
+
+                     ++limit;
+                     continue;
+                  }
+               }
+            }
+
+            randomx = (double)(rand.nextInt(max) + mini);
+            randomz = (double)(rand.nextInt(max) + mini);
+            negative = (double)rand.nextInt(2);
             if (negative == (double)0.0F) {
                randomx *= (double)-1.0F;
             }
@@ -212,175 +423,11 @@ public class EntityAIDodAttack extends EntityAIBase {
                randomz *= (double)-1.0F;
             }
 
-            int limit = 0;
-            boolean flag = true;
-
-            while(flag) {
-               if (limit >= 5) {
-                  entityout.func_70106_y();
-                  return false;
-               }
-
-               BlockPos pos = new BlockPos(x + randomx, y, z + randomz);
-               pos = ParasiteEventEntity.getFloor(this.parent.field_70170_p, pos, 5);
-               if (pos != null) {
-                  this.parent.field_70170_p.func_180495_p(pos);
-                  if (this.parent.field_70170_p.func_180495_p(pos.func_177977_b()).func_185917_h()) {
-                     float bHard = 0.0F;
-                     IBlockState state2 = this.parent.field_70170_p.func_180495_p(pos.func_177977_b());
-                     float atm = state2.func_185887_b(this.parent.field_70170_p, pos.func_177977_b());
-                     if (atm <= 0.0F) {
-                        randomx = (double)(rand.nextInt(max) + mini);
-                        randomz = (double)(rand.nextInt(max) + mini);
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomx *= (double)-1.0F;
-                        }
-
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomz *= (double)-1.0F;
-                        }
-
-                        ++limit;
-                        continue;
-                     }
-
-                     bHard += atm;
-                     state2 = this.parent.field_70170_p.func_180495_p(pos.func_177979_c(2));
-                     atm = state2.func_185887_b(this.parent.field_70170_p, pos.func_177979_c(2));
-                     if (atm <= 0.0F) {
-                        randomx = (double)(rand.nextInt(max) + mini);
-                        randomz = (double)(rand.nextInt(max) + mini);
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomx *= (double)-1.0F;
-                        }
-
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomz *= (double)-1.0F;
-                        }
-
-                        ++limit;
-                        continue;
-                     }
-
-                     bHard += atm;
-                     state2 = this.parent.field_70170_p.func_180495_p(pos.func_177979_c(3));
-                     atm = state2.func_185887_b(this.parent.field_70170_p, pos.func_177979_c(3));
-                     if (atm <= 0.0F) {
-                        randomx = (double)(rand.nextInt(max) + mini);
-                        randomz = (double)(rand.nextInt(max) + mini);
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomx *= (double)-1.0F;
-                        }
-
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomz *= (double)-1.0F;
-                        }
-
-                        ++limit;
-                        continue;
-                     }
-
-                     bHard += atm;
-                     if (bHard >= this.maxHardness) {
-                        randomx = (double)(rand.nextInt(max) + mini);
-                        randomz = (double)(rand.nextInt(max) + mini);
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomx *= (double)-1.0F;
-                        }
-
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomz *= (double)-1.0F;
-                        }
-
-                        ++limit;
-                        continue;
-                     }
-
-                     AxisAlignedBB axisalignedbb = (new AxisAlignedBB((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p(), (double)(pos.func_177958_n() + 1), (double)(pos.func_177956_o() + 1), (double)(pos.func_177952_p() + 1))).func_186662_g((double)2.0F);
-                     List<EntityLivingBase> moblist = this.parent.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb);
-                     if (moblist.isEmpty()) {
-                        entityout.func_70012_b(x + randomx, y, z + randomz, this.parent.field_70177_z, this.parent.field_70125_A);
-                        if (this.parent.field_70170_p.func_184144_a(entityout, entityout.func_174813_aQ()).isEmpty()) {
-                           entityout.func_180482_a(this.parent.field_70170_p.func_175649_E(new BlockPos(entityout)), (IEntityLivingData)null);
-                           entityout.func_70624_b(in);
-                           if (tele) {
-                              this.resistanceI.add(entityout.func_145782_y());
-                              String name = this.parent.getParasiteStored();
-                              if (name == null) {
-                                 entityout.func_70106_y();
-                                 return false;
-                              }
-
-                              ((EntityDodT)entityout).setTele(name, this.stage);
-                           } else {
-                              this.parent.setActualParasites(1);
-                              this.parent.addID(entityout.func_145782_y(), 1);
-                           }
-
-                           entityout.setPeek(true);
-                           entityout.setBuried();
-                           if (this.parent.func_70027_ad()) {
-                              entityout.func_70015_d(8);
-                           }
-
-                           this.parent.field_70170_p.func_72838_d(entityout);
-                           this.tickss = (double)10.0F;
-                           this.parent.field_70170_p.func_72960_a(entityout, (byte)50);
-                           if (entityout.getParasiteIDRegister() == 74) {
-                              ((EntityDodT)entityout).setFather(this.parent);
-                           } else if (flagN) {
-                              ((EntityNak)entityout).setFather(this.parent);
-                              this.cooldownNak = 40;
-                           }
-
-                           flag = false;
-                           return true;
-                        }
-
-                        randomx = (double)(rand.nextInt(max) + mini);
-                        randomz = (double)(rand.nextInt(max) + mini);
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomx *= (double)-1.0F;
-                        }
-
-                        negative = (double)rand.nextInt(2);
-                        if (negative == (double)0.0F) {
-                           randomz *= (double)-1.0F;
-                        }
-
-                        ++limit;
-                        continue;
-                     }
-                  }
-               }
-
-               randomx = (double)(rand.nextInt(max) + mini);
-               randomz = (double)(rand.nextInt(max) + mini);
-               negative = (double)rand.nextInt(2);
-               if (negative == (double)0.0F) {
-                  randomx *= (double)-1.0F;
-               }
-
-               negative = (double)rand.nextInt(2);
-               if (negative == (double)0.0F) {
-                  randomz *= (double)-1.0F;
-               }
-
-               ++limit;
-            }
-
-            entityout.func_70106_y();
-            return false;
+            ++limit;
          }
+
+         entityout.func_70106_y();
+         return false;
       }
    }
 
@@ -411,7 +458,7 @@ public class EntityAIDodAttack extends EntityAIBase {
 
    private void storePara(AxisAlignedBB axisalignedbb) {
       for(EntityParasiteBase mob : this.parent.field_70170_p.func_72872_a(EntityParasiteBase.class, axisalignedbb)) {
-         if (mob.func_70089_S() && !(mob instanceof EntityPStationary) && !(mob instanceof EntityPPreeminent) && !(mob instanceof EntityPCosmical) && mob.func_70638_az() == null && mob.field_70122_E && mob.field_70173_aa > 100 && mob.canBeStored() == 0) {
+         if (mob.func_70089_S() && !(mob instanceof EntityPStationary) && !(mob instanceof EntityPPreeminent) && !(mob instanceof EntityPCosmical) && !(mob instanceof EntityCanHaveBodies) && mob.func_70638_az() == null && mob.field_70122_E && mob.field_70173_aa > 100 && mob.canBeStored() == 0) {
             this.parent.storeParasite(mob);
          }
       }

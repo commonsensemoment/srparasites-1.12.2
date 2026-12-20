@@ -4,7 +4,11 @@
     "model": "srparasites:biomepurifier"
   },
   "variants": {
-    "normal": { "model": "srparasites:biomepurifier" },
-    "inventory": [{}]
+    "normal": {
+      "model": "srparasites:biomepurifier"
+    },
+    "inventory": [
+      {}
+    ]
   }
 }

@@ -9,7 +9,6 @@ import com.google.common.base.Predicate;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAvoidEntity;
@@ -23,8 +22,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -76,6 +75,10 @@ public class EntityLodo extends EntityParasiteBase {
    }
 
    public boolean buried() {
+      if (this.buried == (double)1.0F) {
+         this.field_70170_p.func_184134_a(this.x() + (double)0.5F, this.y() + (double)0.5F, this.z() + (double)0.5F, SRPSounds.LODO_EMERGE, SoundCategory.BLOCKS, 1.0F, 1.0F, false);
+      }
+
       if (!(this.buried >= (double)0.0F)) {
          if (this.getParasiteStatus() == 3) {
             this.setParasiteStatus(0);
@@ -97,9 +100,21 @@ public class EntityLodo extends EntityParasiteBase {
       }
    }
 
+   private double x() {
+      return this.field_70165_t;
+   }
+
+   private double y() {
+      return this.field_70163_u;
+   }
+
+   private double z() {
+      return this.field_70161_v;
+   }
+
    protected void func_82167_n(Entity entityIn) {
       super.func_82167_n(entityIn);
-      if (entityIn instanceof EntityLivingBase) {
+      if (entityIn instanceof EntityLivingBase && this.field_70173_aa % 20 == 0) {
          SRPPotions.applyStackPotion(SRPPotions.COTH_E, (EntityLivingBase)entityIn, 100, 0);
       }
 
@@ -128,8 +143,8 @@ public class EntityLodo extends EntityParasiteBase {
       return 0.3F;
    }
 
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityLodo.class);
+   protected boolean onDeathDislo(DamageSource cause) {
+      return false;
    }
 
    protected SoundEvent func_184639_G() {
@@ -142,6 +157,14 @@ public class EntityLodo extends EntityParasiteBase {
 
    protected SoundEvent func_184615_bR() {
       return SRPSounds.LODO_DEATH;
+   }
+
+   protected void func_180429_a(BlockPos pos, Block blockIn) {
+      this.func_184185_a(this.getStepSound(), this.func_70599_aP(), this.func_70647_i());
+   }
+
+   protected SoundEvent getStepSound() {
+      return SRPSounds.MOBSILENCE;
    }
 
    public void func_70014_b(NBTTagCompound compound) {

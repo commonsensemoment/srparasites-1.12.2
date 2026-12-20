@@ -21,9 +21,9 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -38,7 +38,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
@@ -81,7 +80,7 @@ public class EntityEsor extends EntityPPure implements EntityCutomAttack, Entity
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.12));
       this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 7));
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatusAOE(this, 1.3, false, (double)8.0F, (double)5.0F));
-      this.field_70714_bg.func_75776_a(2, new EntityAIEvade(this, 50, 10, 4));
+      this.field_70714_bg.func_75776_a(2, new EntityAIEvade(this, 50, 10, (double)4.0F));
    }
 
    protected void func_110147_ax() {
@@ -175,7 +174,7 @@ public class EntityEsor extends EntityPPure implements EntityCutomAttack, Entity
       return new PathNavigateClimberStatus(this, worldIn);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag) {
          entityIn.field_70181_x += 0.5000000059604645;
@@ -189,10 +188,6 @@ public class EntityEsor extends EntityPPure implements EntityCutomAttack, Entity
 
    public float func_70047_e() {
       return 3.5F;
-   }
-
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityEsor.class);
    }
 
    protected SoundEvent func_184639_G() {
@@ -217,7 +212,7 @@ public class EntityEsor extends EntityPPure implements EntityCutomAttack, Entity
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {
-      this.func_184185_a(SRPSounds.MONSTER_STEP, 0.15F, 1.0F);
+      this.func_184185_a(SRPSounds.HEAVY_STEPS, 0.15F, 1.0F);
    }
 
    public void func_70106_y() {

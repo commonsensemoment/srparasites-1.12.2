@@ -29,7 +29,6 @@ import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.World;
 
@@ -56,6 +55,7 @@ public class EntityHeed extends EntityPCrude implements EntityBodyParts {
 
       this.head = new EntityBody(this, 1.8F, 1.8F, 1.0F, 2.1F, 0.3F, 1, 1, false, 0.2F);
       this.scentCool = 1000;
+      this.attackSpeedT = 10;
    }
 
    public int getParasiteIDRegister() {
@@ -66,7 +66,7 @@ public class EntityHeed extends EntityPCrude implements EntityBodyParts {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.095));
       this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 0));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)8.0F, 10));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)8.0F));
       this.field_70714_bg.func_75776_a(2, new EntityAISkill(this, 200, 20, false, 1));
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 2, 16));
    }
@@ -88,7 +88,7 @@ public class EntityHeed extends EntityPCrude implements EntityBodyParts {
    public void func_70636_d() {
       super.func_70636_d();
       --this.scentCool;
-      if (this.scentCool < 0 && this.srpTicks == 10 && SRPConfigSystems.useScent) {
+      if (this.scentCool < 0 && this.srpTicks == 10 && SRPConfigSystems.useScent && this.getLevelCreated() >= SRPConfigSystems.deveScentUse) {
          List<Entity> serverList = this.field_70170_p.field_72996_f;
          int count = 0;
 
@@ -137,10 +137,6 @@ public class EntityHeed extends EntityPCrude implements EntityBodyParts {
 
    public float func_70047_e() {
       return 1.5F;
-   }
-
-   public static void registerFixesBano(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityHeed.class);
    }
 
    public void func_70074_a(EntityLivingBase entityLivingIn) {

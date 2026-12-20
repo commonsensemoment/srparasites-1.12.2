@@ -24,8 +24,8 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -36,7 +36,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
@@ -74,7 +73,7 @@ public class EntityBanoAdapted extends EntityPAdapted implements EntityCutomAtta
       this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeStatusAOE(this, 1.3, false, (double)8.0F, (double)5.0F));
       this.field_70714_bg.func_75776_a(3, new EntityAIGiveEffectsArea(this, SRPAttributes.ZETMO_A_CD, SRPAttributes.ZETMO_A_RANGE, SRPConfigMobs.zetmoadaptedeffects));
       if (SRPConfig.parasiteGenResidue) {
-         this.field_70714_bg.func_75776_a(9, new EntityAIBlockResidue(this, 2));
+         this.field_70714_bg.func_75776_a(9, new EntityAIBlockResidue(this, 3));
       }
 
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 3, 32));
@@ -111,7 +110,7 @@ public class EntityBanoAdapted extends EntityPAdapted implements EntityCutomAtta
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && entityIn instanceof EntityLivingBase) {
          switch (this.getSkin()) {
@@ -200,10 +199,6 @@ public class EntityBanoAdapted extends EntityPAdapted implements EntityCutomAtta
          }
       }
 
-   }
-
-   public static void registerFixesBano(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityBanoAdapted.class);
    }
 
    protected SoundEvent func_184639_G() {
@@ -376,8 +371,8 @@ public class EntityBanoAdapted extends EntityPAdapted implements EntityCutomAtta
          this.border = 0;
       } else {
          if (this.border == 2) {
-            float v = (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.4F + 2.0F;
-            this.func_184185_a(this.func_184601_bQ(DamageSource.field_76377_j), 4.0F, v);
+            float v = this.field_70146_Z.nextFloat() * 0.4F + 1.0F;
+            this.func_184185_a(SRPSounds.ATTACKBANO, 4.0F, v);
          }
 
          if (this.border < 20) {

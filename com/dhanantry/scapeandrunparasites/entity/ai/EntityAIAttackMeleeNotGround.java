@@ -15,6 +15,7 @@ public class EntityAIAttackMeleeNotGround extends EntityAIBase {
    private int currentCD;
    private double speed;
    private boolean needAir;
+   private int off;
 
    public EntityAIAttackMeleeNotGround(EntityParasiteBase creature, double attackD, double tracking, double spee, boolean air) {
       this.attacker = creature;
@@ -24,11 +25,13 @@ public class EntityAIAttackMeleeNotGround extends EntityAIBase {
       this.currentCD = 80;
       this.speed = spee;
       this.needAir = air;
+      this.off = 4;
    }
 
-   public EntityAIAttackMeleeNotGround(EntityParasiteBase creature, double attackD, double tracking, double spee, boolean air, int cd) {
+   public EntityAIAttackMeleeNotGround(EntityParasiteBase creature, double attackD, double tracking, double spee, boolean air, int cd, int offs) {
       this(creature, attackD, tracking, spee, air);
       this.currentCD = cd;
+      this.off = offs;
    }
 
    public boolean func_75250_a() {
@@ -50,33 +53,35 @@ public class EntityAIAttackMeleeNotGround extends EntityAIBase {
             }
 
             ++this.cooldown;
-            if (this.cooldown >= this.currentCD) {
-               this.attacker.func_70671_ap().func_75651_a(entitylivingbase, 30.0F, 30.0F);
-               double d0 = this.attacker.func_70092_e(entitylivingbase.field_70165_t, entitylivingbase.func_174813_aQ().field_72338_b, entitylivingbase.field_70161_v);
-               if (this.attacker.func_70068_e(entitylivingbase) < this.track && this.attacker.func_70685_l(entitylivingbase)) {
-                  double dd0 = entitylivingbase.field_70165_t - this.attacker.field_70165_t;
-                  double dd1 = entitylivingbase.field_70161_v - this.attacker.field_70161_v;
-                  double yy = entitylivingbase.field_70163_u >= this.attacker.field_70163_u ? (double)1.0F : (double)-1.0F;
-                  float f = MathHelper.func_76133_a(dd0 * dd0 + dd1 * dd1);
-                  EntityParasiteBase var10000 = this.attacker;
-                  var10000.field_70159_w += dd0 / (double)f * this.speed + this.attacker.field_70159_w * this.speed;
-                  var10000 = this.attacker;
-                  var10000.field_70179_y += dd1 / (double)f * this.speed + this.attacker.field_70179_y * this.speed;
-                  this.attacker.field_70181_x = 0.2 * yy;
-                  this.attackTick = Math.max(this.attackTick - 1, 0);
-                  this.checkAndPerformAttack(entitylivingbase, d0);
-                  if (!this.needAir && entitylivingbase.field_70163_u >= this.attacker.field_70163_u + (double)1.0F) {
-                     var10000 = this.attacker;
-                     var10000.field_70181_x -= 0.2;
-                  }
+            if (this.cooldown < this.currentCD) {
+               return;
+            }
 
-                  if (this.cooldown > 140) {
-                     this.cooldown = 0;
-                  }
+            this.attacker.func_70671_ap().func_75651_a(entitylivingbase, 30.0F, 30.0F);
+            double d0 = this.attacker.func_70092_e(entitylivingbase.field_70165_t, entitylivingbase.func_174813_aQ().field_72338_b, entitylivingbase.field_70161_v);
+            if (this.attacker.func_70068_e(entitylivingbase) * 0.85 < this.track && this.attacker.func_70685_l(entitylivingbase)) {
+               double dd0 = entitylivingbase.field_70165_t - this.attacker.field_70165_t;
+               double dd1 = entitylivingbase.field_70161_v - this.attacker.field_70161_v;
+               int yy = entitylivingbase.field_70163_u >= this.attacker.field_70163_u + (double)this.off ? 1 : -1;
+               float f = MathHelper.func_76133_a(dd0 * dd0 + dd1 * dd1);
+               EntityParasiteBase var10000 = this.attacker;
+               var10000.field_70159_w += dd0 / (double)f * this.speed + this.attacker.field_70159_w * this.speed;
+               var10000 = this.attacker;
+               var10000.field_70179_y += dd1 / (double)f * this.speed + this.attacker.field_70179_y * this.speed;
+               this.attacker.field_70181_x = yy == 1 ? 0.52 * (double)yy : 0.2 * (double)yy;
+               this.attackTick = Math.max(this.attackTick - 1, 0);
+               this.checkAndPerformAttack(entitylivingbase, d0);
+               if (!this.needAir && entitylivingbase.field_70163_u >= this.attacker.field_70163_u + (double)1.0F) {
+                  var10000 = this.attacker;
+                  var10000.field_70181_x -= 0.2;
                }
 
+               if (this.cooldown > 140) {
+                  this.cooldown = 0;
+               }
             }
          }
+
       }
    }
 

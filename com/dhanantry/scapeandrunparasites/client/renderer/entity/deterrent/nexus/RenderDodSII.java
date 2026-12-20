@@ -8,7 +8,7 @@ import net.minecraft.util.ResourceLocation;
 
 public class RenderDodSII extends RenderMalleable<EntityDodSII> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/dodsii.png");
-   public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sdodii.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/dispatcher2snowy.png");
 
    public RenderDodSII(RenderManager manager) {
       super(manager, new ModelDodSII(), 0.4F);
@@ -17,13 +17,9 @@ public class RenderDodSII extends RenderMalleable<EntityDodSII> {
    protected ResourceLocation getEntityTexture(EntityDodSII entity) {
       switch (entity.getSkin()) {
          case 120:
-            return STEXTURE;
+            return TEXTURE_FROZEN;
          default:
             return TEXTURES;
       }
-   }
-
-   protected void applyRotations(EntityDodSII entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {
-      super.func_77043_a(entityLiving, ageInTicks, rotationYaw, partialTicks);
    }
 }

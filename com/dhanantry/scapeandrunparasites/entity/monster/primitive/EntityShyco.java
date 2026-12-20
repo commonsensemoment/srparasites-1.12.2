@@ -21,18 +21,18 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
@@ -79,6 +79,30 @@ public class EntityShyco extends EntityPPrimitive implements EntityCutomAttack {
       this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(SRPConfig.primitiveFollow);
    }
 
+   private void maybeLaunchTarget(Entity target) {
+      if (!this.field_70170_p.field_72995_K && target instanceof EntityLivingBase) {
+         if (!(this.func_70681_au().nextFloat() >= 0.1F)) {
+            boolean isPlayer = target instanceof EntityPlayer;
+            double BASE_Y = 1.05;
+            double VERT = isPlayer ? 0.525 : 1.05;
+            double HORIZ = 0.4;
+            double dx = target.field_70165_t - this.field_70165_t;
+            double dz = target.field_70161_v - this.field_70161_v;
+            double len = Math.sqrt(dx * dx + dz * dz);
+            if (len < 1.0E-4) {
+               dx = this.func_70681_au().nextDouble() - (double)0.5F;
+               dz = this.func_70681_au().nextDouble() - (double)0.5F;
+               len = Math.sqrt(dx * dx + dz * dz);
+            }
+
+            dx /= len;
+            dz /= len;
+            target.func_70024_g(dx * 0.4, VERT, dz * 0.4);
+            target.field_70133_I = true;
+         }
+      }
+   }
+
    public void func_70636_d() {
       super.func_70636_d();
       if (this.up) {
@@ -86,9 +110,7 @@ public class EntityShyco extends EntityPPrimitive implements EntityCutomAttack {
          if ((double)this.attackTimer > (double)2.0F) {
             this.up = false;
          }
-      }
-
-      if (!this.up) {
+      } else {
          this.attackTimer = (float)((double)this.attackTimer - 0.15);
       }
 
@@ -130,11 +152,7 @@ public class EntityShyco extends EntityPPrimitive implements EntityCutomAttack {
 
    }
 
-   public static void registerFixesShyco(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityShyco.class);
-   }
-
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag) {
          this.currentDamage = this.extraDamage * ((double)1.0F - (double)(this.func_110143_aJ() / this.func_110138_aP()) * SRPAttributes.SHYCO_I_DAMAGE);
@@ -144,17 +162,21 @@ public class EntityShyco extends EntityPPrimitive implements EntityCutomAttack {
       return flag;
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
-      if (flag && entityIn instanceof EntityLivingBase) {
-         entityIn.func_70097_a(DamageSource.func_76358_a(this), (float)this.currentDamage);
-         switch (this.getSkin()) {
-            case 5:
-               SRPPotions.applyStackPotion(SRPPotions.VIRA_E, (EntityLivingBase)entityIn, 40, 0);
-               break;
-            case 6:
-               SRPPotions.applyStackPotion(SRPPotions.BLEED_E, (EntityLivingBase)entityIn, 40, 0);
+      if (flag) {
+         if (entityIn instanceof EntityLivingBase) {
+            entityIn.func_70097_a(DamageSource.func_76358_a(this), (float)this.currentDamage);
+            switch (this.getSkin()) {
+               case 5:
+                  SRPPotions.applyStackPotion(SRPPotions.VIRA_E, (EntityLivingBase)entityIn, 40, 0);
+                  break;
+               case 6:
+                  SRPPotions.applyStackPotion(SRPPotions.BLEED_E, (EntityLivingBase)entityIn, 40, 0);
+            }
          }
+
+         this.maybeLaunchTarget(entityIn);
       }
 
       this.hpLeft = (double)(1.0F - this.func_110143_aJ() / this.func_110138_aP());

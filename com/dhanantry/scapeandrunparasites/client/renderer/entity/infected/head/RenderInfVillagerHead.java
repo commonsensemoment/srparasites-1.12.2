@@ -1,12 +1,12 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.head.ModelInfVillagerHead;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfVillagerHead;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderInfVillagerHead extends RenderLiving<EntityInfVillagerHead> {
+public class RenderInfVillagerHead extends RenderSRP<EntityInfVillagerHead> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/villagerh.png");
    public static final ResourceLocation TEXTURE1 = new ResourceLocation("srparasites:textures/entity/monster/villagerh1.png");
 

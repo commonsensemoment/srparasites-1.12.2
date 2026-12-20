@@ -1,7 +1,7 @@
 package com.dhanantry.scapeandrunparasites.client.model.entity.crude;
 
 import com.dhanantry.scapeandrunparasites.client.model.ModelSRP;
-import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCrux;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxA;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;
@@ -1525,7 +1525,7 @@ public class ModelCruxA extends ModelSRP {
    }
 
    public void func_78087_a(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor, Entity entityIn) {
-      EntityCrux parasite = (EntityCrux)entityIn;
+      EntityCruxA parasite = (EntityCruxA)entityIn;
       this.jointLL0.field_78795_f = 0.0F;
       this.jointLL1.field_78795_f = 0.0F;
       this.jointLL2.field_78795_f = 0.0F;
@@ -1615,7 +1615,42 @@ public class ModelCruxA extends ModelSRP {
          this.jointDZ7.field_78808_h = f5;
          this.jointDZ8.field_78808_h = f1;
          this.jointDX1.field_78795_f = f4;
-      } else if (i == 1 || i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 1.1F;
+            float GD = 0.7F;
+            this.swingX(this.jointLL0, 0.3F * GS, 0.7F * GD, 1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL0, 0.3F * GS, 0.7F * GD, -1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL1, 0.3F * GS, 0.5F * GD, 1, 0.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL1, 0.3F * GS, 0.5F * GD, -1, 0.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL2, 0.3F * GS, 0.8F * GD, 1, 0.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL2, 0.3F * GS, 0.8F * GD, -1, 0.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.1F);
+            this.swingZ(this.jointLA0, 0.3F * GS, 1.0F * GD, 1, 0.2F, -0.5F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointLA1, 0.3F * GS, 0.9F * GD, -1, -1.5F, 0.0F, limbSwing, limbSwingAmount);
+            this.jointLA1.field_78795_f = -0.5F;
+            this.swingZ(this.jointRA0, 0.3F * GS, 1.0F * GD, 1, 0.2F, 0.5F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointRA1, 0.3F * GS, 0.9F * GD, -1, -1.5F, 0.0F, limbSwing, limbSwingAmount);
+            this.jointRA1.field_78795_f = 0.5F;
+         }
+
+         f1 = MathHelper.func_76134_b(ageInTicks * 0.45F) * 0.2F;
+         this.jointM.field_78795_f = f1;
+         f1 = MathHelper.func_76134_b(ageInTicks * 0.0514F) * 0.23F;
+         f2 = -1.0F * MathHelper.func_76134_b(ageInTicks * 0.0613F) * 0.181F;
+         float f3 = MathHelper.func_76134_b(ageInTicks * 0.04145F) * 0.25F;
+         float f4 = -1.0F * MathHelper.func_76134_b(ageInTicks * 0.04135F) * 0.1772F;
+         float f5 = MathHelper.func_76134_b(ageInTicks * 0.05133F) * 0.199F;
+         this.jointDZ1.field_78808_h = f1;
+         this.jointDZ2.field_78808_h = f5;
+         this.jointDZ3.field_78808_h = f2;
+         this.jointDZ4.field_78808_h = f3;
+         this.jointDZ5.field_78808_h = f2;
+         this.jointDZ6.field_78808_h = f4;
+         this.jointDZ7.field_78808_h = f5;
+         this.jointDZ8.field_78808_h = f1;
+         this.jointDX1.field_78795_f = f4;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 0.99F;
             float GD = 0.7F;
@@ -1666,10 +1701,10 @@ public class ModelCruxA extends ModelSRP {
 
       float id2 = parasite.getAttackTimerR();
       if (id2 > 0.0F) {
-         ModelRenderer var36 = this.bodyuy;
-         var36.field_78796_g = (float)((double)var36.field_78796_g - Math.min(1.1, (double)id2));
-         var36 = this.jointRA1;
-         var36.field_78795_f = (float)((double)var36.field_78795_f + Math.min(2.8, (double)id2));
+         ModelRenderer var44 = this.bodyuy;
+         var44.field_78796_g = (float)((double)var44.field_78796_g - Math.min(1.1, (double)id2));
+         var44 = this.jointRA1;
+         var44.field_78795_f = (float)((double)var44.field_78795_f + Math.min(2.8, (double)id2));
       }
 
    }

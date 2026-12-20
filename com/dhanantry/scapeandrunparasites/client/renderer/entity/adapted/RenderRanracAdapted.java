@@ -21,7 +21,7 @@ public class RenderRanracAdapted extends RenderMalleable<EntityRanracAdapted> {
    public static final ResourceLocation TEXTUREV = new ResourceLocation("srparasites:textures/entity/monster/ranracav.png");
    public static final ResourceLocation TEXTUREB = new ResourceLocation("srparasites:textures/entity/monster/ranracab.png");
    public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/ranracah.png");
-   public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sranraca.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
    private static final ResourceLocation GUARDIAN_BEAM_TEXTURE = new ResourceLocation("textures/entity/guardian_beam.png");
 
    public RenderRanracAdapted(RenderManager manager) {
@@ -48,7 +48,7 @@ public class RenderRanracAdapted extends RenderMalleable<EntityRanracAdapted> {
          case 7:
             return TEXTUREH;
          case 120:
-            return STEXTURE;
+            return TEXTURE_FROZEN;
          default:
             return TEXTURES;
       }

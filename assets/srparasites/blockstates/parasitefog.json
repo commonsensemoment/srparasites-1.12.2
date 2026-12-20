@@ -4,7 +4,23 @@
     "model": "srparasites:parasite_fog"
   },
   "variants": {
-    "normal": { "model": "srparasites:parasite_fog" },
-    "inventory": [{}]
+    "air=0": [
+      {
+        "model": "srparasites:parasite_fog"
+      }
+    ],
+    "air=1": [
+      {
+        "model": "srparasites:parasite_fog"
+      }
+    ],
+    "air=2": [
+      {
+        "model": "srparasites:parasite_fog"
+      }
+    ],
+    "inventory": [
+      {}
+    ]
   }
 }

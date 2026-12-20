@@ -407,7 +407,46 @@ public class ModelInfVillager extends ModelSRP {
          this.jointLAC2.field_78808_h = -1.0F * f1;
          this.jointRAC1.field_78808_h = f1;
          this.jointRAC2.field_78808_h = -1.0F * f1;
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 2.0F;
+            float GD = 1.0F;
+            this.swingX(this.jointLL, 0.3F * GS, 1.0F * GD, 1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.swingX(this.coatLL, 0.3F * GS, 1.0F * GD, 1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL, 0.3F * GS, 1.0F * GD, -1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.swingX(this.coatRL, 0.3F * GS, 1.0F * GD, -1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.moveY(this.coat, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.moveY(this.coat_1, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.moveY(this.coatLL, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.moveY(this.coatRL, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.swingX(this.jointLA, 0.3F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA, 0.3F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointLAC1, 0.3F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointLAC2, 0.3F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRAC1, 0.3F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRAC2, 0.3F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            ModelRenderer var10000 = this.jointLA;
+            var10000.field_78795_f += -1.2F;
+            var10000 = this.jointRA;
+            var10000.field_78795_f += -1.3F;
+         } else {
+            float f5 = MathHelper.func_76134_b(ageInTicks * 0.111F) * 0.2F;
+            float f6 = MathHelper.func_76134_b(ageInTicks * 0.1721F) * 0.05F;
+            this.jointLA.field_78795_f = -1.0F * f5;
+            this.jointRA.field_78795_f = f5;
+            this.jointLA.field_78808_h = -1.0F * f6;
+            this.jointRA.field_78808_h = f6;
+         }
+
+         float f1 = MathHelper.func_76134_b(ageInTicks * 0.2F) * 0.1F;
+         float f2 = MathHelper.func_76134_b(ageInTicks * 0.5F) * 0.2F;
+         this.jointM.field_78795_f = 0.2F + f2;
+         this.jointLAC1.field_78808_h = f1;
+         this.jointLAC2.field_78808_h = -1.0F * f1;
+         this.jointRAC1.field_78808_h = f1;
+         this.jointRAC2.field_78808_h = -1.0F * f1;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 0.8F;
             float GD = 0.5F;
@@ -431,13 +470,13 @@ public class ModelInfVillager extends ModelSRP {
             this.swingY(this.jointLA, 0.6F * GS, 1.5F * GD, -1, 2.0F, -0.8F, limbSwing, limbSwingAmount);
             this.swingX(this.jointLA, 0.6F * GS, 1.5F * GD, -1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
             this.swingY(this.jointLA1, 0.6F * GS, 1.0F * GD, 1, 0.0F, 0.2F, limbSwing, limbSwingAmount);
-            ModelRenderer var10000 = this.jointLA;
-            var10000.field_78795_f += -1.0F;
+            ModelRenderer var27 = this.jointLA;
+            var27.field_78795_f += -1.0F;
             this.swingY(this.jointRA, 0.6F * GS, 1.5F * GD, -1, 2.0F, 0.8F, limbSwing, limbSwingAmount);
             this.swingX(this.jointRA, 0.6F * GS, 1.5F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
             this.swingY(this.jointRA1, 0.6F * GS, 1.0F * GD, 1, 0.0F, -0.2F, limbSwing, limbSwingAmount);
-            var10000 = this.jointRA;
-            var10000.field_78795_f += -1.0F;
+            var27 = this.jointRA;
+            var27.field_78795_f += -1.0F;
          }
 
          float f1 = MathHelper.func_76134_b(ageInTicks * 0.2F) * 0.1F;

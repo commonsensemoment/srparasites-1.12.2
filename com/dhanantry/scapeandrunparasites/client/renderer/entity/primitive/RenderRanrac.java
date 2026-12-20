@@ -24,6 +24,7 @@ public class RenderRanrac extends RenderMalleable<EntityRanrac> {
    public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/ranrach.png");
    private static final ResourceLocation GUARDIAN_BEAM_TEXTURE = new ResourceLocation("textures/entity/guardian_beam.png");
    public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sranrac.png");
+   public static final ResourceLocation FROZEN_TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/primitivearacfrozen.png");
 
    public RenderRanrac(RenderManager manager) {
       super(manager, new ModelRanrac(), 0.9F);
@@ -60,7 +61,7 @@ public class RenderRanrac extends RenderMalleable<EntityRanrac> {
    }
 
    public boolean shouldRender(EntityRanrac livingEntity, ICamera camera, double camX, double camY, double camZ) {
-      return super.func_177071_a(livingEntity, camera, camX, camY, camZ);
+      return super.shouldRender(livingEntity, camera, camX, camY, camZ);
    }
 
    public void doRender(EntityRanrac entity, double x, double y, double z, float entityYaw, float partialTicks) {

@@ -5,9 +5,7 @@ import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import java.util.Random;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
@@ -73,18 +71,12 @@ public class BlockInfestedOre extends BlockBase implements IMetaName {
       return BlockInfestedOre.EnumType.values();
    }
 
-   public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-      if (worldIn.func_175697_a(pos, 3)) {
-         if (worldIn.func_180494_b(pos) instanceof BiomeParasite) {
-            ParasiteEventWorld.spreadBiomeBlockStain(worldIn, pos, rand);
-         } else {
-            int heart = ParasiteEventWorld.canBiomeStillExist(worldIn, pos, true);
-            if (heart > 0) {
-               ParasiteEventWorld.SpreadBiome(worldIn, pos, heart);
-            }
-         }
+   public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
+      this.func_176208_a(world, pos, state, player);
+      return world.func_180501_a(pos, Blocks.field_150350_a.func_176223_P(), world.field_72995_K ? 11 : 3);
+   }
 
-      }
+   public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
    }
 
    public void func_176199_a(World worldIn, BlockPos pos, Entity entityIn) {

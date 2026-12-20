@@ -4,6 +4,7 @@ import com.dhanantry.scapeandrunparasites.client.model.entity.SRPModelBiped;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfPlayer;
 import com.google.common.collect.Maps;
 import java.util.Map;
+import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderLivingBase;
@@ -26,6 +27,7 @@ public class SRPLayerBipedArmor extends LayerArmorBase<ModelBiped> {
    private float colorB = 1.0F;
    private boolean skipRenderGlint;
    private static final Map<String, ResourceLocation> ARMOR_TEXTURE_RES_MAP = Maps.newHashMap();
+   ModelBiped cachedArmorModelHook = null;
 
    public SRPLayerBipedArmor(RenderLivingBase<?> rendererIn) {
       super(rendererIn);
@@ -53,15 +55,18 @@ public class SRPLayerBipedArmor extends LayerArmorBase<ModelBiped> {
       if (itemstack.func_77973_b() instanceof ItemArmor) {
          ItemArmor itemarmor = (ItemArmor)itemstack.func_77973_b();
          if (itemarmor.func_185083_B_() == slotIn) {
-            if (!(this.func_188360_a(slotIn) instanceof ModelBiped)) {
+            ModelBase original = this.func_188360_a(slotIn);
+            if (!(original instanceof SRPModelBiped)) {
                return;
             }
 
             SRPModelBiped t = (SRPModelBiped)this.func_188360_a(slotIn);
-            if (this.getArmorModelHook(entityLivingBaseIn, itemstack, slotIn, (ModelBiped)t) instanceof ModelBiped) {
-               t = (SRPModelBiped)this.getArmorModelHook(entityLivingBaseIn, itemstack, slotIn, (ModelBiped)t);
+            ModelBiped hooked = this.getArmorModelHook(entityLivingBaseIn, itemstack, slotIn, (ModelBiped)original);
+            if (!(hooked instanceof SRPModelBiped)) {
+               return;
             }
 
+            t = (SRPModelBiped)hooked;
             t.setParent(in);
             t.func_178686_a(this.renderer.func_177087_b());
             t.func_78086_a(entityLivingBaseIn, limbSwing, limbSwingAmount, partialTicks);
@@ -116,6 +121,10 @@ public class SRPLayerBipedArmor extends LayerArmorBase<ModelBiped> {
    }
 
    protected ModelBiped getArmorModelHook(EntityLivingBase entity, ItemStack itemStack, EntityEquipmentSlot slot, ModelBiped model) {
+      if (this.cachedArmorModelHook == null || this.cachedArmorModelHook.getClass() != model.getClass()) {
+         this.cachedArmorModelHook = ForgeHooksClient.getArmorModel(entity, itemStack, slot, model);
+      }
+
       return ForgeHooksClient.getArmorModel(entity, itemStack, slot, model);
    }
 

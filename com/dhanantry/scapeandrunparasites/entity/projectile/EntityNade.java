@@ -2,7 +2,6 @@ package com.dhanantry.scapeandrunparasites.entity.projectile;
 
 import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPMalleable;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import net.minecraft.entity.Entity;
@@ -34,7 +33,7 @@ public class EntityNade extends Entity {
    protected int lastActiveTime;
    protected int timeSinceIgnited;
    protected int timerDDD;
-   EntityPMalleable father;
+   private EntityParasiteBase father;
    private double poosX;
    private double poosY;
    private double poosZ;
@@ -71,11 +70,11 @@ public class EntityNade extends Entity {
          this.setSelfeState(1);
          this.dyingBurst(true, 1);
          if (this.field_70170_p.field_72995_K) {
-            for(int i = 0; i < 20; ++i) {
+            for(int i = 0; i < 5; ++i) {
                this.spawnParticles(EnumParticleTypes.SMOKE_NORMAL);
             }
 
-            for(int i = 0; i < 10; ++i) {
+            for(int i = 0; i < 2; ++i) {
                this.spawnParticles(EnumParticleTypes.SMOKE_LARGE);
             }
 
@@ -90,11 +89,11 @@ public class EntityNade extends Entity {
          this.field_70161_v = this.poosZ;
       } else {
          if (this.field_70170_p.field_72995_K) {
-            for(int i = 0; i < 10; ++i) {
+            for(int i = 0; i < 5; ++i) {
                this.spawnParticles(EnumParticleTypes.SMOKE_NORMAL);
             }
 
-            for(int i = 0; i < 5; ++i) {
+            for(int i = 0; i < 2; ++i) {
                this.spawnParticles(EnumParticleTypes.SMOKE_LARGE);
             }
 
@@ -185,7 +184,7 @@ public class EntityNade extends Entity {
                for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
                   if (!(mob instanceof EntityParasiteBase)) {
                      mob.func_70097_a(DamageSource.field_76377_j, (float)this.father.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111126_e());
-                     this.father.attackEntityAsMobMinimum(mob);
+                     this.father.attackEntityAsMobMinimum(mob, this.father.getMiniDamage());
                   }
                }
             }
@@ -211,7 +210,7 @@ public class EntityNade extends Entity {
       return new AxisAlignedBB((double)0.0F, (double)0.0F, (double)0.0F, (double)0.0F, (double)0.0F, (double)0.0F);
    }
 
-   public void setFatherS(EntityPMalleable in) {
+   public void setFatherS(EntityParasiteBase in) {
       this.father = in;
    }
 

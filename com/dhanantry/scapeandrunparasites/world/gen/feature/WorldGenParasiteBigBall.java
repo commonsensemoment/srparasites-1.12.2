@@ -42,7 +42,7 @@ public class WorldGenParasiteBigBall extends WorldGenParasiteGenAbstract {
          } else {
             int extra = rand.nextInt(6) + 2;
             BlockPos current = position.func_177981_b(9 + extra);
-            WorldGenCustomStructures.generateInPosition(new WorldGenStructure("ballbig"), new Random(), worldIn, current, 6);
+            WorldGenCustomStructures.generateInPosition(new WorldGenStructure("ballbig"), new Random(), worldIn, current, 6, 0, 6);
             BlockPos center = new BlockPos(position.func_177958_n(), position.func_177956_o(), position.func_177952_p());
             boolean skip = true;
 

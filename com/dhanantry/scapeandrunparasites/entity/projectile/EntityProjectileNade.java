@@ -1,6 +1,6 @@
 package com.dhanantry.scapeandrunparasites.entity.projectile;
 
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPMalleable;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.RayTraceResult;
@@ -37,7 +37,10 @@ public class EntityProjectileNade extends EntitySRPProjectile {
          }
 
          EntityNade nade = new EntityNade(this.field_70170_p, this.fuse, this.duration);
-         nade.setFatherS((EntityPMalleable)this.field_70235_a);
+         if (this.field_70235_a instanceof EntityParasiteBase) {
+            nade.setFatherS((EntityParasiteBase)this.field_70235_a);
+         }
+
          nade.func_82149_j(this);
          this.field_70170_p.func_72838_d(nade);
          this.func_70106_y();

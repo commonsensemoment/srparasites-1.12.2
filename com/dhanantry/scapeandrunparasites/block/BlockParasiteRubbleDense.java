@@ -1,7 +1,6 @@
 package com.dhanantry.scapeandrunparasites.block;
 
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
-import java.util.Random;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyEnum;
@@ -60,9 +59,6 @@ public class BlockParasiteRubbleDense extends BlockBase implements IMetaName {
 
    public ItemBlock getItemBlock() {
       return new ItemBlockVariant(this);
-   }
-
-   public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
    }
 
    public static enum EnumType implements IStringSerializable {

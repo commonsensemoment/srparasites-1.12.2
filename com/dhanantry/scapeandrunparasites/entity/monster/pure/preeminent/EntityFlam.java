@@ -1,7 +1,7 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent;
 
 import com.dhanantry.scapeandrunparasites.block.IMetaName;
-import com.dhanantry.scapeandrunparasites.entity.EntityScaryOrb;
+import com.dhanantry.scapeandrunparasites.entity.EntityOrbScary;
 import com.dhanantry.scapeandrunparasites.entity.EntityToxicCloud;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPreeminent;
@@ -16,7 +16,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -30,7 +29,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.EnumParticleTypes;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -147,7 +145,7 @@ public class EntityFlam extends EntityPPreeminent {
          }
 
          EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u - (double)2.0F, this.field_70161_v);
-         entityareaeffectcloud.setRadius(this.field_70130_N * 3.0F, this.field_70131_O * 2.0F);
+         entityareaeffectcloud.setRadius(this.field_70130_N * 3.5F, 0.5F);
          entityareaeffectcloud.setWaitTime(10);
          entityareaeffectcloud.setDuration(entityareaeffectcloud.getDuration() / 2);
          entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
@@ -169,7 +167,7 @@ public class EntityFlam extends EntityPPreeminent {
                this.selfExplode();
                break;
             case 2:
-               Entity ttt = new EntityScaryOrb(this.field_70170_p, this.father, this.fuseOrb, this.orbStartTimer, false);
+               Entity ttt = new EntityOrbScary(this.field_70170_p, this.father, this.fuseOrb, this.orbStartTimer, false);
                ttt.func_82149_j(this);
                ttt.field_70163_u -= (double)3.0F;
                this.field_70170_p.func_72838_d(ttt);
@@ -186,7 +184,7 @@ public class EntityFlam extends EntityPPreeminent {
                            this.selfExplode();
                            break;
                         case 1:
-                           Entity ttt1 = new EntityScaryOrb(this.field_70170_p, this.father, this.fuseOrb, this.orbStartTimer, false);
+                           Entity ttt1 = new EntityOrbScary(this.field_70170_p, this.father, this.fuseOrb, this.orbStartTimer, false);
                            ttt1.func_82149_j(this);
                            ttt1.field_70163_u -= (double)3.0F;
                            this.field_70170_p.func_72838_d(ttt1);
@@ -199,7 +197,7 @@ public class EntityFlam extends EntityPPreeminent {
                         this.selfExplode();
                         break;
                      case 1:
-                        Entity ttt1 = new EntityScaryOrb(this.field_70170_p, this.father, this.fuseOrb, this.orbStartTimer, false);
+                        Entity ttt1 = new EntityOrbScary(this.field_70170_p, this.father, this.fuseOrb, this.orbStartTimer, false);
                         ttt1.func_82149_j(this);
                         ttt1.field_70163_u -= (double)2.0F;
                         this.field_70170_p.func_72838_d(ttt1);
@@ -253,10 +251,6 @@ public class EntityFlam extends EntityPPreeminent {
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesEmana(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityFlam.class);
    }
 
    protected void spawnGore() {
@@ -346,7 +340,7 @@ public class EntityFlam extends EntityPPreeminent {
                      IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
                      Block block = iblockstate.func_177230_c();
                      float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
-                     if (bHard <= this.getBlockH() && bHard > 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive) {
+                     if (bHard <= this.getBlockH() && bHard >= 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive) {
                         String name = block.getRegistryName().toString();
                         if (!this.blockException(name) && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this, blockpos, iblockstate)) {
                            if (!SRPConfig.cystActive) {

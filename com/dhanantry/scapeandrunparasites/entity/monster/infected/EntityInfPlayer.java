@@ -14,8 +14,8 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.SRPReference;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -26,8 +26,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
@@ -93,6 +93,18 @@ public class EntityInfPlayer extends EntityPInfected implements EntityCanMelt {
 
    }
 
+   protected SoundEvent func_184639_G() {
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.ASSIM_ADVENTURER_GROWL;
+   }
+
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return SRPSounds.ASSIM_ADVENTURER_HURT;
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.ASSIM_ADVENTURER_DEATH;
+   }
+
    public void func_70074_a(EntityLivingBase entityLivingIn) {
       super.func_70074_a(entityLivingIn);
       if (!this.field_70170_p.field_72995_K && this.killcount > (double)SRPConfigMobs.infadventurerThrall && !this.field_70128_L && ParasiteEventEntity.canSpawnNext) {
@@ -108,7 +120,7 @@ public class EntityInfPlayer extends EntityPInfected implements EntityCanMelt {
       }
 
       if (this.field_70725_aQ == 20 && !this.field_70170_p.field_72995_K && this.field_70146_Z.nextDouble() <= SRPAttributes.INFADVENTURER_HEADCHANCE) {
-         ParasiteEventEntity.spawnM(this, new String[]{"srparasites:sim_adventurerhead;1;1"}, 0, false, this.func_95999_t());
+         ParasiteSummon.spawnM(this, new String[]{"srparasites:sim_adventurerhead;1;1"}, 0, false, this.func_95999_t());
       }
 
    }
@@ -188,15 +200,11 @@ public class EntityInfPlayer extends EntityPInfected implements EntityCanMelt {
 
    protected void selfExplode() {
       super.selfExplode();
-      ParasiteEventEntity.spawnM(this, new String[]{SRPConfigMobs.infadventurermob}, 0, false, this.func_95999_t());
+      ParasiteSummon.spawnM(this, new String[]{SRPConfigMobs.infadventurermob}, 0, false, this.func_95999_t());
    }
 
    public float func_70047_e() {
       return 1.73F;
-   }
-
-   public static void registerFixesInfADVENTURER(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfPlayer.class);
    }
 
    protected void func_82160_b(boolean wasRecentlyHit, int lootingModifier) {

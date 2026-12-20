@@ -10,13 +10,28 @@ import net.minecraft.world.World;
 
 public class WorldGenParasiteNodeCore extends WorldGenParasiteGenAbstract {
    private int core;
+   private int type;
 
-   public WorldGenParasiteNodeCore(boolean notify, int stage) {
+   public WorldGenParasiteNodeCore(boolean notify, int stage, int biomeType) {
       super(notify);
       this.core = stage;
+      this.type = biomeType;
    }
 
    public boolean func_180709_b(World worldIn, Random rand, BlockPos position) {
+      switch (this.type) {
+         case 3:
+            this.placeHeartHarlequin(worldIn, rand, position);
+            break;
+         default:
+            this.placeHeartShrouded(worldIn, rand, position);
+      }
+
+      this.placeCore(worldIn, position, this.core);
+      return true;
+   }
+
+   private boolean placeHeartShrouded(World worldIn, Random rand, BlockPos position) {
       switch (this.core) {
          case 1:
             BlockPos helper = position;
@@ -76,7 +91,6 @@ public class WorldGenParasiteNodeCore extends WorldGenParasiteGenAbstract {
 
             this.placeDirt(worldIn, position.func_177977_b());
             worldIn.func_175654_a(position.func_177977_b(), worldIn.func_180495_p(position.func_177977_b()).func_177230_c(), 60, 5);
-            this.placeCore(worldIn, position, this.core);
 
             for(int i = 0; i <= 3; ++i) {
                helper = this.directionToGrow(position, i, false);
@@ -265,6 +279,36 @@ public class WorldGenParasiteNodeCore extends WorldGenParasiteGenAbstract {
       }
 
       return true;
+   }
+
+   private boolean placeHeartBoils(World worldIn, Random rand, BlockPos position) {
+      switch (this.core) {
+         case 1:
+         case 2:
+         case 3:
+         default:
+            return true;
+      }
+   }
+
+   private boolean placeHeartHarlequin(World worldIn, Random rand, BlockPos position) {
+      switch (this.core) {
+         case 1:
+         case 2:
+         case 3:
+         default:
+            return true;
+      }
+   }
+
+   private boolean placeHeartDemen(World worldIn, Random rand, BlockPos position) {
+      switch (this.core) {
+         case 1:
+         case 2:
+         case 3:
+         default:
+            return true;
+      }
    }
 
    private void placeTen(World worldIn, BlockPos pos) {

@@ -18,6 +18,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -47,7 +48,6 @@ import net.minecraft.pathfinding.PathNavigateClimber;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
@@ -62,14 +62,15 @@ public class EntityMudo extends EntityParasiteBase {
       this.type = 5;
       this.MiniDamage = SRPConfigMobs.mudoMinDamage;
       this.field_70728_aV = SRPAttributes.XP_LiTTLE;
+      this.attackSpeedT = 10;
    }
 
    public int getParasiteIDRegister() {
       return 12;
    }
 
-   public void applyBonuses(int colony, int node, byte phase) {
-      super.applyBonuses(colony, node, phase);
+   public void applyBonuses(SRPSaveData sabe, World world) {
+      super.applyBonuses(sabe, world);
       this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityPlayer.class, 0, true, false, (Predicate)null, SRPConfig.primitiveSneakPen, SRPConfig.primitiveInviPen));
       if (SRPConfig.mobattacking) {
          this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityLiving.class, 0, true, false, new Predicate<EntityLiving>() {
@@ -80,6 +81,7 @@ public class EntityMudo extends EntityParasiteBase {
       }
 
       if (SRPConfigSystems.useEvolution) {
+         byte phase = sabe.getEvolutionPhase(world.field_73011_w.getDimension());
          if (phase >= SRPConfigSystems.evolutionMudoAttack) {
             if (phase >= SRPConfigSystems.evolutionAssimilatedDehiding) {
                this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityLiving.class, 10, true, false, new Predicate<EntityLiving>() {
@@ -96,7 +98,7 @@ public class EntityMudo extends EntityParasiteBase {
             }
          } else {
             this.field_70714_bg.func_75776_a(2, new EntityAIMudoInfest(this, (double)1.0F));
-            this.field_70714_bg.func_75776_a(4, new EntityAIAvoidOrAttack(this, 0.0F));
+            this.field_70714_bg.func_75776_a(4, new EntityAIAvoidOrAttack(this, 0.0F, 10, 2));
             this.field_70714_bg.func_75776_a(5, new EntityAIAvoidEntityStatus(this, EntityLiving.class, new Predicate<EntityLiving>() {
                public boolean apply(@Nullable EntityLiving entity) {
                   return !(entity instanceof EntityWaterMob) && !(entity instanceof EntityParasiteBase) && !(entity instanceof EntityAnimal) && !(entity instanceof EntityVillager);
@@ -107,12 +109,19 @@ public class EntityMudo extends EntityParasiteBase {
 
    }
 
+   public void applyGene(boolean[] kool, float[] goon) {
+   }
+
+   public void func_70624_b(EntityLivingBase entitylivingbaseIn) {
+      super.func_70624_b(entitylivingbaseIn);
+   }
+
    protected void func_184651_r() {
       this.field_70714_bg.func_75776_a(0, new EntityAISkill(this, 40, 100, 5, true, 14));
       this.setskillLeapValues(0.7F, (double)2.5F, 0);
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimming(this));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F, 10));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F));
       this.field_70714_bg.func_75776_a(3, new EntityAILeapAtTarget(this, 0.4F));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
       if (SRPConfigMobs.mudoAnimalAttacking && !SRPConfigSystems.useEvolution) {
@@ -146,7 +155,11 @@ public class EntityMudo extends EntityParasiteBase {
       this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a((double)32.0F);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public int getMaxManualVariants() {
+      return 8;
+   }
+
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && entityIn instanceof EntityLivingBase) {
          switch (this.getSkin()) {
@@ -172,8 +185,8 @@ public class EntityMudo extends EntityParasiteBase {
       }
 
       if (!this.field_70170_p.field_72995_K && SRPConfigSystems.useEvolution) {
-         SRPSaveData data = SRPSaveData.get(this.field_70170_p);
-         data.setTotalKills(this.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueKill, true, this.field_70170_p, true);
+         SRPSaveData data = SRPSaveData.get(this.field_70170_p, 43);
+         data.setTotalKills(this.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueKill, true, this.field_70170_p, true, 37);
       }
 
       if (!entityLivingIn.func_70644_a(SRPPotions.COTH_E)) {
@@ -280,13 +293,30 @@ public class EntityMudo extends EntityParasiteBase {
 
    }
 
-   public static void registerFixesMudo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityMudo.class);
-   }
-
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
       IEntityLivingData floo = super.func_180482_a(difficulty, livingdata);
-      if (this.field_70146_Z.nextDouble() < SRPConfig.variantChance || this.phaseCreated >= SRPConfigSystems.evolutionParasiteAlwaysVariant || this.canChangeVariant) {
+      if (!this.field_70170_p.field_72995_K) {
+         this.rollTextureVariantWeighted();
+      }
+
+      return floo;
+   }
+
+   private void rollTextureVariantWeighted() {
+      float r = this.field_70146_Z.nextFloat();
+      if (!(this.field_70146_Z.nextDouble() < SRPConfig.variantChance) && this.phaseCreated < SRPConfigSystems.evolutionParasiteAlwaysVariant && !this.canChangeVariant) {
+         if (r < 2.0E-4F) {
+            this.setSkin(2);
+         } else if (r < 0.05F) {
+            this.setSkin(7);
+         } else if (r < 0.15F) {
+            this.setSkin(1);
+         } else if (r < 0.25F) {
+            this.setSkin(4);
+         } else if (r < 0.4F) {
+            this.setSkin(3);
+         }
+      } else {
          switch (this.field_70146_Z.nextInt(2)) {
             case 0:
                this.setSkin(5);
@@ -296,7 +326,6 @@ public class EntityMudo extends EntityParasiteBase {
          }
       }
 
-      return floo;
    }
 
    protected SoundEvent func_184639_G() {
@@ -336,20 +365,33 @@ public class EntityMudo extends EntityParasiteBase {
       public boolean func_75250_a() {
          ++this.count;
          if (this.count >= 20) {
+            boolean tar = this.parent.func_70638_az() == null;
+            boolean nav = this.parent.func_70661_as().func_75500_f();
+            String na = "";
+            if (!tar) {
+               na = this.parent.func_70638_az().func_70005_c_();
+            }
+
             this.count = 0;
-            return this.parent.func_70638_az() == null;
+            return this.parent.func_70638_az() == null && this.parent.func_70661_as().func_75500_f();
          } else {
             return false;
          }
       }
 
       public void func_75246_d() {
-         AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.parent.field_70165_t, this.parent.field_70163_u, this.parent.field_70161_v, this.parent.field_70165_t + (double)1.0F, this.parent.field_70163_u + (double)1.0F, this.parent.field_70161_v + (double)1.0F)).func_72314_b((double)10.0F, (double)2.0F, (double)10.0F);
+         AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.parent.field_70165_t, this.parent.field_70163_u, this.parent.field_70161_v, this.parent.field_70165_t + (double)1.0F, this.parent.field_70163_u + (double)1.0F, this.parent.field_70161_v + (double)1.0F)).func_72314_b((double)12.0F, (double)3.0F, (double)12.0F);
 
          for(EntityLivingBase mob : this.parent.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
-            if ((mob instanceof EntityAnimal || mob instanceof EntityVillager) && !mob.func_70644_a(SRPPotions.COTH_E) && this.parent.func_70685_l(mob) && this.parent.func_70661_as().func_75497_a(mob, 1.3) && this.parent.func_70068_e(mob) < (double)9.0F) {
-               this.spawnLingeringCloud();
-               this.parent.func_184185_a(SRPSounds.MUDO_CLOUD, 2.0F, 1.0F);
+            if (mob != this.parent && !(mob instanceof EntityMob)) {
+               if (!mob.func_70644_a(SRPPotions.COTH_E) && this.parent.func_70685_l(mob) && this.parent.func_70661_as().func_75497_a(mob, 1.3) && this.parent.func_70068_e(mob) < (double)9.0F) {
+                  this.spawnLingeringCloud();
+                  this.parent.func_184185_a(SRPSounds.MUDO_CLOUD, 2.0F, 1.0F);
+               }
+
+               if (!this.parent.func_70661_as().func_75500_f()) {
+                  return;
+               }
             }
          }
 
@@ -357,7 +399,7 @@ public class EntityMudo extends EntityParasiteBase {
 
       private void spawnLingeringCloud() {
          EntityAreaEffectCloud entityareaeffectcloud = new EntityAreaEffectCloud(this.parent.field_70170_p, this.parent.field_70165_t, this.parent.field_70163_u, this.parent.field_70161_v);
-         entityareaeffectcloud.func_184483_a(this.parent.field_70130_N * 3.0F);
+         entityareaeffectcloud.func_184483_a(this.parent.field_70130_N * 4.0F);
          entityareaeffectcloud.func_184495_b(-0.5F);
          entityareaeffectcloud.func_184485_d(10);
          entityareaeffectcloud.func_184486_b(entityareaeffectcloud.func_184489_o() * 2);

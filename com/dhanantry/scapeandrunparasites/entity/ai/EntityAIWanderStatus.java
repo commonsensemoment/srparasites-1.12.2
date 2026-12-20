@@ -15,7 +15,7 @@ public class EntityAIWanderStatus extends EntityAIBase {
    protected final double speed;
    protected int executionChance;
    protected boolean mustUpdate;
-   protected final float probability;
+   protected float probability;
    protected boolean avoidW;
 
    public EntityAIWanderStatus(EntityParasiteBase creatureIn, double speedIn, float prob, boolean avoidWater) {
@@ -35,7 +35,7 @@ public class EntityAIWanderStatus extends EntityAIBase {
       if (this.entity.getParasiteStatus() != 0) {
          return false;
       } else {
-         if (!this.mustUpdate) {
+         if (!this.mustUpdate && this.executionChance > 0) {
             if (this.entity.func_70654_ax() >= 100) {
                return false;
             }
@@ -53,7 +53,11 @@ public class EntityAIWanderStatus extends EntityAIBase {
             this.y = vec3d.field_72448_b;
             this.z = vec3d.field_72449_c;
             this.mustUpdate = false;
-            return this.entity.func_70661_as().func_75505_d() == null;
+            if (!this.entity.checkPositionWander(this.x, this.y, this.y)) {
+               return false;
+            } else {
+               return this.entity.func_70661_as().func_75505_d() == null || this.executionChance == 0;
+            }
          }
       }
    }
@@ -94,7 +98,8 @@ public class EntityAIWanderStatus extends EntityAIBase {
       this.mustUpdate = true;
    }
 
-   public void setExecutionChance(int newchance) {
-      this.executionChance = newchance;
+   public void setExecutionValues(int newProb, float newChance) {
+      this.executionChance = newProb;
+      this.probability = newChance;
    }
 }

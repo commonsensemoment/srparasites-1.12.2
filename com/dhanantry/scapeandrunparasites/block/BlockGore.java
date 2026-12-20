@@ -5,14 +5,13 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
+import com.dhanantry.scapeandrunparasites.init.SRPSoundTypes;
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import java.util.Objects;
 import java.util.Random;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
-import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyEnum;
@@ -44,10 +43,12 @@ public class BlockGore extends BlockBush implements IMetaName {
       super(Material.field_151582_l);
       this.setRegistryName(name);
       this.func_149663_c("srparasites." + name);
-      this.func_149672_a(SoundType.field_185850_c);
-      this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(VARIANT, BlockGore.EnumType.SIM_SMALL));
+      this.func_149672_a(SRPSoundTypes.FLESH);
+      this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(VARIANT, BlockGore.EnumType.SMALL));
       this.func_149647_a(SRPMain.SRP_CREATIVETAB);
       this.func_149675_a(true);
+      this.func_149711_c(0.4F);
+      this.setHarvestLevel("shovel", 0);
       SRPBlocks.SRP_BLOCKS.add(this);
       Item itemBlock = this.getItemBlock();
       SRPItems.SRP_ITEMS.add(itemBlock.setRegistryName((ResourceLocation)Objects.requireNonNull(this.getRegistryName())));
@@ -86,14 +87,8 @@ public class BlockGore extends BlockBush implements IMetaName {
 
          if (!(entityIn instanceof EntityParasiteBase) && entityIn instanceof EntityLivingBase) {
             EntityLivingBase target = (EntityLivingBase)entityIn;
-            if (!target.func_70644_a(SRPPotions.COTH_E)) {
-               if (target.func_70644_a(SRPPotions.EPEL_E)) {
-                  if (worldIn.field_73012_v.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                     target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-                  }
-               } else {
-                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-               }
+            if (!target.func_70644_a(SRPPotions.COTH_E) && !target.func_70644_a(SRPPotions.EPEL_E)) {
+               target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
             }
          }
       }
@@ -105,7 +100,7 @@ public class BlockGore extends BlockBush implements IMetaName {
       if (!worldIn.field_72995_K) {
          int air = 10;
          EnumType c = (EnumType)state.func_177229_b(VARIANT);
-         if (c == BlockGore.EnumType.ADA_BIG || c == BlockGore.EnumType.PRI_BIG || c == BlockGore.EnumType.PURE_BIG || c == BlockGore.EnumType.SIM_BIG) {
+         if (c == BlockGore.EnumType.BIG) {
             air = 45;
          }
 
@@ -176,18 +171,9 @@ public class BlockGore extends BlockBush implements IMetaName {
    }
 
    public static enum EnumType implements IStringSerializable {
-      SIM_SMALL,
-      SIM_BIG,
-      PRI_SMALL,
-      PRI_BIG,
-      ADA_SMALL,
-      ADA_BIG,
-      PURE_SMALL,
-      PURE_BIG,
-      SIM_FLAT,
-      PRI_FLAT,
-      ADA_FLAT,
-      PURE_FLAT;
+      FLAT,
+      SMALL,
+      BIG;
 
       public String func_176610_l() {
          return this.name().toLowerCase();

@@ -2,6 +2,8 @@ package com.dhanantry.scapeandrunparasites.client.renderer.entity.misc;
 
 import com.dhanantry.scapeandrunparasites.client.model.ModelSRP;
 import com.dhanantry.scapeandrunparasites.client.model.entity.deterrent.nexus.ModelDodSIVH;
+import com.dhanantry.scapeandrunparasites.client.model.entity.deterrent.nexus.ModelVenkrolSVBase;
+import com.dhanantry.scapeandrunparasites.client.model.entity.deterrent.nexus.ModelVenkrolSVTop;
 import com.dhanantry.scapeandrunparasites.entity.EntityBodyModel;
 import java.nio.FloatBuffer;
 import net.minecraft.client.Minecraft;
@@ -18,7 +20,13 @@ import net.minecraft.util.text.TextFormatting;
 public class RenderEntityBodyModel extends Render<EntityBodyModel> {
    public static final ResourceLocation TDODSIVH = new ResourceLocation("srparasites:textures/entity/monster/dodsivh.png");
    public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sdodivhead.png");
+   public static final ResourceLocation TVENKROLSVTOP = new ResourceLocation("srparasites:textures/entity/monster/venkrolsvtop.png");
+   public static final ResourceLocation STEXTUREVENKROLSVTOP = new ResourceLocation("srparasites:textures/entity/monster/svenkrolsvtop.png");
+   public static final ResourceLocation TVENKROLSVBASE = new ResourceLocation("srparasites:textures/entity/monster/venkrolsvbase.png");
+   public static final ResourceLocation STEXTUREVENKROLSVBASE = new ResourceLocation("srparasites:textures/entity/monster/svenkrolsvbase.png");
    protected ModelSRP MDODSIVH = new ModelDodSIVH();
+   protected ModelSRP MVENKROLSVBASE = new ModelVenkrolSVBase();
+   protected ModelSRP MVENKROLSVTOP = new ModelVenkrolSVTop();
    private static final DynamicTexture TEXTURE_BRIGHTNESS = new DynamicTexture(16, 16);
    protected FloatBuffer brightnessBuffer = GLAllocation.func_74529_h(4);
 
@@ -30,6 +38,10 @@ public class RenderEntityBodyModel extends Render<EntityBodyModel> {
       switch (entity.getSkin()) {
          case 0:
             return TDODSIVH;
+         case 2:
+            return TVENKROLSVBASE;
+         case 3:
+            return TVENKROLSVTOP;
          case 120:
             return STEXTURE;
          default:
@@ -57,6 +69,14 @@ public class RenderEntityBodyModel extends Render<EntityBodyModel> {
          case 0:
             this.MDODSIVH.setLivingAnimations(entity, f6, f5, partialTicks);
             this.MDODSIVH.func_78087_a(f6, f5, f8, f2, f7, f4, entity);
+            break;
+         case 2:
+            this.MVENKROLSVBASE.setLivingAnimations(entity, f6, f5, partialTicks);
+            this.MVENKROLSVBASE.func_78087_a(f6, f5, f8, f2, f7, f4, entity);
+            break;
+         case 3:
+            this.MVENKROLSVTOP.setLivingAnimations(entity, f6, f5, partialTicks);
+            this.MVENKROLSVTOP.func_78087_a(f6, f5, f8, f2, f7, f4, entity);
             break;
          case 120:
             this.MDODSIVH.setLivingAnimations(entity, f6, f5, partialTicks);
@@ -135,6 +155,12 @@ public class RenderEntityBodyModel extends Render<EntityBodyModel> {
          switch (entitylivingbaseIn.getSkin()) {
             case 0:
                this.MDODSIVH.func_78088_a(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);
+               break;
+            case 2:
+               this.MVENKROLSVBASE.func_78088_a(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);
+               break;
+            case 3:
+               this.MVENKROLSVTOP.func_78088_a(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);
                break;
             case 120:
                this.MDODSIVH.func_78088_a(entitylivingbaseIn, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scaleFactor);

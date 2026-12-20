@@ -1,12 +1,12 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.ancient;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.ancient.ModelOroncoTen;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityOroncoTen;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderOroncoTen extends RenderLiving<EntityOroncoTen> {
+public class RenderOroncoTen extends RenderSRP<EntityOroncoTen> {
    public static final ResourceLocation TEXTURE00 = new ResourceLocation("srparasites:textures/entity/monster/oroncoten0.png");
    public static final ResourceLocation TEXTURE01 = new ResourceLocation("srparasites:textures/entity/monster/oroncoten1.png");
 

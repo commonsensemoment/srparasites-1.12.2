@@ -6,8 +6,6 @@ import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigB
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBush;
 import java.util.Random;
 import net.minecraft.block.BlockFlower;
-import net.minecraft.block.BlockStone;
-import net.minecraft.block.BlockStone.EnumType;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.math.BlockPos;
@@ -15,36 +13,18 @@ import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraft.world.biome.BiomeDecorator;
-import net.minecraft.world.gen.ChunkGeneratorSettings.Factory;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraft.world.gen.feature.WorldGenLiquids;
-import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent;
 import net.minecraftforge.event.terraingen.TerrainGen;
 import net.minecraftforge.event.terraingen.DecorateBiomeEvent.Decorate.EventType;
 
 public class BiomeParasiteDecorator extends BiomeDecorator {
-   public void func_180292_a(World worldIn, Random random, Biome biome, BlockPos pos) {
-      if (this.field_185425_a) {
-         throw new RuntimeException("Already decorating");
-      } else {
-         this.field_180293_d = Factory.func_177865_a(worldIn.func_72912_H().func_82571_y()).func_177864_b();
-         this.field_180294_c = pos;
-         this.field_76823_i = new WorldGenMinable(Blocks.field_150346_d.func_176223_P(), this.field_180293_d.field_177789_I);
-         this.field_76820_j = new WorldGenMinable(Blocks.field_150351_n.func_176223_P(), this.field_180293_d.field_177785_M);
-         this.field_180296_j = new WorldGenMinable(Blocks.field_150348_b.func_176223_P().func_177226_a(BlockStone.field_176247_a, EnumType.GRANITE), this.field_180293_d.field_177796_Q);
-         this.field_180297_k = new WorldGenMinable(Blocks.field_150348_b.func_176223_P().func_177226_a(BlockStone.field_176247_a, EnumType.DIORITE), this.field_180293_d.field_177792_U);
-         this.field_180295_l = new WorldGenMinable(Blocks.field_150348_b.func_176223_P().func_177226_a(BlockStone.field_176247_a, EnumType.ANDESITE), this.field_180293_d.field_177800_Y);
-         this.field_76821_k = new WorldGenMinable(Blocks.field_150365_q.func_176223_P(), this.field_180293_d.field_177844_ac);
-         this.field_76818_l = new WorldGenMinable(Blocks.field_150366_p.func_176223_P(), this.field_180293_d.field_177848_ag);
-         this.field_76819_m = new WorldGenMinable(Blocks.field_150352_o.func_176223_P(), this.field_180293_d.field_177828_ak);
-         this.field_180299_p = new WorldGenMinable(Blocks.field_150450_ax.func_176223_P(), this.field_180293_d.field_177836_ao);
-         this.field_180298_q = new WorldGenMinable(Blocks.field_150482_ag.func_176223_P(), this.field_180293_d.field_177814_as);
-         this.field_76831_p = new WorldGenMinable(Blocks.field_150369_x.func_176223_P(), this.field_180293_d.field_177822_aw);
-         this.func_150513_a(biome, worldIn, random);
-         this.field_185425_a = false;
-      }
+   protected BiomeParasiteBase biomeFather;
+
+   public BiomeParasiteDecorator(BiomeParasiteBase biome) {
+      this.biomeFather = biome;
    }
 
    protected void func_150513_a(Biome biomeIn, World worldIn, Random random) {

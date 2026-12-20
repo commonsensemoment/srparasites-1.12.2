@@ -4,8 +4,7 @@ import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteBase;
 import java.util.Objects;
 import java.util.Random;
 import net.minecraft.block.BlockRotatedPillar;
@@ -16,6 +15,7 @@ import net.minecraft.block.properties.PropertyEnum;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -27,6 +27,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.EnumFacing.Axis;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 public class BlockParasiteTrunk extends BlockRotatedPillar implements IMetaName {
@@ -62,33 +63,42 @@ public class BlockParasiteTrunk extends BlockRotatedPillar implements IMetaName 
    }
 
    public IBlockState func_176203_a(int meta) {
-      IBlockState state = this.func_176223_P().func_177226_a(VARIANT, BlockParasiteTrunk.EnumType.values()[(meta & 3) % BlockParasiteTrunk.EnumType.values().length]);
-      int i = meta & 12;
-      EnumFacing.Axis enumfacing$axis = Axis.Y;
-      if (i == 4) {
-         enumfacing$axis = Axis.X;
-      } else if (i == 8) {
-         enumfacing$axis = Axis.Z;
+      EnumType[] all = BlockParasiteTrunk.EnumType.values();
+      EnumType variant;
+      EnumFacing.Axis axis;
+      if (meta >= 12) {
+         int ax = meta - 12;
+         variant = all[Math.min(4, all.length - 1)];
+         axis = ax == 1 ? Axis.X : (ax == 2 ? Axis.Z : Axis.Y);
+      } else {
+         variant = all[(meta & 3) % all.length];
+         int bits = meta & 12;
+         axis = bits == 4 ? Axis.X : (bits == 8 ? Axis.Z : Axis.Y);
       }
 
-      return state.func_177226_a(field_176298_M, enumfacing$axis);
+      return this.func_176223_P().func_177226_a(VARIANT, variant).func_177226_a(field_176298_M, axis);
+   }
+
+   public IBlockState func_180642_a(World worldIn, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, EntityLivingBase placer) {
+      EnumType[] all = BlockParasiteTrunk.EnumType.values();
+      int idx = Math.min(meta, all.length - 1);
+      return this.func_176223_P().func_177226_a(VARIANT, all[idx]).func_177226_a(field_176298_M, facing.func_176740_k());
    }
 
    public int func_176201_c(IBlockState state) {
-      int i = 0;
-      i |= ((EnumType)state.func_177229_b(VARIANT)).ordinal();
-      EnumFacing.Axis enumfacing$axis = (EnumFacing.Axis)state.func_177229_b(field_176298_M);
-      if (enumfacing$axis == Axis.X) {
-         i |= 4;
-      } else if (enumfacing$axis == Axis.Z) {
-         i |= 8;
+      EnumFacing.Axis ax = (EnumFacing.Axis)state.func_177229_b(field_176298_M);
+      int ord = ((EnumType)state.func_177229_b(VARIANT)).ordinal();
+      if (ord == 4) {
+         int axIdx = ax == Axis.X ? 1 : (ax == Axis.Z ? 2 : 0);
+         return 12 + axIdx;
+      } else {
+         int axisBits = ax == Axis.X ? 4 : (ax == Axis.Z ? 8 : 0);
+         return ord & 3 | axisBits;
       }
-
-      return i;
    }
 
    public ItemStack getPickBlock(IBlockState state, RayTraceResult target, World world, BlockPos pos, EntityPlayer player) {
-      return new ItemStack(Item.func_150898_a(this), 1, this.func_176201_c(world.func_180495_p(pos)));
+      return new ItemStack(Item.func_150898_a(this), 1, ((EnumType)state.func_177229_b(VARIANT)).ordinal());
    }
 
    protected BlockStateContainer func_180661_e() {
@@ -105,11 +115,37 @@ public class BlockParasiteTrunk extends BlockRotatedPillar implements IMetaName 
 
    public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
       if (worldIn.func_175697_a(pos, 3)) {
-         if (worldIn.func_180494_b(pos) instanceof BiomeParasite) {
-            ParasiteEventWorld.spreadBiomeBlockTrunk(worldIn, pos, rand);
+         if (worldIn.func_180494_b(pos) instanceof BiomeParasiteBase) {
+            BlockParasiteSpreading.spreadBiomeBlockTrunk(worldIn, pos, rand);
          }
 
       }
+   }
+
+   public boolean canSustainLeaves(IBlockState state, IBlockAccess world, BlockPos pos) {
+      return state.func_177229_b(VARIANT) == BlockParasiteTrunk.EnumType.DEADHEAD;
+   }
+
+   public void func_180663_b(World worldIn, BlockPos pos, IBlockState state) {
+      if (state.func_177229_b(VARIANT) == BlockParasiteTrunk.EnumType.DEADHEAD) {
+         int range = 4;
+         int loadedRange = range + 1;
+         if (worldIn.func_175707_a(pos.func_177982_a(-loadedRange, -loadedRange, -loadedRange), pos.func_177982_a(loadedRange, loadedRange, loadedRange))) {
+            for(int x = -range; x <= range; ++x) {
+               for(int y = -range; y <= range; ++y) {
+                  for(int z = -range; z <= range; ++z) {
+                     BlockPos checkPos = pos.func_177982_a(x, y, z);
+                     IBlockState checkState = worldIn.func_180495_p(checkPos);
+                     if (checkState.func_177230_c().isLeaves(checkState, worldIn, checkPos)) {
+                        checkState.func_177230_c().beginLeavesDecay(checkState, worldIn, checkPos);
+                     }
+                  }
+               }
+            }
+         }
+      }
+
+      super.func_180663_b(worldIn, pos, state);
    }
 
    public ItemBlock getItemBlock() {
@@ -119,7 +155,9 @@ public class BlockParasiteTrunk extends BlockRotatedPillar implements IMetaName 
    public static enum EnumType implements IStringSerializable {
       BALL,
       TREE,
-      PLANT;
+      PLANT,
+      CIRCLE,
+      DEADHEAD;
 
       public String func_176610_l() {
          return this.name().toLowerCase();

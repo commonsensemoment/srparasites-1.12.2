@@ -16,7 +16,7 @@ public class RenderShycoAdapted extends RenderMalleable<EntityShycoAdapted> {
    public static final ResourceLocation TEXTUREV = new ResourceLocation("srparasites:textures/entity/monster/shycoav.png");
    public static final ResourceLocation TEXTUREB = new ResourceLocation("srparasites:textures/entity/monster/shycoab.png");
    public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/shycoah.png");
-   public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sshycoa.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
 
    public RenderShycoAdapted(RenderManager manager) {
       super(manager, new ModelShycoAdapted(), 1.0F);
@@ -44,7 +44,7 @@ public class RenderShycoAdapted extends RenderMalleable<EntityShycoAdapted> {
          case 7:
             return TEXTUREH;
          case 120:
-            return STEXTURE;
+            return TEXTURE_FROZEN;
          default:
             return TEXTURE;
       }

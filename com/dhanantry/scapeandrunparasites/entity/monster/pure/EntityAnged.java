@@ -16,8 +16,8 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.IRangedAttackMob;
@@ -27,7 +27,6 @@ import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
@@ -60,7 +59,7 @@ public class EntityAnged extends EntityPPure implements IRangedAttackMob, Entity
       this.field_70714_bg.func_75776_a(0, new EntityAISwimming(this));
       this.field_70714_bg.func_75776_a(6, new EntityAIAttackMeleeRangeSwitch(this, 5.0F));
       this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeStatus(this, (double)1.5F, false, (double)0.0F));
-      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, (double)1.5F, 10, 20, 32.0F));
+      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, (double)1.5F, 20, (float)SRPConfig.pureFollow / 2.0F, false));
    }
 
    protected void func_110147_ax() {
@@ -89,7 +88,7 @@ public class EntityAnged extends EntityPPure implements IRangedAttackMob, Entity
       return 3.0F;
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && entityIn instanceof EntityLivingBase) {
          ((EntityLivingBase)entityIn).func_70653_a(entityIn, 1.0F, this.field_70165_t - entityIn.field_70165_t, this.field_70161_v - entityIn.field_70161_v);
@@ -144,10 +143,6 @@ public class EntityAnged extends EntityPPure implements IRangedAttackMob, Entity
          this.field_70170_p.func_72973_f(this.rightTendril);
       }
 
-   }
-
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityAnged.class);
    }
 
    protected SoundEvent func_184639_G() {

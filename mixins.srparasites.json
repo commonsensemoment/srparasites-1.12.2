@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "com.dhanantry.scapeandrunparasites.mixins",
+  "refmap": "mixins.srparasites.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "target": "@env(DEFAULT)",
+  "minVersion": "0.8",
+  "mixins": [
+  ],
+  "client": [
+    "MixinEntityRendererBlizzard",
+    "MixinRenderGlobalBlizzardSky",
+    "accessor.AccessorShaderGroup"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

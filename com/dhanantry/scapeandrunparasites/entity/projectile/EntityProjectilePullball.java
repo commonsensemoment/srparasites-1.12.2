@@ -1,13 +1,11 @@
 package com.dhanantry.scapeandrunparasites.entity.projectile;
 
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanPullMobs;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
-import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityRanracAdapted;
-import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityRanrac;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLeer;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.MobEffects;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
@@ -15,19 +13,17 @@ import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
 
 public class EntityProjectilePullball extends EntitySRPProjectile {
-   private EntityLivingBase ranrac;
-   private byte type;
+   private EntityCanPullMobs spider;
 
    public EntityProjectilePullball(World worldIn) {
       super(worldIn);
       this.func_70105_a(0.3F, 0.3F);
    }
 
-   public EntityProjectilePullball(World worldIn, EntityLivingBase shooter, double accelX, double accelY, double accelZ, byte t) {
+   public EntityProjectilePullball(World worldIn, EntityParasiteBase shooter, double accelX, double accelY, double accelZ) {
       super(worldIn, shooter, accelX, accelY, accelZ);
       this.func_70105_a(0.3F, 0.3F);
-      this.ranrac = shooter;
-      this.type = t;
+      this.spider = (EntityCanPullMobs)shooter;
    }
 
    protected EnumParticleTypes func_184563_j() {
@@ -50,86 +46,35 @@ public class EntityProjectilePullball extends EntitySRPProjectile {
 
    public void func_70071_h_() {
       super.func_70071_h_();
-      if (this.field_70173_aa == 5) {
-         switch (this.type) {
-            case 1:
-               this.field_70232_b *= (double)2.0F;
-               this.field_70230_d *= (double)2.0F;
-               break;
-            case 2:
-               this.field_70232_b *= (double)4.0F;
-               this.field_70230_d *= (double)4.0F;
-         }
-      }
-
       if (!this.field_70170_p.field_72995_K) {
-         switch (this.type) {
-            case 1:
-               this.pRanrac();
-               break;
-            case 2:
-               this.aRanrac();
+         if (this.field_70173_aa == 5) {
+            this.field_70232_b *= (double)this.spider.getAcceleration();
+            this.field_70230_d *= (double)this.spider.getAcceleration();
          }
-      }
 
-   }
-
-   private void pRanrac() {
-      if (this.field_70235_a instanceof EntityRanrac) {
-         if (this.field_70235_a != null && !((EntityRanrac)this.field_70235_a).hasTargetedEntity()) {
-            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)2.0F);
-
-            for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
-               if (!(mob instanceof EntityParasiteBase) && this.field_70235_a.func_70685_l(mob)) {
-                  EntityRanrac ra = (EntityRanrac)this.field_70235_a;
-                  if (mob == ra.func_70638_az()) {
-                     if (!mob.func_70089_S()) {
-                        this.func_70106_y();
-                        return;
-                     }
-
-                     ra.setParasiteStatus(3);
-                     mob.func_70690_d(new PotionEffect(MobEffects.field_76421_d, 60, 2, false, false));
-                     ra.setTargetedEntity(mob.func_145782_y());
-                     ra.func_70661_as().func_75497_a(mob, (double)0.0F);
-                     ra.resetPullSkill();
-                  }
-               }
-            }
-
-         } else {
+         if (this.field_70235_a == null) {
             this.func_70106_y();
+            return;
          }
-      }
-   }
 
-   private void aRanrac() {
-      if (this.field_70235_a instanceof EntityRanracAdapted) {
-         if (this.field_70235_a != null && !((EntityRanracAdapted)this.field_70235_a).hasTargetedEntity()) {
-            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)2.5F);
-
-            for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
-               if (!(mob instanceof EntityParasiteBase) && this.field_70235_a.func_70685_l(mob)) {
-                  EntityRanracAdapted ra = (EntityRanracAdapted)this.field_70235_a;
-                  if (mob == ra.func_70638_az()) {
-                     if (!mob.func_70089_S()) {
-                        this.func_70106_y();
-                        return;
-                     }
-
-                     ra.setParasiteStatus(3);
-                     mob.func_70690_d(new PotionEffect(MobEffects.field_76421_d, 60, 2, false, false));
-                     ra.setTargetedEntity(mob.func_145782_y());
-                     ra.func_70661_as().func_75497_a(mob, (double)0.0F);
-                     ra.resetPullSkill();
-                  }
-               }
-            }
-
-         } else {
+         if (this.spider.hasTargetedEntity() && !(this.field_70235_a instanceof EntityLeer)) {
             this.func_70106_y();
+            return;
+         }
+
+         AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)2.0F);
+
+         for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
+            if (!(mob instanceof EntityParasiteBase) && this.field_70235_a.func_70685_l(mob) && this.spider.checkAttackTarget(mob) && mob.func_70089_S()) {
+               this.spider.setPStatus(3);
+               this.spider.setPullingMobEffects(mob);
+               this.spider.setTargetedEntity(mob.func_145782_y());
+               this.spider.resetPullSkill();
+               this.func_70106_y();
+            }
          }
       }
+
    }
 
    private void setWebsAround() {

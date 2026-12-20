@@ -9,6 +9,7 @@ import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.IEntityLivingData;
@@ -47,7 +48,7 @@ public class EntityFerHuman extends EntityPFeral {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.08));
       this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 0));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, (double)1.5F, false, (double)0.0F, 13));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, (double)1.5F, false, (double)0.0F));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 1, 16));
    }
@@ -66,7 +67,7 @@ public class EntityFerHuman extends EntityPFeral {
       super.func_70636_d();
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag) {
       }

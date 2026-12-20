@@ -19,21 +19,21 @@ public class EntityAIBlockResidue extends EntityAIBase {
    public EntityAIBlockResidue(EntityParasiteBase ghast, int range) {
       this.parent = ghast;
       this.range = range;
-      this.blockBreakCounter = 200;
+      this.blockBreakCounter = 160;
    }
 
    public boolean func_75250_a() {
-      return this.parent.func_70638_az() == null && !this.parent.func_70090_H();
+      return this.parent.func_70638_az() == null && !this.parent.func_70090_H() && this.parent.getGeneMod(8);
    }
 
    public void func_75251_c() {
       this.parent.setParasiteStatus(0);
-      this.blockBreakCounter = 200;
+      this.blockBreakCounter = 160;
    }
 
    public void func_75246_d() {
       if (this.blockBreakCounter > 0) {
-         if (this.parent.field_70170_p.field_73012_v.nextInt(6) == 0) {
+         if (this.parent.field_70170_p.field_73012_v.nextInt(5) == 0) {
             --this.blockBreakCounter;
          }
       } else {

@@ -7,8 +7,8 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -24,23 +24,25 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public abstract class EntityPHijacked extends EntityParasiteBase implements EntityCanSpawn {
    public EntityPHijacked(World worldIn) {
       super(worldIn);
-      this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityPlayer.class, 0, true, false, (Predicate)null, SRPConfig.infectedSneakPen, SRPConfig.infectedInviPen));
+      this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityPlayer.class, 0, true, false, (Predicate)null, SRPConfig.hijackedSneakPen, SRPConfig.hijackedInviPen));
       if (SRPConfig.mobattacking) {
          this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityLiving.class, 0, true, false, new Predicate<EntityLiving>() {
             public boolean apply(@Nullable EntityLiving entity) {
                return !(entity instanceof EntityWaterMob) && !(entity instanceof EntityAnimal) && !ParasiteEventEntity.checkEntity(entity, SRPConfig.mobattackingBlackList, SRPConfig.mobattackingBlackListWhite);
             }
-         }, SRPConfig.infectedSneakPen, SRPConfig.infectedInviPen));
+         }, SRPConfig.hijackedSneakPen, SRPConfig.hijackedInviPen));
       }
 
-      this.field_70728_aV = SRPAttributes.XP_INFECTED;
-      this.damageCap = SRPConfig.infectedCap;
-      this.canD = SRPConfig.infecteddespawn;
-      this.MiniDamage = SRPConfig.infectedMinDamage;
-      this.oneMindDeathValue = SRPConfig.infectedOneMindDeathV;
+      this.field_70728_aV = SRPAttributes.XP_HIJACKED;
+      this.damageCap = SRPConfig.hijackedCap;
+      this.canD = SRPConfig.hijackeddespawn;
+      this.MiniDamage = SRPConfig.hijackedMinDamage;
+      this.oneMindDeathValue = SRPConfig.hijackedOneMindDeathV;
       this.foodSteal = 0.1F;
       this.canModRender = 0;
-      this.valueEvDeath = SRPConfig.infectedLoosingEPValue;
+      this.valueEvDeath = SRPConfig.hijackedLoosingEPValue;
+      this.cothSpread = SRPConfigSystems.cothHijacked;
+      this.setScentHPMultiplier(1.75F);
    }
 
    public int getIDSpawn() {
@@ -71,25 +73,7 @@ public abstract class EntityPHijacked extends EntityParasiteBase implements Enti
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
-      boolean flag = super.func_70652_k(entityIn);
-      if (flag && entityIn instanceof EntityLivingBase && this.field_70146_Z.nextDouble() < (double)SRPConfigSystems.cothInfected) {
-         EntityLivingBase target = (EntityLivingBase)entityIn;
-         if (!target.func_70644_a(SRPPotions.COTH_E)) {
-            if (target.func_70644_a(SRPPotions.EPEL_E)) {
-               if (this.field_70146_Z.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-               }
-            } else {
-               target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-            }
-         }
-      }
-
-      return flag;
-   }
-
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       return super.func_70097_a(source, amount);
    }
 

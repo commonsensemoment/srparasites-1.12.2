@@ -5,15 +5,16 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIGetFollowers;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAISwimmingDiving;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanMelt;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPFeral;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLesh;
+import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerBear;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
@@ -23,7 +24,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -138,6 +138,10 @@ public class EntityInfBear extends EntityPInfected implements EntityCanMelt {
       return (Float)this.field_70180_af.func_187225_a(HEIGH);
    }
 
+   public EntityPFeral getFeral(World world) {
+      return new EntityFerBear(world);
+   }
+
    public void setTHeigh(float in) {
       in += this.getTHeigh();
       this.field_70180_af.func_187227_b(HEIGH, in);
@@ -158,15 +162,11 @@ public class EntityInfBear extends EntityPInfected implements EntityCanMelt {
 
    protected void selfExplode() {
       super.selfExplode();
-      ParasiteEventEntity.spawnM(this, new String[]{SRPConfigMobs.infcowmob}, 0, false, this.func_95999_t());
+      ParasiteSummon.spawnM(this, new String[]{SRPConfigMobs.infcowmob}, 0, false, this.func_95999_t());
    }
 
    public float func_70047_e() {
       return 1.3F;
-   }
-
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfBear.class);
    }
 
    protected SoundEvent func_184639_G() {

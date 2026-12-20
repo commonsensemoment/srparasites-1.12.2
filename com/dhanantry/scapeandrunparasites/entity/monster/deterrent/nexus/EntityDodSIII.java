@@ -9,12 +9,13 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
-import net.minecraft.entity.EntityLiving;
+import java.util.Arrays;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public class EntityDodSIII extends EntityPDispatcher {
@@ -35,12 +36,7 @@ public class EntityDodSIII extends EntityPDispatcher {
       this.mobID = new int[5];
       this.mobPT = new int[5];
       this.stage = 3;
-      this.field_70728_aV = SRPAttributes.XP_INFECTED * 2;
-
-      for(int i = 0; i < this.mobID.length; ++i) {
-         this.mobID[i] = -777;
-      }
-
+      Arrays.fill(this.mobID, -777);
       this.neededTime = this.setGT(SRPConfig.nexussiiiMinGrowTime, SRPConfig.nexussiiiMaxGrowTime);
       this.valueEvDeath = SRPConfig.nexussiiiLoosingEPValue;
    }
@@ -71,10 +67,6 @@ public class EntityDodSIII extends EntityPDispatcher {
 
    public float func_70047_e() {
       return 4.6F;
-   }
-
-   public static void registerFixesUnvo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityDodSIII.class);
    }
 
    public float getBombDamage() {
@@ -112,5 +104,10 @@ public class EntityDodSIII extends EntityPDispatcher {
          }
       }
 
+   }
+
+   protected boolean onDeathDislo(DamageSource cause) {
+      ParasiteEventWorld.setDisloWorldPhase(this.field_70170_p, SRPAttributes.EVENTPARANEXUSIIID, SRPConfigSystems.chanceEventParaNexusIIID, 0, (BlockPos)null);
+      return super.onDeathDislo(cause);
    }
 }

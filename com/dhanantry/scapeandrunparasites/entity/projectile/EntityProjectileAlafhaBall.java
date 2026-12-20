@@ -1,7 +1,10 @@
 package com.dhanantry.scapeandrunparasites.entity.projectile;
 
+import com.dhanantry.scapeandrunparasites.entity.EntityOrbBoom;
 import com.dhanantry.scapeandrunparasites.entity.EntityToxicCloud;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPMalleable;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.dhanantry.scapeandrunparasites.entity.monster.derived.EntityHeblu;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import net.minecraft.entity.EntityLivingBase;
@@ -54,13 +57,27 @@ public class EntityProjectileAlafhaBall extends EntitySRPProjectile {
    }
 
    private void spawnLingeringCloud() {
-      EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-      entityareaeffectcloud.setRadius(1.5F, 1.1F);
-      entityareaeffectcloud.setRadiusOnUse(-0.5F);
-      entityareaeffectcloud.setWaitTime(30);
-      entityareaeffectcloud.setDuration(60);
-      entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
-      entityareaeffectcloud.addEffect(new PotionEffect(SRPPotions.DLER_E, 360, 0, false, false));
-      this.field_70170_p.func_72838_d(entityareaeffectcloud);
+      if (this.field_70235_a != null && this.field_70235_a instanceof EntityHeblu) {
+         EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
+         entityareaeffectcloud.setRadius(5.0F, 0.9F);
+         entityareaeffectcloud.setDuration(60);
+         entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
+         entityareaeffectcloud.setOwner((EntityParasiteBase)this.field_70235_a);
+         entityareaeffectcloud.addEffect(new PotionEffect(SRPPotions.COTH_E, 300, 0, false, true));
+         this.field_70170_p.func_72838_d(entityareaeffectcloud);
+         this.field_70170_p.func_72960_a(entityareaeffectcloud, (byte)77);
+         EntityOrbBoom orb = new EntityOrbBoom(this.field_70170_p, (EntityPMalleable)this.field_70235_a, 15, 1);
+         orb.func_82149_j(entityareaeffectcloud);
+         this.field_70170_p.func_72838_d(orb);
+      } else {
+         EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
+         entityareaeffectcloud.setRadius(2.0F, 0.5F);
+         entityareaeffectcloud.setRadiusOnUse(-0.5F);
+         entityareaeffectcloud.setWaitTime(30);
+         entityareaeffectcloud.setDuration(60);
+         entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
+         entityareaeffectcloud.addEffect(new PotionEffect(SRPPotions.DLER_E, 360, 0, false, false));
+         this.field_70170_p.func_72838_d(entityareaeffectcloud);
+      }
    }
 }

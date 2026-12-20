@@ -10,7 +10,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 
 @SideOnly(Side.CLIENT)
 public class ParticleEen extends Particle {
-   public static final ResourceLocation PARTICLES_TEXTURE = new ResourceLocation("srparasites", "particle/spore");
+   public static final ResourceLocation RED = new ResourceLocation("srparasites", "particle/spore/spore_red1");
    private final float oSize;
    private final double coordX;
    private final double coordY;
@@ -18,7 +18,7 @@ public class ParticleEen extends Particle {
 
    protected ParticleEen(World worldIn, double xCoordIn, double yCoordIn, double zCoordIn, double xSpeedIn, double ySpeedIn, double zSpeedIn) {
       super(worldIn, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
-      this.func_187117_a(Minecraft.func_71410_x().func_147117_R().func_110572_b(PARTICLES_TEXTURE.toString()));
+      this.func_187117_a(Minecraft.func_71410_x().func_147117_R().func_110572_b(RED.toString()));
       this.field_187129_i = xSpeedIn;
       this.field_187130_j = ySpeedIn;
       this.field_187131_k = zSpeedIn;
@@ -31,11 +31,7 @@ public class ParticleEen extends Particle {
       this.field_187126_f = this.field_187123_c;
       this.field_187127_g = this.field_187124_d;
       this.field_187128_h = this.field_187125_e;
-      float f = this.field_187136_p.nextFloat() * 0.6F + 0.4F;
       this.oSize = this.field_70544_f;
-      this.field_70552_h = 0.9F * f;
-      this.field_70553_i = 0.9F * f;
-      this.field_70551_j = f;
       this.field_70547_e = (int)(Math.random() * (double)10.0F) + 30;
    }
 

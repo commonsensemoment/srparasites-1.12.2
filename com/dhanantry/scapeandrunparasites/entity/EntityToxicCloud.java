@@ -1,5 +1,8 @@
 package com.dhanantry.scapeandrunparasites.entity;
 
+import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
+import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPCosmical;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.google.common.collect.Lists;
@@ -20,11 +23,14 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.potion.PotionType;
 import net.minecraft.potion.PotionUtils;
+import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class EntityToxicCloud extends Entity {
    private static final DataParameter<Float> RADIUS;
@@ -42,8 +48,9 @@ public class EntityToxicCloud extends Entity {
    private int reapplicationDelay;
    private float radiusOnUse;
    private float radiusPerTick;
-   private EntityLivingBase owner;
+   private EntityParasiteBase owner;
    private UUID ownerUniqueId;
+   public int effectParticles;
 
    public EntityToxicCloud(World worldIn) {
       super(worldIn);
@@ -197,7 +204,18 @@ public class EntityToxicCloud extends Entity {
                      int i2 = l1 >> 16 & 255;
                      int j2 = l1 >> 8 & 255;
                      int j1 = l1 & 255;
-                     this.field_70170_p.func_190523_a(EnumParticleTypes.SPELL_MOB.func_179348_c(), this.field_70165_t + (double)f8 * (double)2.0F, this.field_70163_u + (double)(this.field_70146_Z.nextFloat() * this.field_70131_O), this.field_70161_v + (double)f9 * (double)2.0F, (double)((float)i2 / 255.0F), (double)((float)j2 / 255.0F), (double)((float)j1 / 255.0F), new int[0]);
+                     double d11 = this.field_70165_t + (double)f8 * (double)1.0F;
+                     double d22 = this.field_70163_u + (double)(this.field_70146_Z.nextFloat() * this.field_70131_O);
+                     double d33 = this.field_70161_v + (double)f9 * (double)1.0F;
+                     double d44 = (double)((float)i2 / 255.0F);
+                     double d55 = (double)((float)j2 / 255.0F);
+                     double d66 = (double)((float)j1 / 255.0F);
+                     if (this.effectParticles == 1) {
+                        this.field_70170_p.func_190523_a(EnumParticleTypes.FLAME.func_179348_c(), d11, d22, d33, d44, d55, d66, new int[0]);
+                        this.spawnParticles(SRPEnumParticle.GCLOUD, 0, 0, 0, d11, d22 + (double)0.5F, d33, d44, d55, d66);
+                     } else {
+                        this.field_70170_p.func_190523_a(EnumParticleTypes.SPELL_MOB.func_179348_c(), d11, d22, d33, d44, d55, d66, new int[0]);
+                     }
                   } else {
                      this.field_70170_p.func_190523_a(enumparticletypes.func_179348_c(), this.field_70165_t + (double)f8, this.field_70163_u + (double)(this.field_70146_Z.nextFloat() * this.field_70131_O), this.field_70161_v + (double)f9, ((double)0.5F - this.field_70146_Z.nextDouble()) * 0.15, (double)0.01F, ((double)0.5F - this.field_70146_Z.nextDouble()) * 0.15, aint);
                   }
@@ -244,7 +262,18 @@ public class EntityToxicCloud extends Entity {
                List<EntityLivingBase> list = this.field_70170_p.func_72872_a(EntityLivingBase.class, this.func_174813_aQ());
                if (!list.isEmpty()) {
                   for(EntityLivingBase entitylivingbase : list) {
-                     if (!(entitylivingbase instanceof EntityParasiteBase) && !this.reapplicationDelayMap.containsKey(entitylivingbase) && entitylivingbase.func_184603_cC()) {
+                     boolean pb = entitylivingbase instanceof EntityParasiteBase;
+                     if (this.owner != null) {
+                        if (!pb) {
+                           this.owner.attackEntityAsMobMinimum(entitylivingbase, this.owner.getMiniDamage() / 2.0F);
+                        }
+
+                        if (!(entitylivingbase instanceof EntityPCosmical)) {
+                           entitylivingbase.func_70097_a(DamageSource.field_188407_q, 10.0F);
+                        }
+                     }
+
+                     if (!pb && !this.reapplicationDelayMap.containsKey(entitylivingbase) && entitylivingbase.func_184603_cC()) {
                         double d0 = entitylivingbase.field_70165_t - this.field_70165_t;
                         double d1 = entitylivingbase.field_70161_v - this.field_70161_v;
                         double d2 = d0 * d0 + d1 * d1;
@@ -290,21 +319,30 @@ public class EntityToxicCloud extends Entity {
       this.waitTime = waitTimeIn;
    }
 
-   public void setOwner(@Nullable EntityLivingBase ownerIn) {
+   public void setOwner(@Nullable EntityParasiteBase ownerIn) {
       this.owner = ownerIn;
       this.ownerUniqueId = ownerIn == null ? null : ownerIn.func_110124_au();
    }
 
    @Nullable
-   public EntityLivingBase getOwner() {
+   public EntityParasiteBase getOwner() {
       if (this.owner == null && this.ownerUniqueId != null && this.field_70170_p instanceof WorldServer) {
          Entity entity = ((WorldServer)this.field_70170_p).func_175733_a(this.ownerUniqueId);
-         if (entity instanceof EntityLivingBase) {
-            this.owner = (EntityLivingBase)entity;
+         if (entity instanceof EntityParasiteBase) {
+            this.owner = (EntityParasiteBase)entity;
          }
       }
 
       return this.owner;
+   }
+
+   public void func_70103_a(byte id) {
+      if (id == 77) {
+         this.effectParticles = 1;
+      } else {
+         super.func_70103_a(id);
+      }
+
    }
 
    protected void func_70037_a(NBTTagCompound compound) {
@@ -377,6 +415,11 @@ public class EntityToxicCloud extends Entity {
          compound.func_74782_a("Effects", nbttaglist);
       }
 
+   }
+
+   @SideOnly(Side.CLIENT)
+   public void spawnParticles(SRPEnumParticle particleType, int r, int g, int b, double d0, double d1, double d2, double d3, double d4, double d5) {
+      ParticleSpawner.spawnParticle(particleType, d0, d1, d2, d3, d4, d5, r, g, b);
    }
 
    public void func_184206_a(DataParameter<?> key) {

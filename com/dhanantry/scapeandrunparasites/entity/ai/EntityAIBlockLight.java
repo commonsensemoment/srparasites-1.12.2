@@ -1,5 +1,6 @@
 package com.dhanantry.scapeandrunparasites.entity.ai;
 
+import com.dhanantry.scapeandrunparasites.block.BlockBase;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
@@ -43,7 +44,9 @@ public class EntityAIBlockLight extends EntityAIBase {
 
    public boolean func_75250_a() {
       ++this.ticks;
-      if (this.ticks < 40) {
+      if (!this.parent.getGeneMod(7)) {
+         return false;
+      } else if (this.ticks < 40) {
          return false;
       } else {
          this.ticks = 0;
@@ -156,7 +159,7 @@ public class EntityAIBlockLight extends EntityAIBase {
                      BlockPos atm = new BlockPos(this.parent.field_70165_t + (double)i, this.parent.field_70163_u + (double)j, this.parent.field_70161_v + (double)k);
                      IBlockState state = this.world.func_180495_p(atm);
                      Block block = state.func_177230_c();
-                     if (!(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && state.func_185904_a() != Material.field_151567_E && !ParasiteEventEntity.checkName(block.getRegistryName().toString(), SRPConfig.parasiteGriefingBlackList, SRPConfig.parasiteGriefingWhite) && (state.func_185906_d() >= this.lightTrigger || state.func_185904_a() == Material.field_151594_q)) {
+                     if (!(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && !(block instanceof BlockBase) && state.func_185904_a() != Material.field_151567_E && !ParasiteEventEntity.checkName(block.getRegistryName().toString(), SRPConfig.parasiteGriefingBlackList, SRPConfig.parasiteGriefingWhite) && (state.func_185906_d() >= this.lightTrigger || state.func_185904_a() == Material.field_151594_q)) {
                         if (this.cant.size() == 0) {
                            sources.add(atm);
                         } else {

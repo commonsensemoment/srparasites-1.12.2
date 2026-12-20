@@ -5,11 +5,24 @@
   },
   "variants": {
     "normal": [
-        { "model": "srparasites:tunnel" },
-        { "model": "srparasites:tunnel", "y": 90 },
-        { "model": "srparasites:tunnel", "y": 180 },
-        { "model": "srparasites:tunnel", "y": 270 }
+      {
+        "model": "srparasites:tunnel"
+      },
+      {
+        "model": "srparasites:tunnel",
+        "y": 90
+      },
+      {
+        "model": "srparasites:tunnel",
+        "y": 180
+      },
+      {
+        "model": "srparasites:tunnel",
+        "y": 270
+      }
     ],
-    "inventory": [{}]
+    "inventory": [
+      {"model": "srparasites:item/tunnel"}
+    ]
   }
 }

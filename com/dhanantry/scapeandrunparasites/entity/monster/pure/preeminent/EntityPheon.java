@@ -11,6 +11,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIEvadeDash;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAISwimmingDiving;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityBodyParts;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanColony;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPreeminent;
@@ -24,10 +25,10 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import java.util.List;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.IRangedAttackMob;
@@ -39,7 +40,6 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -48,7 +48,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
 
-public class EntityPheon extends EntityPPreeminent implements EntityBodyParts, IRangedAttackMob, EntityCutomAttack, EntityCanShoot {
+public class EntityPheon extends EntityPPreeminent implements EntityCanColony, EntityBodyParts, IRangedAttackMob, EntityCutomAttack, EntityCanShoot {
    private EntityBody head;
    private EntityBody middle;
 
@@ -72,7 +72,7 @@ public class EntityPheon extends EntityPPreeminent implements EntityBodyParts, I
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.15));
       this.field_70714_bg.func_75776_a(6, new EntityAIAttackMeleeRangeSwitch(this, 10.0F));
       this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeStatusAOE(this, (double)1.0F, false, (double)100.0F, (double)5.0F));
-      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, (double)1.0F, 20, 40, 40.0F));
+      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, (double)1.0F, 40, 40.0F, false));
       this.field_70714_bg.func_75776_a(6, new EntityAIAttackProjectile(this, 60, 10, 3));
       this.field_70714_bg.func_75776_a(3, new EntityAIFlightAttack(this, SRPConfig.preeminentFollow, true, 3));
       this.field_70714_bg.func_75776_a(2, new EntityAIEvadeDash(this, 40, 2, 4, (double)5.0F, 100));
@@ -139,7 +139,7 @@ public class EntityPheon extends EntityPPreeminent implements EntityBodyParts, I
       }
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag) {
       }
@@ -235,10 +235,6 @@ public class EntityPheon extends EntityPPreeminent implements EntityBodyParts, I
    public void playProjSound() {
    }
 
-   public static void registerFixesTerla(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityPheon.class);
-   }
-
    public void skillBreakBlocks() {
       if (this.getBlockH() != 0.0F) {
          int blocksbroke = 0;
@@ -273,7 +269,7 @@ public class EntityPheon extends EntityPPreeminent implements EntityBodyParts, I
                   IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
                   Block block = iblockstate.func_177230_c();
                   float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
-                  if (bHard <= this.getBlockH() && bHard > 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive) {
+                  if (bHard <= this.getBlockH() && bHard >= 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive) {
                      String name = block.getRegistryName().toString();
                      if (!this.blockException(name) && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this, blockpos, iblockstate)) {
                         if (!SRPConfig.cystActive) {
@@ -296,5 +292,9 @@ public class EntityPheon extends EntityPPreeminent implements EntityBodyParts, I
          this.BGrange = Brangeatm;
          this.SkillBGflag = true;
       }
+   }
+
+   public boolean onlySpawnInside() {
+      return false;
    }
 }

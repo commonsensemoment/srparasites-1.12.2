@@ -35,10 +35,11 @@ public class EntityAIFlightAttack extends EntityAIBase {
    }
 
    public boolean func_75250_a() {
-      return this.parent.getWait() == 0 && this.parent.field_70173_aa % 20 == 0;
+      return this.parent.getWait() == 0 && this.parent.srpTicks <= 10;
    }
 
    public void func_75246_d() {
+      this.parent.reduceIdleChance(2, 1);
       if (this.parent.func_70638_az() != null) {
          if (this.parent.func_70638_az() instanceof EntityParasiteBase) {
             this.parent.func_70624_b((EntityLivingBase)null);

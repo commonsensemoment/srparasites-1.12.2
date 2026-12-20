@@ -14,8 +14,8 @@ import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import java.util.List;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -26,7 +26,6 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.BossInfoServer;
@@ -60,7 +59,7 @@ public class EntityTerla extends EntityPAncient implements EntityBodyParts, IRan
       this.field_70714_bg.func_75776_a(0, new EntityAISwimming(this));
       this.field_70714_bg.func_75776_a(6, new EntityAIAttackMeleeRangeSwitch(this, 10.0F));
       this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeStatusAOE(this, (double)1.0F, false, (double)100.0F, (double)5.0F));
-      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, (double)1.0F, 60, 80, 40.0F));
+      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, (double)1.0F, 80, 40.0F, false));
    }
 
    protected void func_110147_ax() {
@@ -138,7 +137,7 @@ public class EntityTerla extends EntityPAncient implements EntityBodyParts, IRan
       }
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag && source.func_76346_g() instanceof EntityPlayerMP) {
          this.bossInfo.func_186760_a((EntityPlayerMP)source.func_76346_g());
@@ -204,9 +203,5 @@ public class EntityTerla extends EntityPAncient implements EntityBodyParts, IRan
    }
 
    public void func_184724_a(boolean swingingArms) {
-   }
-
-   public static void registerFixesTerla(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityTerla.class);
    }
 }

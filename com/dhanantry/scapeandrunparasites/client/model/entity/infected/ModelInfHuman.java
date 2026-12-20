@@ -398,7 +398,42 @@ public class ModelInfHuman extends ModelSRP {
          this.jointLAC2.field_78808_h = -1.0F * f1;
          this.jointRAC1.field_78808_h = f1;
          this.jointRAC2.field_78808_h = -1.0F * f1;
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 1.3F;
+            float GD = 0.5F;
+            this.swingX(this.jointLL, 0.4F * GS, 2.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL1, 0.4F * GS, 1.0F * GD, 1, 0.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL, 0.4F * GS, 2.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL1, 0.4F * GS, 1.0F * GD, -1, 0.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.8F * GS, 1, limbSwing, limbSwingAmount, 0.08F);
+            this.jointH.field_78795_f = -0.2F;
+            this.swingZ(this.jointLAC1, 0.6F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointLAC2, 0.6F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRAC1, 0.5F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRAC2, 0.5F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingY(this.jointLA, 0.4F * GS, 1.5F * GD, 1, 1.0F, -0.8F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA, 0.4F * GS, 1.5F * GD, -1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointLA1, 0.4F * GS, 1.0F * GD, 1, 0.0F, 0.2F, limbSwing, limbSwingAmount);
+            ModelRenderer var10000 = this.jointLA;
+            var10000.field_78795_f += -1.3F;
+            this.swingY(this.jointRA, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.8F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointRA1, 0.4F * GS, 1.0F * GD, 1, 0.0F, -0.2F, limbSwing, limbSwingAmount);
+            var10000 = this.jointRA;
+            var10000.field_78795_f += -1.3F;
+            this.jointRA.field_78808_h = 0.0F;
+            this.swingZ(this.mainbody, 0.4F * GS, 0.1F * GD, 1, limbSwing, limbSwingAmount);
+         }
+
+         float f1 = MathHelper.func_76134_b(ageInTicks * 0.2F) * 0.1F;
+         float f2 = MathHelper.func_76134_b(ageInTicks * 0.5F) * 0.2F;
+         this.jointM.field_78795_f = 0.2F + f2;
+         this.jointLAC1.field_78808_h = f1;
+         this.jointLAC2.field_78808_h = -1.0F * f1;
+         this.jointRAC1.field_78808_h = f1;
+         this.jointRAC2.field_78808_h = -1.0F * f1;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 0.8F;
             float GD = 0.5F;
@@ -417,13 +452,13 @@ public class ModelInfHuman extends ModelSRP {
             this.swingY(this.jointLA, 0.4F * GS, 1.5F * GD, 1, 1.0F, -0.8F, limbSwing, limbSwingAmount);
             this.swingX(this.jointLA, 0.4F * GS, 1.5F * GD, -1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
             this.swingY(this.jointLA1, 0.4F * GS, 1.0F * GD, 1, 0.0F, 0.2F, limbSwing, limbSwingAmount);
-            ModelRenderer var10000 = this.jointLA;
-            var10000.field_78795_f += -1.7F;
+            ModelRenderer var25 = this.jointLA;
+            var25.field_78795_f += -1.7F;
             this.swingY(this.jointRA, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.8F, limbSwing, limbSwingAmount);
             this.swingX(this.jointRA, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
             this.swingY(this.jointRA1, 0.4F * GS, 1.0F * GD, 1, 0.0F, -0.2F, limbSwing, limbSwingAmount);
-            var10000 = this.jointRA;
-            var10000.field_78795_f += -1.7F;
+            var25 = this.jointRA;
+            var25.field_78795_f += -1.7F;
             this.jointRA.field_78808_h = 0.0F;
             this.swingZ(this.mainbody, 0.4F * GS, 0.1F * GD, 1, limbSwing, limbSwingAmount);
          }

@@ -7,14 +7,20 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
 public class RenderLeemSIII extends RenderMalleable<EntityLeemSIII> {
-   public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/test.png");
+   public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/leemsiii.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
 
    public RenderLeemSIII(RenderManager manager) {
       super(manager, new ModelLeemSIII(), 0.4F);
    }
 
    protected ResourceLocation getEntityTexture(EntityLeemSIII entity) {
-      return TEXTURES;
+      switch (entity.getSkin()) {
+         case 120:
+            return TEXTURE_FROZEN;
+         default:
+            return TEXTURES;
+      }
    }
 
    protected void applyRotations(EntityLeemSIII entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {

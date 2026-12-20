@@ -32,12 +32,7 @@ public class BlockParasiteCanister extends BlockBase implements IMetaName {
    }
 
    public AxisAlignedBB func_185496_a(IBlockState state, IBlockAccess source, BlockPos pos) {
-      switch ((EnumType)state.func_177229_b(VARIANT)) {
-         case CYST:
-            return TALL_GRASS_AABB;
-         default:
-            return super.func_185496_a(state, source, pos);
-      }
+      return state.func_177229_b(VARIANT) == BlockParasiteCanister.EnumType.CYST ? TALL_GRASS_AABB : super.func_185496_a(state, source, pos);
    }
 
    public boolean func_149662_c(IBlockState state) {
@@ -54,7 +49,7 @@ public class BlockParasiteCanister extends BlockBase implements IMetaName {
 
    public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
       if (worldIn.func_175697_a(pos, 3)) {
-         if (!worldIn.field_72995_K && (EnumType)state.func_177229_b(VARIANT) == BlockParasiteCanister.EnumType.CYST && worldIn.func_180495_p(pos.func_177977_b()).func_177230_c() == Blocks.field_150350_a) {
+         if (!worldIn.field_72995_K && state.func_177229_b(VARIANT) == BlockParasiteCanister.EnumType.CYST && worldIn.func_180495_p(pos.func_177977_b()).func_177230_c() == Blocks.field_150350_a) {
             worldIn.func_175656_a(pos, Blocks.field_150350_a.func_176223_P());
          }
 
@@ -63,12 +58,6 @@ public class BlockParasiteCanister extends BlockBase implements IMetaName {
 
    public Item func_180660_a(IBlockState state, Random rand, int fortune) {
       switch ((EnumType)state.func_177229_b(VARIANT)) {
-         case CYST:
-            return super.func_180660_a(state, rand, fortune);
-         case BAG:
-            return super.func_180660_a(state, rand, fortune);
-         case LUMP:
-            return super.func_180660_a(state, rand, fortune);
          case SAC:
             return SRPItems.itemlurecomponent6;
          default:
@@ -77,7 +66,7 @@ public class BlockParasiteCanister extends BlockBase implements IMetaName {
    }
 
    public int quantityDropped(IBlockState state, int fortune, Random random) {
-      if ((EnumType)state.func_177229_b(VARIANT) == BlockParasiteCanister.EnumType.SAC) {
+      if (state.func_177229_b(VARIANT) == BlockParasiteCanister.EnumType.SAC) {
          return random.nextDouble() < 0.05 ? 1 : 0;
       } else {
          return super.quantityDropped(state, fortune, random);

@@ -1,14 +1,14 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.ancient;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.projectile.ModelDropPod;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityDropPod;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderAncientPod extends RenderLiving<EntityDropPod> {
+public class RenderAncientPod extends RenderSRP<EntityDropPod> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/ancientpod.png");
 
    public RenderAncientPod(RenderManager manager) {

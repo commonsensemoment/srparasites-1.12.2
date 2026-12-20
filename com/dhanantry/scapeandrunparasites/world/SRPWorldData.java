@@ -1,9 +1,14 @@
 package com.dhanantry.scapeandrunparasites.world;
 
 import com.dhanantry.scapeandrunparasites.SRPMain;
+import com.dhanantry.scapeandrunparasites.block.BlockBiomeCore;
+import com.dhanantry.scapeandrunparasites.block.BlockColonyCore;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import java.util.ArrayList;
+import java.util.Arrays;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.math.BlockPos;
@@ -14,21 +19,27 @@ import org.apache.logging.log4j.Level;
 
 public class SRPWorldData extends WorldSavedData {
    private static final String DATA_NAME = "srparasites_data";
-   private static SRPWorldData instance;
-   private int currentVenkrol;
    private ArrayList<Integer> nodeX = new ArrayList();
    private ArrayList<Integer> nodeY = new ArrayList();
    private ArrayList<Integer> nodeZ = new ArrayList();
    private ArrayList<Integer> nodeA = new ArrayList();
+   private ArrayList<Byte> nodeT = new ArrayList();
+   private ArrayList<Integer> originX = new ArrayList();
+   private ArrayList<Integer> originY = new ArrayList();
+   private ArrayList<Integer> originZ = new ArrayList();
+   private ArrayList<Integer> originA = new ArrayList();
+   private ArrayList<Integer> originH = new ArrayList();
    private ArrayList<Integer> colonyX = new ArrayList();
    private ArrayList<Integer> colonyY = new ArrayList();
    private ArrayList<Integer> colonyZ = new ArrayList();
    private ArrayList<Integer> colonyA = new ArrayList();
    private ArrayList<Integer> resistanceI = new ArrayList();
    private ArrayList<String> resistanceS = new ArrayList();
+   private boolean dimMeteor;
 
-   public SRPWorldData() {
+   public SRPWorldData(World world) {
       super("srparasites_data");
+      this.create(world);
    }
 
    public SRPWorldData(String name) {
@@ -36,30 +47,36 @@ public class SRPWorldData extends WorldSavedData {
    }
 
    public static SRPWorldData get(World world) {
-      MapStorage storage = world.getPerWorldStorage();
-      instance = (SRPWorldData)storage.func_75742_a(SRPWorldData.class, "srparasites_data");
-      if (instance == null) {
-         instance = create(world, storage);
-      }
+      if (world == null) {
+         return null;
+      } else {
+         MapStorage storage = world.getPerWorldStorage();
+         SRPWorldData instance = (SRPWorldData)storage.func_75742_a(SRPWorldData.class, "srparasites_data");
+         if (instance == null) {
+            instance = new SRPWorldData(world);
+            storage.func_75745_a("srparasites_data", instance);
+         } else {
+            instance.updateDays(world);
+         }
 
-      return instance;
+         return instance;
+      }
    }
 
-   private static SRPWorldData create(World world, MapStorage storage) {
-      instance = new SRPWorldData();
-      storage.func_75745_a("srparasites_data", instance);
-      int currentDim = world.field_73011_w.getDimension();
-      return instance;
+   private void create(World world) {
+      SRPMain.logger.debug("Creating SRPWorldData for dim {}", world.field_73011_w.getDimension());
+      boolean meteorIsEnabled = Arrays.stream(SRPConfigWorld.meteorBlacklistDims).noneMatch((dim) -> dim == world.field_73011_w.getDimension());
+      this.setTriggerMet(meteorIsEnabled && (SRPWorldEntitySpawner.triggerSPAWNING || SRPConfigWorld.meteorActive));
+      this.func_76185_a();
    }
 
    public void resetInstance(World world) {
-      MapStorage storage = world.getPerWorldStorage();
-      instance = create(world, storage);
+      world.getPerWorldStorage().func_75745_a("srparasites_data", new SRPWorldData(world));
    }
 
    public void func_76184_a(NBTTagCompound compound) {
-      if (compound.func_74764_b("srpcurrentbeckons")) {
-         this.currentVenkrol = compound.func_74762_e("srpcurrentbeckons");
+      if (compound.func_74764_b("srpmeteor")) {
+         this.dimMeteor = compound.func_74767_n("srpmeteor");
       }
 
       if (compound.func_74764_b("srpnodescoordsx")) {
@@ -67,7 +84,8 @@ public class SRPWorldData extends WorldSavedData {
          NBTTagList tagListY = compound.func_150295_c("srpnodescoordsy", 10);
          NBTTagList tagListZ = compound.func_150295_c("srpnodescoordsz", 10);
          NBTTagList tagListA = compound.func_150295_c("srpnodesages", 10);
-         if (tagListX.func_74745_c() == tagListY.func_74745_c() && tagListX.func_74745_c() == tagListZ.func_74745_c() && tagListX.func_74745_c() == tagListA.func_74745_c()) {
+         NBTTagList tagListT = compound.func_150295_c("srpnodestypes", 10);
+         if (tagListX.func_74745_c() == tagListY.func_74745_c() && tagListX.func_74745_c() == tagListZ.func_74745_c() && tagListX.func_74745_c() == tagListA.func_74745_c() && tagListX.func_74745_c() == tagListT.func_74745_c()) {
             for(int i = 0; i < tagListX.func_74745_c(); ++i) {
                NBTTagCompound tagX = tagListX.func_150305_b(i);
                int coordx = tagX.func_74762_e("nodex" + i);
@@ -81,9 +99,41 @@ public class SRPWorldData extends WorldSavedData {
                NBTTagCompound tagA = tagListA.func_150305_b(i);
                int age = tagA.func_74762_e("nodea" + i);
                this.nodeA.add(i, age);
+               NBTTagCompound tagT = tagListT.func_150305_b(i);
+               int type = tagT.func_74762_e("nodet" + i);
+               this.nodeT.add(i, (byte)type);
             }
          } else {
             SRPMain.logger.log(Level.ERROR, "Problem while reading nodes coords");
+         }
+      }
+
+      if (compound.func_74764_b("srporiginscoordsx")) {
+         NBTTagList tagListX = compound.func_150295_c("srporiginscoordsx", 10);
+         NBTTagList tagListY = compound.func_150295_c("srporiginscoordsy", 10);
+         NBTTagList tagListZ = compound.func_150295_c("srporiginscoordsz", 10);
+         NBTTagList tagListA = compound.func_150295_c("srporiginsareas", 10);
+         NBTTagList tagListT = compound.func_150295_c("srporiginshealths", 10);
+         if (tagListX.func_74745_c() == tagListY.func_74745_c() && tagListX.func_74745_c() == tagListZ.func_74745_c() && tagListX.func_74745_c() == tagListA.func_74745_c() && tagListX.func_74745_c() == tagListT.func_74745_c()) {
+            for(int i = 0; i < tagListX.func_74745_c(); ++i) {
+               NBTTagCompound tagX = tagListX.func_150305_b(i);
+               int coordx = tagX.func_74762_e("originx" + i);
+               this.originX.add(i, coordx);
+               NBTTagCompound tagY = tagListY.func_150305_b(i);
+               int coordy = tagY.func_74762_e("originy" + i);
+               this.originY.add(i, coordy);
+               NBTTagCompound tagZ = tagListZ.func_150305_b(i);
+               int coordz = tagZ.func_74762_e("originz" + i);
+               this.originZ.add(i, coordz);
+               NBTTagCompound tagA = tagListA.func_150305_b(i);
+               int age = tagA.func_74762_e("origina" + i);
+               this.originA.add(i, age);
+               NBTTagCompound tagT = tagListT.func_150305_b(i);
+               int type = tagT.func_74762_e("originh" + i);
+               this.originH.add(i, type);
+            }
+         } else {
+            SRPMain.logger.log(Level.ERROR, "Problem while reading origins coords");
          }
       }
 
@@ -132,18 +182,21 @@ public class SRPWorldData extends WorldSavedData {
    }
 
    public NBTTagCompound func_189551_b(NBTTagCompound compound) {
-      compound.func_74768_a("srpcurrentbeckons", this.currentVenkrol);
-      if (this.nodeX.size() == this.nodeY.size() && this.nodeX.size() == this.nodeZ.size() && this.nodeX.size() == this.nodeA.size()) {
+      compound.func_74778_a("srpversion", "1.10.9");
+      compound.func_74757_a("srpmeteor", this.dimMeteor);
+      if (this.nodeX.size() == this.nodeY.size() && this.nodeX.size() == this.nodeZ.size() && this.nodeX.size() == this.nodeA.size() && this.nodeX.size() == this.nodeT.size()) {
          NBTTagList tagListX = new NBTTagList();
          NBTTagList tagListY = new NBTTagList();
          NBTTagList tagListZ = new NBTTagList();
          NBTTagList tagListA = new NBTTagList();
+         NBTTagList tagListT = new NBTTagList();
 
          for(int i = 0; i < this.nodeX.size(); ++i) {
             int coordx = (Integer)this.nodeX.get(i);
             int coordy = (Integer)this.nodeY.get(i);
             int coordz = (Integer)this.nodeZ.get(i);
             int age = (Integer)this.nodeA.get(i);
+            int type = (Byte)this.nodeT.get(i);
             NBTTagCompound tagX = new NBTTagCompound();
             tagX.func_74768_a("nodex" + i, coordx);
             tagListX.func_74742_a(tagX);
@@ -156,14 +209,57 @@ public class SRPWorldData extends WorldSavedData {
             NBTTagCompound tagA = new NBTTagCompound();
             tagA.func_74768_a("nodea" + i, age);
             tagListA.func_74742_a(tagA);
+            NBTTagCompound tagT = new NBTTagCompound();
+            tagT.func_74768_a("nodet" + i, type);
+            tagListT.func_74742_a(tagT);
          }
 
          compound.func_74782_a("srpnodescoordsx", tagListX);
          compound.func_74782_a("srpnodescoordsy", tagListY);
          compound.func_74782_a("srpnodescoordsz", tagListZ);
          compound.func_74782_a("srpnodesages", tagListA);
+         compound.func_74782_a("srpnodestypes", tagListT);
       } else {
          SRPMain.logger.log(Level.ERROR, "Problem while writing nodes coords");
+      }
+
+      if (this.originX.size() == this.originY.size() && this.originX.size() == this.originZ.size() && this.originX.size() == this.originA.size() && this.originX.size() == this.originH.size()) {
+         NBTTagList tagListX = new NBTTagList();
+         NBTTagList tagListY = new NBTTagList();
+         NBTTagList tagListZ = new NBTTagList();
+         NBTTagList tagListA = new NBTTagList();
+         NBTTagList tagListT = new NBTTagList();
+
+         for(int i = 0; i < this.originX.size(); ++i) {
+            int coordx = (Integer)this.originX.get(i);
+            int coordy = (Integer)this.originY.get(i);
+            int coordz = (Integer)this.originZ.get(i);
+            int age = (Integer)this.originA.get(i);
+            int type = (Integer)this.originH.get(i);
+            NBTTagCompound tagX = new NBTTagCompound();
+            tagX.func_74768_a("originx" + i, coordx);
+            tagListX.func_74742_a(tagX);
+            NBTTagCompound tagY = new NBTTagCompound();
+            tagY.func_74768_a("originy" + i, coordy);
+            tagListY.func_74742_a(tagY);
+            NBTTagCompound tagZ = new NBTTagCompound();
+            tagZ.func_74768_a("originz" + i, coordz);
+            tagListZ.func_74742_a(tagZ);
+            NBTTagCompound tagA = new NBTTagCompound();
+            tagA.func_74768_a("origina" + i, age);
+            tagListA.func_74742_a(tagA);
+            NBTTagCompound tagT = new NBTTagCompound();
+            tagT.func_74768_a("originh" + i, type);
+            tagListT.func_74742_a(tagT);
+         }
+
+         compound.func_74782_a("srporiginscoordsx", tagListX);
+         compound.func_74782_a("srporiginscoordsy", tagListY);
+         compound.func_74782_a("srporiginscoordsz", tagListZ);
+         compound.func_74782_a("srporiginsareas", tagListA);
+         compound.func_74782_a("srporiginshealths", tagListT);
+      } else {
+         SRPMain.logger.log(Level.ERROR, "Problem while writing origins coords");
       }
 
       if (this.colonyX.size() == this.colonyY.size() && this.colonyX.size() == this.colonyZ.size() && this.colonyX.size() == this.colonyA.size()) {
@@ -223,20 +319,364 @@ public class SRPWorldData extends WorldSavedData {
       return compound;
    }
 
-   public void setCurrentV(int in) {
-      this.currentVenkrol += in;
-      this.func_76185_a();
+   public void setTriggerMet(boolean in) {
+      this.dimMeteor = in;
    }
 
-   public int getCurrentV() {
-      return this.currentVenkrol;
+   public boolean getTriggerMet() {
+      return this.dimMeteor;
    }
 
-   private double getDistanceSQ(double rootx, double rooty, double rootz, double standingx, double standingy, double standingz) {
+   private long getDistanceSQ(double rootx, double rooty, double rootz, double standingx, double standingy, double standingz) {
       double d0 = rootx - standingx;
       double d1 = rooty - standingy;
       double d2 = rootz - standingz;
-      return d0 * d0 + d1 * d1 + d2 * d2;
+      return (long)(d0 * d0 + d1 * d1 + d2 * d2);
+   }
+
+   public void clearOriginList() {
+      this.originX = new ArrayList();
+      this.originY = new ArrayList();
+      this.originZ = new ArrayList();
+      this.originA = new ArrayList();
+      this.originH = new ArrayList();
+      this.func_76185_a();
+   }
+
+   public ArrayList<Integer> getorigins(String i) {
+      if (i.equals("x")) {
+         return this.originX;
+      } else if (i.equals("y")) {
+         return this.originY;
+      } else if (i.equals("z")) {
+         return this.originZ;
+      } else if (i.equals("a")) {
+         return this.originA;
+      } else {
+         return i.equals("h") ? this.originH : null;
+      }
+   }
+
+   public int setOrigin(World world, int x, int y, int z, int heatlh, int radius) {
+      if (!this.canOriginBeMade(new BlockPos(x, y, z))) {
+         return 6;
+      } else {
+         SRPSaveData data = SRPSaveData.get(world, 201);
+         if (this.originX.size() >= this.getOriginCap(world, data)) {
+            return 7;
+         } else {
+            int canAdd = 1;
+
+            for(int i = 0; i < this.originX.size(); ++i) {
+               if ((Integer)this.originX.get(i) == x && (Integer)this.originY.get(i) == y && (Integer)this.originZ.get(i) == z) {
+                  canAdd = 10;
+               }
+            }
+
+            if (canAdd == 1) {
+               this.originX.add(x);
+               this.originY.add(y);
+               this.originZ.add(z);
+               this.originA.add(radius);
+               this.originH.add(heatlh);
+               this.func_76185_a();
+               this.setEIVHealthToData(world, data);
+            }
+
+            if (data.getEvolutionPhase(world.field_73011_w.getDimension()) == -1) {
+               canAdd = 2;
+            }
+
+            return canAdd;
+         }
+      }
+   }
+
+   private int getOriginCap(World in, SRPSaveData data) {
+      if (!SRPConfigSystems.useEvolution) {
+         return SRPConfigWorld.originCap;
+      } else {
+         switch (data.getEvolutionPhase(in.field_73011_w.getDimension())) {
+            case -1:
+               return SRPConfigSystems.phaseOriginMinusOne;
+            case 0:
+               return SRPConfigSystems.phaseOriginZero;
+            case 1:
+               return SRPConfigSystems.phaseOriginOne;
+            case 2:
+               return SRPConfigSystems.phaseOriginTwo;
+            case 3:
+               return SRPConfigSystems.phaseOriginThree;
+            case 4:
+               return SRPConfigSystems.phaseOriginFour;
+            case 5:
+               return SRPConfigSystems.phaseOriginFive;
+            case 6:
+               return SRPConfigSystems.phaseOriginSix;
+            case 7:
+               return SRPConfigSystems.phaseOriginSeven;
+            case 8:
+               return SRPConfigSystems.phaseOriginEight;
+            case 9:
+               return SRPConfigSystems.phaseOriginNine;
+            case 10:
+               return SRPConfigSystems.phaseOriginTen;
+            default:
+               return 0;
+         }
+      }
+   }
+
+   public boolean canOriginBeMade(BlockPos pos) {
+      int distance = SRPConfigWorld.originMinimumDistance * SRPConfigWorld.originMinimumDistance;
+
+      for(int i = 0; i < this.originX.size(); ++i) {
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.originX.get(i), (double)(Integer)this.originY.get(i), (double)(Integer)this.originZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         if (distanceSQ <= (double)distance) {
+            return false;
+         }
+      }
+
+      return true;
+   }
+
+   public boolean removeOrigin(int x, int y, int z, World worldIn) {
+      for(int i = 0; i < this.originX.size(); ++i) {
+         if ((Integer)this.originX.get(i) == x && (Integer)this.originY.get(i) == y && (Integer)this.originZ.get(i) == z) {
+            this.originX.remove(i);
+            this.originY.remove(i);
+            this.originZ.remove(i);
+            this.originA.remove(i);
+            this.originH.remove(i);
+            this.func_76185_a();
+            this.setEIVHealthToData(worldIn, SRPSaveData.get(worldIn, 260));
+            return true;
+         }
+      }
+
+      return false;
+   }
+
+   public int nearestInfectionValue(BlockPos pos, boolean health) {
+      int heart = this.nearestInfectionIndex(pos);
+      if (heart > -1) {
+         return health ? (Integer)this.originH.get(heart) : (Integer)this.originA.get(heart);
+      } else {
+         return heart;
+      }
+   }
+
+   public int nearestInfectionValueArea(BlockPos pos, boolean health) {
+      int heart = this.nearestInfectionPositionIndex(true, pos);
+      if (heart > -1) {
+         return health ? (Integer)this.originH.get(heart) : (Integer)this.originA.get(heart);
+      } else {
+         return heart;
+      }
+   }
+
+   public BlockPos nearestInfectionPosition(Boolean outside, BlockPos pos) {
+      BlockPos heart = null;
+      double distance = (double)-1.0F;
+
+      for(int i = 0; i < this.originX.size(); ++i) {
+         long distanceSQ = this.getDistanceSQ((double)(Integer)this.originX.get(i), (double)(Integer)this.originY.get(i), (double)(Integer)this.originZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         long ageDistance = (long)(Integer)this.originA.get(i);
+         ageDistance *= ageDistance;
+         if (distanceSQ <= ageDistance || outside && distance == (double)-1.0F) {
+            if (distance == (double)-1.0F) {
+               heart = new BlockPos((Integer)this.originX.get(i), (Integer)this.originY.get(i), (Integer)this.originZ.get(i));
+               distance = (double)distanceSQ;
+            } else if (distance <= (double)distanceSQ) {
+               heart = new BlockPos((Integer)this.originX.get(i), (Integer)this.originY.get(i), (Integer)this.originZ.get(i));
+               distance = (double)distanceSQ;
+            }
+         }
+      }
+
+      return heart;
+   }
+
+   public int nearestInfectionPositionIndex(Boolean outside, BlockPos pos) {
+      int heart = -1;
+      double distance = (double)-1.0F;
+
+      for(int i = 0; i < this.originX.size(); ++i) {
+         long distanceSQ = this.getDistanceSQ((double)(Integer)this.originX.get(i), (double)(Integer)this.originY.get(i), (double)(Integer)this.originZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         long ageDistance = (long)(Integer)this.originA.get(i);
+         ageDistance *= ageDistance;
+         if (distanceSQ <= ageDistance || outside && distance == (double)-1.0F) {
+            if (distance == (double)-1.0F) {
+               heart = i;
+               distance = (double)distanceSQ;
+            } else if (distance <= (double)distanceSQ) {
+               heart = i;
+               distance = (double)distanceSQ;
+            }
+         }
+      }
+
+      return heart;
+   }
+
+   public int nearestInfectionIndex(BlockPos pos) {
+      int heart = -1;
+      double distance = (double)-1.0F;
+
+      for(int i = 0; i < this.originX.size(); ++i) {
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.originX.get(i), (double)(Integer)this.originY.get(i), (double)(Integer)this.originZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         int ageDistance = (Integer)this.originA.get(i);
+         ageDistance *= ageDistance;
+         if (distanceSQ <= (double)ageDistance) {
+            if (distance == (double)-1.0F) {
+               heart = i;
+               distance = distanceSQ;
+            } else if (distance <= distanceSQ) {
+               heart = i;
+               distance = distanceSQ;
+            }
+         }
+      }
+
+      return heart;
+   }
+
+   public void updateOriginValues(World world, int updates, SRPSaveData data) {
+      int dim = world.field_73011_w.getDimension();
+
+      for(int phase = data.getEvolutionPhase(dim); updates > 0; --updates) {
+         for(int i = 0; i < this.originA.size(); ++i) {
+            int size = (Integer)this.originA.get(i);
+            int health = (Integer)this.originH.get(i);
+            size = (int)((double)size + (double)size * (SRPConfigWorld.originDailySize + getPhaseSize(phase)));
+            health = (int)((double)health + (double)size * (SRPConfigWorld.originDailyHealth + getPhaseHealth(phase)));
+            this.originA.set(i, Math.min(size, SRPConfigWorld.originRadiusCap));
+            this.originH.set(i, Math.min(health, SRPConfigWorld.originHealthCap));
+         }
+      }
+
+      this.func_76185_a();
+      this.setEIVHealthToData(world, data);
+   }
+
+   public void setEIVHealthToData(World in, SRPSaveData data) {
+      int health = 0;
+      int area = 0;
+
+      for(int i = 0; i < this.originH.size(); ++i) {
+         health += (Integer)this.originH.get(i);
+         area += (Integer)this.originA.get(i);
+      }
+
+      data.setEIVHealthArea(in.field_73011_w.getDimension(), health, area);
+   }
+
+   public static double getPhaseSize(int in) {
+      switch (in) {
+         case 1:
+            return SRPConfigSystems.phaseOriginBonusSizeOne;
+         case 2:
+            return SRPConfigSystems.phaseOriginBonusSizeTwo;
+         case 3:
+            return SRPConfigSystems.phaseOriginBonusSizeThree;
+         case 4:
+            return SRPConfigSystems.phaseOriginBonusSizeFour;
+         case 5:
+            return SRPConfigSystems.phaseOriginBonusSizeFive;
+         case 6:
+            return SRPConfigSystems.phaseOriginBonusSizeSix;
+         case 7:
+            return SRPConfigSystems.phaseOriginBonusSizeSeven;
+         case 8:
+            return SRPConfigSystems.phaseOriginBonusSizeEight;
+         case 9:
+            return SRPConfigSystems.phaseOriginBonusSizeNine;
+         case 10:
+            return SRPConfigSystems.phaseOriginBonusSizeTen;
+         default:
+            return (double)0.0F;
+      }
+   }
+
+   public static double getPhaseHealth(int in) {
+      switch (in) {
+         case 1:
+            return SRPConfigSystems.phaseOriginBonusHealthOne;
+         case 2:
+            return SRPConfigSystems.phaseOriginBonusHealthTwo;
+         case 3:
+            return SRPConfigSystems.phaseOriginBonusHealthThree;
+         case 4:
+            return SRPConfigSystems.phaseOriginBonusHealthFour;
+         case 5:
+            return SRPConfigSystems.phaseOriginBonusHealthFive;
+         case 6:
+            return SRPConfigSystems.phaseOriginBonusHealthSix;
+         case 7:
+            return SRPConfigSystems.phaseOriginBonusHealthSeven;
+         case 8:
+            return SRPConfigSystems.phaseOriginBonusHealthEight;
+         case 9:
+            return SRPConfigSystems.phaseOriginBonusHealthNine;
+         case 10:
+            return SRPConfigSystems.phaseOriginBonusHealthTen;
+         default:
+            return (double)0.0F;
+      }
+   }
+
+   public boolean setOriginHealth(World worldIn, BlockPos pos, int amount, boolean plus) {
+      int healthID = -1;
+      double distance = (double)-1.0F;
+
+      for(int i = 0; i < this.originX.size(); ++i) {
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.originX.get(i), (double)(Integer)this.originY.get(i), (double)(Integer)this.originZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         int ageDistance = (Integer)this.originA.get(i);
+         ageDistance *= ageDistance;
+         if (distanceSQ <= (double)ageDistance) {
+            if (distance == (double)-1.0F) {
+               healthID = i;
+               distance = distanceSQ;
+            } else if (distance <= distanceSQ) {
+               healthID = i;
+               distance = distanceSQ;
+            }
+         }
+      }
+
+      if (healthID != -1) {
+         SRPSaveData data = SRPSaveData.get(worldIn, 260);
+         if (plus) {
+            if (data.getEvolutionPhase(worldIn.field_73011_w.getDimension()) == -1 && amount > 0) {
+               amount = (int)((double)amount * SRPConfigSystems.phaseOriginMinusOnePenalty);
+            }
+
+            int current = (Integer)this.originH.get(healthID) + amount;
+            if (current <= 0) {
+               this.originX.remove(healthID);
+               this.originY.remove(healthID);
+               this.originZ.remove(healthID);
+               this.originA.remove(healthID);
+               this.originH.remove(healthID);
+            } else {
+               this.originH.set(healthID, current);
+            }
+         } else if (amount <= 0) {
+            this.originX.remove(healthID);
+            this.originY.remove(healthID);
+            this.originZ.remove(healthID);
+            this.originA.remove(healthID);
+            this.originH.remove(healthID);
+         } else {
+            this.originH.set(healthID, amount);
+         }
+
+         this.func_76185_a();
+         this.setEIVHealthToData(worldIn, data);
+         return true;
+      } else {
+         return false;
+      }
    }
 
    public void clearNodeList() {
@@ -244,6 +684,7 @@ public class SRPWorldData extends WorldSavedData {
       this.nodeY = new ArrayList();
       this.nodeZ = new ArrayList();
       this.nodeA = new ArrayList();
+      this.nodeT = new ArrayList();
       this.func_76185_a();
    }
 
@@ -254,12 +695,22 @@ public class SRPWorldData extends WorldSavedData {
          return this.nodeY;
       } else if (i.equals("z")) {
          return this.nodeZ;
+      } else if (i.equals("a")) {
+         return this.nodeA;
+      } else if (!i.equals("t")) {
+         return null;
       } else {
-         return i.equals("a") ? this.nodeA : null;
+         ArrayList<Integer> eee = new ArrayList();
+
+         for(int b : this.nodeT) {
+            eee.add(b);
+         }
+
+         return eee;
       }
    }
 
-   public int setNode(int x, int y, int z) {
+   public int setNode(int x, int y, int z, int type) {
       if (!this.canNodeBeMade(new BlockPos(x, y, z))) {
          return 8;
       } else if (this.nodeX.size() >= SRPConfigWorld.maximumNumberNodes) {
@@ -271,7 +722,7 @@ public class SRPWorldData extends WorldSavedData {
             if ((Integer)this.nodeX.get(i) == x && (Integer)this.nodeY.get(i) == y && (Integer)this.nodeZ.get(i) == z) {
                if ((Integer)this.nodeA.get(i) != 1) {
                   this.removeNode(x, y, z);
-                  this.setNode(x, y, z);
+                  this.setNode(x, y, z, type);
                }
 
                canAdd = 10;
@@ -283,6 +734,7 @@ public class SRPWorldData extends WorldSavedData {
             this.nodeY.add(y);
             this.nodeZ.add(z);
             this.nodeA.add(1);
+            this.nodeT.add((byte)type);
             this.func_76185_a();
          }
 
@@ -294,7 +746,7 @@ public class SRPWorldData extends WorldSavedData {
       int distance = SRPConfigWorld.minimumDistanceBetweenNodes * SRPConfigWorld.minimumDistanceBetweenNodes;
 
       for(int i = 0; i < this.nodeX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
          if (distanceSQ <= (double)distance) {
             return false;
          }
@@ -310,6 +762,7 @@ public class SRPWorldData extends WorldSavedData {
             this.nodeY.remove(i);
             this.nodeZ.remove(i);
             this.nodeA.remove(i);
+            this.nodeT.remove(i);
             this.func_76185_a();
             return true;
          }
@@ -322,7 +775,7 @@ public class SRPWorldData extends WorldSavedData {
       ++distance;
 
       for(int i = 0; i < this.nodeX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
          if (distanceSQ < distance * distance) {
             return (int)distanceSQ;
          }
@@ -336,8 +789,8 @@ public class SRPWorldData extends WorldSavedData {
       double distance = (double)-1.0F;
 
       for(int i = 0; i < this.nodeX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
-         int ageDistance = this.convertDayToAgeNode(currentDay, (Integer)this.nodeA.get(i));
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         int ageDistance = this.convertDayToAgeNode((Integer)this.nodeA.get(i));
          if (spread) {
             ageDistance = this.getDistanceSpreadByAge(ageDistance, true);
          } else {
@@ -358,13 +811,40 @@ public class SRPWorldData extends WorldSavedData {
       return heart;
    }
 
+   public int nearestHeartType(BlockPos pos, boolean spread, int currentDay) {
+      int type = -1;
+      double distance = (double)-1.0F;
+
+      for(int i = 0; i < this.nodeX.size(); ++i) {
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         int ageDistance = this.convertDayToAgeNode((Integer)this.nodeA.get(i));
+         if (spread) {
+            ageDistance = this.getDistanceSpreadByAge(ageDistance, true);
+         } else {
+            ageDistance = this.getDistanceEffectByAge(ageDistance, true);
+         }
+
+         if (distanceSQ <= (double)ageDistance) {
+            if (distance == (double)-1.0F) {
+               type = (Byte)this.nodeT.get(i);
+               distance = distanceSQ;
+            } else if (distance <= distanceSQ) {
+               type = (Byte)this.nodeT.get(i);
+               distance = distanceSQ;
+            }
+         }
+      }
+
+      return type;
+   }
+
    public BlockPos nearestHeartAgePosition(BlockPos pos, int currentDay) {
       BlockPos heart = null;
       double distance = (double)-1.0F;
 
       for(int i = 0; i < this.nodeX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
-         int ageDistance = this.convertDayToAgeNode(currentDay, (Integer)this.nodeA.get(i));
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         int ageDistance = this.convertDayToAgeNode((Integer)this.nodeA.get(i));
          ageDistance = this.getDistanceEffectByAge(ageDistance, true);
          if (distanceSQ <= (double)ageDistance) {
             if (distance == (double)-1.0F) {
@@ -380,7 +860,7 @@ public class SRPWorldData extends WorldSavedData {
       return heart;
    }
 
-   private int convertDayToAgeNode(int currentDay, int nodeBirthday) {
+   private int convertDayToAgeNode(int nodeBirthday) {
       if (nodeBirthday >= SRPConfigWorld.timeNeedeToNodeThree) {
          return 3;
       } else {
@@ -439,14 +919,17 @@ public class SRPWorldData extends WorldSavedData {
    }
 
    public void checkHeartExistance(World worldIn) {
-      for(int i = 0; i < this.nodeX.size(); ++i) {
+      for(int i = this.nodeX.size() - 1; i >= 0; --i) {
          BlockPos pos = new BlockPos((Integer)this.nodeX.get(i), (Integer)this.nodeY.get(i), (Integer)this.nodeZ.get(i));
          if (worldIn.func_175697_a(pos, 3)) {
-            if (worldIn.func_180495_p(pos).func_177230_c() != SRPBlocks.BiomeHeart) {
-               this.removeNode((Integer)this.nodeX.get(i), (Integer)this.nodeY.get(i), (Integer)this.nodeZ.get(i));
-            } else {
-               int in = (Integer)this.nodeA.get(i) + 1;
-               this.nodeA.set(i, in);
+            IBlockState state = worldIn.func_180495_p(pos);
+            if (state.func_177230_c() != SRPBlocks.BiomeHeart || !state.func_177227_a().contains(BlockBiomeCore.ACTIVE) || (Integer)state.func_177229_b(BlockBiomeCore.ACTIVE) <= 0) {
+               this.nodeX.remove(i);
+               this.nodeY.remove(i);
+               this.nodeZ.remove(i);
+               this.nodeA.remove(i);
+               this.nodeT.remove(i);
+               this.func_76185_a();
             }
          }
       }
@@ -456,7 +939,7 @@ public class SRPWorldData extends WorldSavedData {
    public int getHeartPocition(BlockPos pos, int currentDay) {
       for(int i = 0; i < this.nodeX.size(); ++i) {
          if ((Integer)this.nodeX.get(i) == pos.func_177958_n() && (Integer)this.nodeY.get(i) == pos.func_177956_o() && (Integer)this.nodeZ.get(i) == pos.func_177952_p()) {
-            return this.convertDayToAgeNode(currentDay, (Integer)this.nodeA.get(i));
+            return this.convertDayToAgeNode((Integer)this.nodeA.get(i));
          }
       }
 
@@ -467,7 +950,7 @@ public class SRPWorldData extends WorldSavedData {
       int points = 0;
 
       for(int i = 0; i < this.nodeX.size(); ++i) {
-         int age = this.convertDayToAgeNode(currentDay, (Integer)this.nodeA.get(i));
+         int age = this.convertDayToAgeNode((Integer)this.nodeA.get(i));
          points += age;
       }
 
@@ -529,7 +1012,7 @@ public class SRPWorldData extends WorldSavedData {
       int distance = SRPConfigWorld.minimumDistanceBetweenColonies * SRPConfigWorld.minimumDistanceBetweenColonies;
 
       for(int i = 0; i < this.colonyX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.colonyX.get(i), (double)(Integer)this.colonyY.get(i), (double)(Integer)this.colonyZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.colonyX.get(i), (double)(Integer)this.colonyY.get(i), (double)(Integer)this.colonyZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
          if (distanceSQ <= (double)distance) {
             return false;
          }
@@ -558,7 +1041,7 @@ public class SRPWorldData extends WorldSavedData {
       double distance = (double)-1.0F;
 
       for(int i = 0; i < this.colonyX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.colonyX.get(i), (double)(Integer)this.colonyY.get(i), (double)(Integer)this.colonyZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.colonyX.get(i), (double)(Integer)this.colonyY.get(i), (double)(Integer)this.colonyZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
          int ageDistance = this.convertDayToPointsColony((Integer)this.colonyA.get(i));
          ageDistance = this.getColonyDistanceSpreadByPoints(ageDistance, true, effect);
          if (distanceSQ <= (double)ageDistance) {
@@ -617,7 +1100,7 @@ public class SRPWorldData extends WorldSavedData {
       ++distance;
 
       for(int i = 0; i < this.nodeX.size(); ++i) {
-         double distanceSQ = this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
+         double distanceSQ = (double)this.getDistanceSQ((double)(Integer)this.nodeX.get(i), (double)(Integer)this.nodeY.get(i), (double)(Integer)this.nodeZ.get(i), (double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p());
          if (distanceSQ < distance * distance) {
             return new BlockPos((Integer)this.nodeX.get(i), (Integer)this.nodeY.get(i), (Integer)this.nodeZ.get(i));
          }
@@ -638,14 +1121,16 @@ public class SRPWorldData extends WorldSavedData {
    }
 
    public void checkColonyExistance(World worldIn) {
-      for(int i = 0; i < this.colonyX.size(); ++i) {
+      for(int i = this.colonyX.size() - 1; i >= 0; --i) {
          BlockPos pos = new BlockPos((Integer)this.colonyX.get(i), (Integer)this.colonyY.get(i), (Integer)this.colonyZ.get(i));
          if (worldIn.func_175697_a(pos, 3)) {
-            if (worldIn.func_180495_p(pos).func_177230_c() != SRPBlocks.ColonyHeart) {
-               this.removeColony((Integer)this.colonyX.get(i), (Integer)this.colonyY.get(i), (Integer)this.colonyZ.get(i));
-            } else {
-               int in = (Integer)this.colonyA.get(i) + 1;
-               this.colonyA.set(i, in);
+            IBlockState state = worldIn.func_180495_p(pos);
+            if (state.func_177230_c() != SRPBlocks.ColonyHeart && state.func_177230_c() != SRPBlocks.ColonyOutpost || !state.func_177227_a().contains(BlockColonyCore.ACTIVE) || (Integer)state.func_177229_b(BlockColonyCore.ACTIVE) <= 0) {
+               this.colonyX.remove(i);
+               this.colonyY.remove(i);
+               this.colonyZ.remove(i);
+               this.colonyA.remove(i);
+               this.func_76185_a();
             }
          }
       }
@@ -713,5 +1198,24 @@ public class SRPWorldData extends WorldSavedData {
 
    public ArrayList<Integer> getAdaptationI() {
       return this.resistanceI;
+   }
+
+   public void updateDays(World world) {
+      SRPSaveData data = SRPSaveData.get(world, 2120);
+      int count = data.getUpdateNumber(world.field_73011_w.getDimension());
+      if (count != 0) {
+         for(int i = 0; i < this.nodeA.size(); ++i) {
+            int atm = (Integer)this.nodeA.get(i) + count;
+            this.nodeA.set(i, atm);
+         }
+
+         for(int i = 0; i < this.colonyA.size(); ++i) {
+            int atm = (Integer)this.colonyA.get(i) + count;
+            this.colonyA.set(i, atm);
+         }
+
+         this.func_76185_a();
+         this.updateOriginValues(world, count, data);
+      }
    }
 }

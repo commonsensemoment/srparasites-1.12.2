@@ -4,11 +4,14 @@ import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIBlockInfest;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINexusGrow;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIVenkrolSummon;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchitect;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPBeckon;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import java.util.Arrays;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
@@ -18,7 +21,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-public class EntityVenkrol extends EntityPStationaryArchitect {
+public class EntityVenkrol extends EntityPBeckon {
    public EntityAIVenkrolSummon summonV;
 
    public EntityVenkrol(World worldIn) {
@@ -35,10 +38,7 @@ public class EntityVenkrol extends EntityPStationaryArchitect {
          this.field_70714_bg.func_75776_a(3, new EntityAIBlockInfest(this, 1));
       }
 
-      for(int i = 0; i < this.mobID.length; ++i) {
-         this.mobID[i] = -777;
-      }
-
+      Arrays.fill(this.mobID, -777);
       this.setBODY(1.0F);
       this.field_70714_bg.func_75776_a(2, this.summonV);
       this.damageCap = SRPConfig.nexussiCap;
@@ -122,5 +122,10 @@ public class EntityVenkrol extends EntityPStationaryArchitect {
 
    public float getBombDamage() {
       return (float)SRPAttributes.VENKROL_ATTACK_DAMAGE;
+   }
+
+   protected boolean onDeathDislo(DamageSource cause) {
+      ParasiteEventWorld.setDisloWorldPhase(this.field_70170_p, SRPAttributes.EVENTPARANEXUSID, SRPConfigSystems.chanceEventParaNexusID, 0, (BlockPos)null);
+      return super.onDeathDislo(cause);
    }
 }

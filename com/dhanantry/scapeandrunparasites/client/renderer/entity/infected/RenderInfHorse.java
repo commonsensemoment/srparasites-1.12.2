@@ -1,14 +1,14 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfHorse;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfHorse;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderInfHorse extends RenderLiving<EntityInfHorse> {
+public class RenderInfHorse extends RenderSRP<EntityInfHorse> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/infhorse.png");
 
    public RenderInfHorse(RenderManager manager) {

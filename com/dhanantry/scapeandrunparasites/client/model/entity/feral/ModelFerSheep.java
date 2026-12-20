@@ -510,9 +510,21 @@ public class ModelFerSheep extends ModelSRP {
             this.moveY(this.mainbody, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
             this.mainbody.field_78795_f = 0.0F;
          }
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 2.0F;
+            float GD = 2.0F;
+            this.swingX(this.jointFLL, 0.3F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingX(this.jointFRL, 0.3F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingX(this.jointBLL, 0.3F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingX(this.jointBRL, 0.3F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.mainbody.field_78795_f = 0.0F;
+         }
 
-         float GS = MathHelper.func_76134_b(ageInTicks * 0.0998F) * 0.0215F;
-      } else if (i != 1 && i == 2) {
+         float f22 = MathHelper.func_76134_b(ageInTicks * 0.5F) * 0.2F;
+         this.jointM.field_78795_f = f22;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 1.3F;
             float GD = 0.25F;
@@ -526,7 +538,6 @@ public class ModelFerSheep extends ModelSRP {
 
          float f22 = MathHelper.func_76134_b(ageInTicks * 0.5F) * 0.2F;
          this.jointM.field_78795_f = f22;
-         float f3 = MathHelper.func_76134_b(ageInTicks * 0.0998F) * 0.0215F;
       }
 
       float f4 = MathHelper.func_76134_b(ageInTicks * 0.18F) * 0.2065F;

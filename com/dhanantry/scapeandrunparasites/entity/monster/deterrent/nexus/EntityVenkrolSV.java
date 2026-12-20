@@ -1,34 +1,41 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.deterrent.nexus;
 
-import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIBlockInfest;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchitect;
+import com.dhanantry.scapeandrunparasites.entity.EntityBodyModel;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPBeckon;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
+import net.minecraft.world.BossInfoServer;
 import net.minecraft.world.World;
+import net.minecraft.world.BossInfo.Color;
+import net.minecraft.world.BossInfo.Overlay;
 
-public class EntityVenkrolSV extends EntityPStationaryArchitect {
-   private EntityAIBlockInfest infestation = new EntityAIBlockInfest(this, 2);
+public class EntityVenkrolSV extends EntityPBeckon {
+   private EntityBodyModel head;
+   private EntityBodyModel base;
+   private int ticksss;
+   private final BossInfoServer bossInfo;
 
    public EntityVenkrolSV(World worldIn) {
       super(worldIn);
-      this.func_70105_a(1.0F, 8.8F);
+      this.bossInfo = (BossInfoServer)(new BossInfoServer(this.func_145748_c_(), Color.RED, Overlay.PROGRESS)).func_186741_a(false);
+      this.func_70105_a(1.0F, 10.8F);
       this.field_70158_ak = true;
-      this.totalP = SRPConfigMobs.venkrolTotalActiveMobs;
-      this.mobID = new int[this.totalP + SRPConfigMobs.venkrollimit];
-      this.mobPT = new int[this.totalP + SRPConfigMobs.venkrollimit];
-      this.stage = 3;
-      this.field_70728_aV = SRPAttributes.XP_ADAPTED * 2;
-      if (SRPAttributes.rsBlockI) {
-         this.field_70714_bg.func_75776_a(3, this.infestation);
-      }
-
-      for(int i = 0; i < this.mobID.length; ++i) {
-         this.mobID[i] = -777;
-      }
-
-      this.setBODY(1.0F);
+      this.field_70728_aV = SRPAttributes.XP_ADAPTED * 4;
+      this.buried = 0.1;
+      this.setParasiteStatus(3);
+      this.damageCap = SRPConfig.nexussivCap;
+      this.pointCap = SRPConfig.nexussivPointCap;
+      this.pointReduction = SRPConfig.nexussivPointRed;
+      this.chanceLearn = SRPConfig.nexussivChanceLe;
+      this.chanceLearnFire = SRPConfig.nexussivChanceLeFire;
+      this.DamageTypeCap = SRPConfig.nexussivPointDamCap;
+      this.head = new EntityBodyModel(this, 2.2F, 3.7F, 1.0F, 0.0F, 13.3F, -1, 1, false, 0.2F);
+      this.head.setSkin(3);
+      this.base = new EntityBodyModel(this, 3.2F, 1.2F, 1.0F, 0.0F, 0.0F, -1, 2, false, 0.2F);
+      this.base.setSkin(2);
+      this.valueEvDeath = SRPConfig.nexussivLoosingEPValue;
    }
 
    public int getParasiteIDRegister() {
@@ -51,30 +58,24 @@ public class EntityVenkrolSV extends EntityPStationaryArchitect {
 
    public void func_70636_d() {
       super.func_70636_d();
-      this.freeDead();
-      if (this.getParasiteStatus() == 0) {
-         this.setBODY(0.04F);
-      } else {
-         this.setBODY(-0.04F);
-      }
-
+      this.head.func_70071_h_();
+      this.base.func_70071_h_();
    }
 
    public float func_70047_e() {
       return 8.5F;
    }
 
-   public void setBODY(float in) {
-      in += this.getBODY();
-      if (in > 0.5F) {
-         in = 0.5F;
+   public void func_70106_y() {
+      if (this.head != null) {
+         this.field_70170_p.func_72973_f(this.head);
       }
 
-      if (in < 0.0F) {
-         in = 0.0F;
+      if (this.base != null) {
+         this.field_70170_p.func_72973_f(this.base);
       }
 
-      this.body = in;
+      super.func_70106_y();
    }
 
    public float getBombDamage() {

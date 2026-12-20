@@ -4,6 +4,8 @@ import com.dhanantry.scapeandrunparasites.block.IMetaName;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEndGateway;
 import net.minecraft.block.BlockEndPortalFrame;
@@ -52,6 +54,9 @@ public class EntityWaveShock extends EntityParasiteBase {
 
    protected void func_184651_r() {
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMelee(this, (double)1.0F, false));
+   }
+
+   public void applyBonuses(SRPSaveData saveData, World world) {
    }
 
    protected void func_110147_ax() {
@@ -132,7 +137,7 @@ public class EntityWaveShock extends EntityParasiteBase {
       this.func_70106_y();
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       return false;
    }
 
@@ -140,7 +145,7 @@ public class EntityWaveShock extends EntityParasiteBase {
       return false;
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (this.caster == null) {
          return false;
       } else {
@@ -201,7 +206,7 @@ public class EntityWaveShock extends EntityParasiteBase {
                      IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
                      Block block = iblockstate.func_177230_c();
                      float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
-                     if (bHard <= this.blockH && bHard > 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != SRPBlocks.dodN && !(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && iblockstate.func_185904_a() != Material.field_151567_E) {
+                     if (bHard <= this.blockH && bHard >= 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != SRPBlocks.dodN && !(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && iblockstate.func_185904_a() != Material.field_151567_E) {
                         String name = block.getRegistryName().toString();
                         if (!this.blockException(name) && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this, blockpos, iblockstate)) {
                            if (!SRPConfig.cystActive) {

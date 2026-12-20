@@ -629,40 +629,46 @@ public class ModelAta extends ModelSRP {
          this.hair_jointR4.field_78795_f = nf2;
          this.hair_jointR5.field_78795_f = nf2;
          this.hair_jointR6.field_78795_f = nf2;
-      } else if (i != 1 && i != 2) {
-         if (i == 10) {
-            float f2 = MathHelper.func_76134_b(ageInTicks * 0.9F) * 0.04F;
-            this.jointFLLY.field_78808_h = -0.3F + f2;
-            this.jointFRLY.field_78808_h = -0.3F + f2;
-            this.jointFLL1.field_78808_h = -0.1F + f2 * 0.5F;
-            this.jointFRL1.field_78808_h = -0.1F + f2 * 0.5F;
-            this.jointMLLY.field_78808_h = f2 * -1.2F;
-            this.jointMRLY.field_78808_h = f2 * -1.2F;
-            this.jointBLLY.field_78808_h = f2 * 1.2F;
-            this.jointBRLY.field_78808_h = f2 * 1.2F;
-            this.mainbody.field_78795_f = -0.9F;
-            f2 = 0.3F + MathHelper.func_76134_b(ageInTicks * 0.8F) * 0.08F;
-            float nf2 = 0.6F + -1.0F * f2;
-            this.hair_jointM1.field_78795_f = f2;
-            this.hair_jointM2.field_78795_f = f2;
-            this.hair_jointM3.field_78795_f = f2;
-            this.hair_jointM4.field_78795_f = f2;
-            this.hair_jointM5.field_78795_f = f2;
-            this.hair_jointM6.field_78795_f = f2;
-            this.hair_jointL1.field_78795_f = nf2;
-            this.hair_jointL2.field_78795_f = nf2;
-            this.hair_jointL3.field_78795_f = nf2;
-            this.hair_jointL4.field_78795_f = nf2;
-            this.hair_jointL5.field_78795_f = nf2;
-            this.hair_jointL6.field_78795_f = nf2;
-            this.hair_jointR1.field_78795_f = nf2;
-            this.hair_jointR2.field_78795_f = nf2;
-            this.hair_jointR3.field_78795_f = nf2;
-            this.hair_jointR4.field_78795_f = nf2;
-            this.hair_jointR5.field_78795_f = nf2;
-            this.hair_jointR6.field_78795_f = nf2;
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 2.7F;
+            float GD = 0.4F;
+            this.swingY(this.jointFLLX, 0.2F * GS, 1.5F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointFLLY, 0.2F * GS, 1.0F * GD, 1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointFRLX, 0.2F * GS, 1.5F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointFRLY, 0.2F * GS, 1.0F * GD, -1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointMLLX, 0.2F * GS, 1.5F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointMLLY, 0.2F * GS, 1.0F * GD, -1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointMRLX, 0.2F * GS, 1.5F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointMRLY, 0.2F * GS, 1.0F * GD, 1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointBLLX, 0.2F * GS, 1.5F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointBLLY, 0.2F * GS, 1.0F * GD, 1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointBRLX, 0.2F * GS, 1.5F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointBRLY, 0.2F * GS, 1.0F * GD, -1, 1.0F, 0.0F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.4F * GS, 1, limbSwing, limbSwingAmount, 0.02F);
          }
-      } else {
+
+         float f2 = 0.3F + MathHelper.func_76134_b(ageInTicks * 0.8F) * 0.08F;
+         float nf2 = 0.6F + -1.0F * f2;
+         this.hair_jointM1.field_78795_f = f2;
+         this.hair_jointM2.field_78795_f = f2;
+         this.hair_jointM3.field_78795_f = f2;
+         this.hair_jointM4.field_78795_f = f2;
+         this.hair_jointM5.field_78795_f = f2;
+         this.hair_jointM6.field_78795_f = f2;
+         this.hair_jointL1.field_78795_f = nf2;
+         this.hair_jointL2.field_78795_f = nf2;
+         this.hair_jointL3.field_78795_f = nf2;
+         this.hair_jointL4.field_78795_f = nf2;
+         this.hair_jointL5.field_78795_f = nf2;
+         this.hair_jointL6.field_78795_f = nf2;
+         this.hair_jointR1.field_78795_f = nf2;
+         this.hair_jointR2.field_78795_f = nf2;
+         this.hair_jointR3.field_78795_f = nf2;
+         this.hair_jointR4.field_78795_f = nf2;
+         this.hair_jointR5.field_78795_f = nf2;
+         this.hair_jointR6.field_78795_f = nf2;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 1.2F;
             float GD = 0.5F;
@@ -682,6 +688,37 @@ public class ModelAta extends ModelSRP {
          }
 
          float f2 = 0.3F + MathHelper.func_76134_b(ageInTicks * 0.8F) * 0.08F;
+         float nf2 = 0.6F + -1.0F * f2;
+         this.hair_jointM1.field_78795_f = f2;
+         this.hair_jointM2.field_78795_f = f2;
+         this.hair_jointM3.field_78795_f = f2;
+         this.hair_jointM4.field_78795_f = f2;
+         this.hair_jointM5.field_78795_f = f2;
+         this.hair_jointM6.field_78795_f = f2;
+         this.hair_jointL1.field_78795_f = nf2;
+         this.hair_jointL2.field_78795_f = nf2;
+         this.hair_jointL3.field_78795_f = nf2;
+         this.hair_jointL4.field_78795_f = nf2;
+         this.hair_jointL5.field_78795_f = nf2;
+         this.hair_jointL6.field_78795_f = nf2;
+         this.hair_jointR1.field_78795_f = nf2;
+         this.hair_jointR2.field_78795_f = nf2;
+         this.hair_jointR3.field_78795_f = nf2;
+         this.hair_jointR4.field_78795_f = nf2;
+         this.hair_jointR5.field_78795_f = nf2;
+         this.hair_jointR6.field_78795_f = nf2;
+      } else if (i == 10) {
+         float f2 = MathHelper.func_76134_b(ageInTicks * 0.9F) * 0.04F;
+         this.jointFLLY.field_78808_h = -0.3F + f2;
+         this.jointFRLY.field_78808_h = -0.3F + f2;
+         this.jointFLL1.field_78808_h = -0.1F + f2 * 0.5F;
+         this.jointFRL1.field_78808_h = -0.1F + f2 * 0.5F;
+         this.jointMLLY.field_78808_h = f2 * -1.2F;
+         this.jointMRLY.field_78808_h = f2 * -1.2F;
+         this.jointBLLY.field_78808_h = f2 * 1.2F;
+         this.jointBRLY.field_78808_h = f2 * 1.2F;
+         this.mainbody.field_78795_f = -0.9F;
+         f2 = 0.3F + MathHelper.func_76134_b(ageInTicks * 0.8F) * 0.08F;
          float nf2 = 0.6F + -1.0F * f2;
          this.hair_jointM1.field_78795_f = f2;
          this.hair_jointM2.field_78795_f = f2;

@@ -1073,7 +1073,35 @@ public class ModelFerEnderman extends ModelSRP {
             this.jointRA1.field_78795_f = -1.0F * f2;
             this.jointRA2.field_78795_f = -1.0F * f3;
          }
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 1.0F;
+            float GD = 0.4F;
+            this.swingX(this.jointRL0, 0.4F * GS, 1.1F * GD, 1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL1, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL2, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL0, 0.4F * GS, 1.1F * GD, -1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL1, 0.4F * GS, 1.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL2, 0.4F * GS, 1.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA0, 0.4F * GS, 0.9F * GD, -1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA1, 0.4F * GS, 1.1F * GD, -1, 1.0F, 1.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA2, 0.4F * GS, 1.1F * GD, -1, 1.0F, -1.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA0, 0.4F * GS, 0.9F * GD, 1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA1, 0.4F * GS, 1.1F * GD, 1, 1.0F, 1.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA2, 0.4F * GS, 1.1F * GD, 1, 1.0F, -1.1F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.8F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+         } else {
+            float f1 = MathHelper.func_76134_b(ageInTicks * 0.199F) * 0.15F + -0.05F;
+            float f2 = MathHelper.func_76134_b(ageInTicks * 0.17599F) * 0.12F + -0.1F;
+            float f3 = MathHelper.func_76134_b(ageInTicks * 0.1899F) * 0.1912F + -0.1F;
+            this.jointLA0.field_78795_f = f1 + 0.5F;
+            this.jointLA1.field_78795_f = f2;
+            this.jointLA2.field_78795_f = f3;
+            this.jointRA0.field_78795_f = -1.0F * f1;
+            this.jointRA1.field_78795_f = -1.0F * f2;
+            this.jointRA2.field_78795_f = -1.0F * f3;
+         }
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 2.75F;
             float GD = 0.3F;

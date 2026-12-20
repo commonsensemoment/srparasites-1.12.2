@@ -133,15 +133,15 @@ public class TileEntityCanister extends TileEntityLockableLoot implements ITicka
                      if (stack.func_96631_a(5, this.field_145850_b.field_73012_v, (EntityPlayerMP)null)) {
                         stack.func_190918_g(1);
                         if (SRPConfigSystems.useEvolution) {
-                           SRPSaveData data = SRPSaveData.get(this.field_145850_b);
-                           data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), SRPConfig.cystConsumePoint, true, this.field_145850_b, true);
+                           SRPSaveData data = SRPSaveData.get(this.field_145850_b, 45);
+                           data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), SRPConfig.cystConsumePoint, true, this.field_145850_b, true, 43);
                         }
                      }
                   } else {
                      stack.func_190918_g(1);
                      if (SRPConfigSystems.useEvolution) {
-                        SRPSaveData data = SRPSaveData.get(this.field_145850_b);
-                        data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), SRPConfig.cystConsumePoint, true, this.field_145850_b, true);
+                        SRPSaveData data = SRPSaveData.get(this.field_145850_b, 46);
+                        data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), SRPConfig.cystConsumePoint, true, this.field_145850_b, true, 44);
                      }
                   }
 

@@ -953,7 +953,88 @@ public class ModelInfEnderman extends ModelSRP {
          this.jointDRT2.field_78808_h = f2;
          this.jointDRT3.field_78796_g = f3;
          this.jointDRT4.field_78796_g = f4;
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 1.2F;
+            float GD = 0.4F;
+            this.swingX(this.jointRL0, 0.4F * GS, 1.1F * GD, 1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL1, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL2, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL0, 0.4F * GS, 1.1F * GD, -1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL1, 0.4F * GS, 1.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL2, 0.4F * GS, 1.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA0, 0.4F * GS, 0.9F * GD, -1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA1, 0.4F * GS, 1.1F * GD, -1, 1.0F, 1.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA2, 0.4F * GS, 1.1F * GD, -1, 1.0F, -1.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA0, 0.4F * GS, 0.9F * GD, 1, 2.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA1, 0.4F * GS, 1.1F * GD, 1, 1.0F, 1.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA2, 0.4F * GS, 1.1F * GD, 1, 1.0F, -1.1F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.8F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+         }
+
+         float s = 0.41F;
+         float f1 = MathHelper.func_76134_b(ageInTicks * 0.6F) * 0.4F;
+         float f2 = MathHelper.func_76134_b(ageInTicks * s) * 0.5F + -0.1F;
+         float f3 = MathHelper.func_76134_b(ageInTicks * s) * 0.5F + -0.1F;
+         this.jointHM.field_78795_f = 0.5F + f1;
+         this.jointLLD1.field_78795_f = f2;
+         this.jointLLD1.field_78796_g = f3;
+         this.jointLLD2.field_78795_f = f2;
+         this.jointLLD2.field_78808_h = f3;
+         this.jointLLD3.field_78795_f = f2;
+         this.jointLLD3.field_78808_h = f3;
+         this.jointLD1.field_78795_f = f2;
+         this.jointLD1.field_78796_g = f3;
+         this.jointLD2.field_78795_f = f2;
+         this.jointLD2.field_78808_h = f3;
+         this.jointLD3.field_78795_f = f2;
+         this.jointLD3.field_78808_h = f3;
+         this.jointMD1.field_78795_f = f2;
+         this.jointMD1.field_78796_g = f3;
+         this.jointMD2.field_78795_f = f2;
+         this.jointMD2.field_78808_h = f3;
+         this.jointMD3.field_78795_f = f2;
+         this.jointMD3.field_78808_h = f3;
+         f3 *= -1.0F;
+         this.jointRD1.field_78795_f = f2;
+         this.jointRD1.field_78796_g = f3;
+         this.jointRD2.field_78795_f = f2;
+         this.jointRD2.field_78808_h = f3;
+         this.jointRD3.field_78795_f = f2;
+         this.jointRD3.field_78808_h = f3;
+         this.jointRRD1.field_78795_f = f2;
+         this.jointRRD1.field_78796_g = f3;
+         this.jointRRD2.field_78795_f = f2;
+         this.jointRRD2.field_78808_h = f3;
+         this.jointRRD3.field_78795_f = f2;
+         this.jointRRD3.field_78808_h = f3;
+         f1 = MathHelper.func_76134_b(ageInTicks * 0.419599F) * 0.2F + -0.9F;
+         f2 = MathHelper.func_76134_b(ageInTicks * 0.459F) * 0.21F + -0.2F;
+         f3 = MathHelper.func_76134_b(ageInTicks * 0.419599F) * 0.212F + 0.5F;
+         float f4 = MathHelper.func_76134_b(ageInTicks * 0.419599F) * 0.1112F + -0.1F;
+         this.jointULT1.field_78795_f = f1;
+         this.jointULT2.field_78808_h = f2;
+         this.jointULT3.field_78796_g = f3;
+         this.jointULT4.field_78796_g = f4;
+         this.jointURT1.field_78795_f = f1;
+         this.jointURT2.field_78808_h = -1.0F * f2;
+         this.jointURT3.field_78796_g = f3;
+         this.jointURT4.field_78796_g = f4;
+         f2 = MathHelper.func_76134_b(ageInTicks * 0.239F) * 0.2F + 0.2F;
+         f3 = MathHelper.func_76134_b(ageInTicks * 0.19599F) * 0.312F + 0.1F;
+         this.jointDLT1.field_78795_f = f1;
+         this.jointDLT2.field_78808_h = -1.0F * f2;
+         this.jointDLT3.field_78796_g = f3;
+         this.jointDLT4.field_78796_g = f4;
+         this.jointDRT1.field_78795_f = f1;
+         this.jointDRT2.field_78808_h = f2;
+         this.jointDRT3.field_78796_g = f3;
+         this.jointDRT4.field_78796_g = f4;
+         f2 = MathHelper.func_76134_b(ageInTicks * 0.739F) * 0.1F + 0.2F;
+         f3 = MathHelper.func_76134_b(ageInTicks * 0.57599F) * 5.5F;
+         this.jointH.field_78795_f = -5.0F * f2;
+         this.jointH.field_78796_g = 0.1F * f3;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 2.8F;
             float GD = 0.3F;
@@ -971,10 +1052,10 @@ public class ModelInfEnderman extends ModelSRP {
             this.swingX(this.jointLA0, 0.4F * GS, 1.4F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
             this.swingX(this.jointLA1, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
             this.swingX(this.jointLA2, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
-            ModelRenderer var37 = this.jointLA0;
-            var37.field_78795_f *= ageInTicks * 0.001F;
-            var37 = this.jointRA0;
-            var37.field_78795_f *= ageInTicks * 0.0011F;
+            ModelRenderer var52 = this.jointLA0;
+            var52.field_78795_f *= ageInTicks * 0.001F;
+            var52 = this.jointRA0;
+            var52.field_78795_f *= ageInTicks * 0.0011F;
             this.moveY(this.mainbody, 0.8F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
          }
 
@@ -1042,27 +1123,27 @@ public class ModelInfEnderman extends ModelSRP {
          this.jointH.field_78796_g = 0.1F * f3;
       }
 
-      ModelRenderer var39 = this.mainbody;
-      var39.field_82908_p += 0.9F;
-      var39 = this.jointLA0;
-      var39.field_78795_f += -1.0F;
+      ModelRenderer var54 = this.mainbody;
+      var54.field_82908_p += 0.9F;
+      var54 = this.jointLA0;
+      var54.field_78795_f += -1.0F;
       this.jointLA1.field_78796_g = 4.0F;
-      var39 = this.jointLA2;
-      var39.field_78795_f += -2.4F;
-      var39 = this.jointRA0;
-      var39.field_78795_f += -1.0F;
+      var54 = this.jointLA2;
+      var54.field_78795_f += -2.4F;
+      var54 = this.jointRA0;
+      var54.field_78795_f += -1.0F;
       this.jointRA1.field_78796_g = -4.0F;
-      var39 = this.jointRA2;
-      var39.field_78795_f += -2.4F;
-      var39 = this.jointLL0;
-      var39.field_78795_f += -0.2F;
-      var39 = this.jointLL1;
-      var39.field_78795_f += 0.8F;
+      var54 = this.jointRA2;
+      var54.field_78795_f += -2.4F;
+      var54 = this.jointLL0;
+      var54.field_78795_f += -0.2F;
+      var54 = this.jointLL1;
+      var54.field_78795_f += 0.8F;
       ++this.jointLL2.field_78795_f;
-      var39 = this.jointRL0;
-      var39.field_78795_f += -0.2F;
-      var39 = this.jointRL1;
-      var39.field_78795_f += 0.8F;
+      var54 = this.jointRL0;
+      var54.field_78795_f += -0.2F;
+      var54 = this.jointRL1;
+      var54.field_78795_f += 0.8F;
       ++this.jointRL2.field_78795_f;
    }
 
@@ -1154,7 +1235,7 @@ public class ModelInfEnderman extends ModelSRP {
          this.jointDRT2.field_78808_h = f2;
          this.jointDRT3.field_78796_g = f3;
          this.jointDRT4.field_78796_g = f4;
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
          if (!parasite.getStillAni()) {
             float GS = 2.75F;
             float GD = 0.3F;
@@ -1176,6 +1257,103 @@ public class ModelInfEnderman extends ModelSRP {
             var10000.field_78795_f *= ageInTicks * 0.001F;
             var10000 = this.jointRA0;
             var10000.field_78795_f *= ageInTicks * 0.0011F;
+            this.moveY(this.mainbody, 0.8F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+         } else {
+            float f1 = MathHelper.func_76134_b(ageInTicks * 0.199F) * 0.15F + -0.05F;
+            float f2 = MathHelper.func_76134_b(ageInTicks * 0.17599F) * 0.12F + -0.1F;
+            float f3 = MathHelper.func_76134_b(ageInTicks * 0.1899F) * 0.1912F + -0.1F;
+            this.jointLA0.field_78795_f = f1 + -0.5F;
+            this.jointLA1.field_78795_f = f2;
+            this.jointLA2.field_78795_f = f3;
+            this.jointRA0.field_78795_f = -1.0F * f1 + -0.5F;
+            this.jointRA1.field_78795_f = -1.0F * f2;
+            this.jointRA2.field_78795_f = -1.0F * f3;
+         }
+
+         float s = 0.41F;
+         float f1 = MathHelper.func_76134_b(ageInTicks * 0.6F) * 0.4F;
+         float f2 = MathHelper.func_76134_b(ageInTicks * s) * 0.5F + -0.1F;
+         float f3 = MathHelper.func_76134_b(ageInTicks * s) * 0.5F + -0.1F;
+         this.jointHM.field_78795_f = 0.5F + f1;
+         this.jointLLD1.field_78795_f = f2;
+         this.jointLLD1.field_78796_g = f3;
+         this.jointLLD2.field_78795_f = f2;
+         this.jointLLD2.field_78808_h = f3;
+         this.jointLLD3.field_78795_f = f2;
+         this.jointLLD3.field_78808_h = f3;
+         this.jointLD1.field_78795_f = f2;
+         this.jointLD1.field_78796_g = f3;
+         this.jointLD2.field_78795_f = f2;
+         this.jointLD2.field_78808_h = f3;
+         this.jointLD3.field_78795_f = f2;
+         this.jointLD3.field_78808_h = f3;
+         this.jointMD1.field_78795_f = f2;
+         this.jointMD1.field_78796_g = f3;
+         this.jointMD2.field_78795_f = f2;
+         this.jointMD2.field_78808_h = f3;
+         this.jointMD3.field_78795_f = f2;
+         this.jointMD3.field_78808_h = f3;
+         f3 *= -1.0F;
+         this.jointRD1.field_78795_f = f2;
+         this.jointRD1.field_78796_g = f3;
+         this.jointRD2.field_78795_f = f2;
+         this.jointRD2.field_78808_h = f3;
+         this.jointRD3.field_78795_f = f2;
+         this.jointRD3.field_78808_h = f3;
+         this.jointRRD1.field_78795_f = f2;
+         this.jointRRD1.field_78796_g = f3;
+         this.jointRRD2.field_78795_f = f2;
+         this.jointRRD2.field_78808_h = f3;
+         this.jointRRD3.field_78795_f = f2;
+         this.jointRRD3.field_78808_h = f3;
+         f1 = MathHelper.func_76134_b(ageInTicks * 0.419599F) * 0.2F + -0.9F;
+         f2 = MathHelper.func_76134_b(ageInTicks * 0.459F) * 0.21F + -0.2F;
+         f3 = MathHelper.func_76134_b(ageInTicks * 0.419599F) * 0.212F + 0.5F;
+         float f4 = MathHelper.func_76134_b(ageInTicks * 0.419599F) * 0.1112F + -0.1F;
+         this.jointULT1.field_78795_f = f1;
+         this.jointULT2.field_78808_h = f2;
+         this.jointULT3.field_78796_g = f3;
+         this.jointULT4.field_78796_g = f4;
+         this.jointURT1.field_78795_f = f1;
+         this.jointURT2.field_78808_h = -1.0F * f2;
+         this.jointURT3.field_78796_g = f3;
+         this.jointURT4.field_78796_g = f4;
+         f2 = MathHelper.func_76134_b(ageInTicks * 0.239F) * 0.2F + 0.2F;
+         f3 = MathHelper.func_76134_b(ageInTicks * 0.19599F) * 0.312F + 0.1F;
+         this.jointDLT1.field_78795_f = f1;
+         this.jointDLT2.field_78808_h = -1.0F * f2;
+         this.jointDLT3.field_78796_g = f3;
+         this.jointDLT4.field_78796_g = f4;
+         this.jointDRT1.field_78795_f = f1;
+         this.jointDRT2.field_78808_h = f2;
+         this.jointDRT3.field_78796_g = f3;
+         this.jointDRT4.field_78796_g = f4;
+         f2 = MathHelper.func_76134_b(ageInTicks * 0.739F) * 0.1F + 0.2F;
+         f3 = MathHelper.func_76134_b(ageInTicks * 0.57599F) * 5.5F;
+         this.jointH.field_78795_f = -5.0F * f2;
+         this.jointH.field_78796_g = 0.1F * f3;
+      } else if (i == 2) {
+         if (!parasite.getStillAni()) {
+            float GS = 2.75F;
+            float GD = 0.3F;
+            this.swingX(this.jointRL0, 0.4F * GS, 1.0F * GD, 1, 0.6F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL1, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL2, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL0, 0.4F * GS, 1.0F * GD, -1, 0.6F, 0.0F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL1, 0.4F * GS, 1.5F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLL2, 0.4F * GS, 1.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.jointLL1.field_78796_g = -0.4F;
+            this.jointRL1.field_78796_g = 0.4F;
+            this.swingX(this.jointRA0, 0.4F * GS, 1.4F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA1, 0.4F * GS, 1.5F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRA2, 0.4F * GS, 1.1F * GD, -1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA0, 0.4F * GS, 1.4F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA1, 0.4F * GS, 1.5F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointLA2, 0.4F * GS, 1.1F * GD, 1, 1.0F, 0.1F, limbSwing, limbSwingAmount);
+            ModelRenderer var61 = this.jointLA0;
+            var61.field_78795_f *= ageInTicks * 0.001F;
+            var61 = this.jointRA0;
+            var61.field_78795_f *= ageInTicks * 0.0011F;
             this.moveY(this.mainbody, 0.8F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
          } else {
             float f1 = MathHelper.func_76134_b(ageInTicks * 0.199F) * 0.15F + -0.05F;

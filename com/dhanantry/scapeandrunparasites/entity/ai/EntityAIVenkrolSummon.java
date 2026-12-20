@@ -8,6 +8,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.nexus.EntityV
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -91,7 +92,7 @@ public class EntityAIVenkrolSummon extends EntityAIBase {
                parent.checkID();
                if (parent.getActualParasites() < parent.getTotalParasites() && this.limit < this.sLimit) {
                   if (this.sStage == 4) {
-                     if (ParasiteEventEntity.SummonM(this.parentEntity, SRPAttributes.VENKROLSIV_MOBTABLEG, 7, this.parentEntity.field_70165_t, this.parentEntity.field_70163_u, this.parentEntity.field_70161_v, this.parentEntity.func_70638_az(), false)) {
+                     if (ParasiteSummon.SummonM(this.parentEntity, SRPAttributes.VENKROLSIV_MOBTABLEG, 12, target.field_70165_t, target.field_70163_u, target.field_70161_v, target, false)) {
                         if (this.flag) {
                            this.setNerabyLocked(this.parentEntity.func_145782_y());
                         }
@@ -128,7 +129,7 @@ public class EntityAIVenkrolSummon extends EntityAIBase {
                   if (this.flag) {
                      if (this.extraM > (double)0.0F && this.attackTimer > this.sLimit * 20) {
                         if (this.sStage == 4) {
-                           if (ParasiteEventEntity.SummonM(this.parentEntity, SRPAttributes.VENKROLSIV_MOBTABLEG, 5, this.parentEntity.field_70165_t, this.parentEntity.field_70163_u, this.parentEntity.field_70161_v, this.parentEntity.func_70638_az(), false)) {
+                           if (ParasiteSummon.SummonM(this.parentEntity, SRPAttributes.VENKROLSIV_MOBTABLEG, 5, this.parentEntity.field_70165_t, this.parentEntity.field_70163_u, this.parentEntity.field_70161_v, this.parentEntity.func_70638_az(), false)) {
                               --this.extraM;
                            }
                         } else {

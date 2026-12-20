@@ -3,12 +3,11 @@ package com.dhanantry.scapeandrunparasites.block;
 import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
-import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.init.SRPSoundTypes;
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import java.util.Random;
+import javax.annotation.Nullable;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
@@ -19,7 +18,6 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
@@ -31,14 +29,31 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class BlockParasiteStain extends BlockBase implements IMetaName {
+public class BlockParasiteStain extends BlockParasiteSpreading implements IMetaName {
    public static final PropertyEnum<EnumType> VARIANT = PropertyEnum.func_177709_a("variant", EnumType.class);
 
-   public BlockParasiteStain(Material material, String name, float hardness, boolean creative, boolean tickRandom) {
-      super(material, name, hardness, creative, tickRandom);
+   public BlockParasiteStain(Material material, String name, float hardness, boolean creative, boolean infested) {
+      super(material, name, hardness, creative, infested);
       this.setHarvestLevel("shovel", 0);
-      this.func_149672_a(new SoundType(1.0F, 0.5F, SRPSounds.BLOCKINFEST_BREAK, SRPSounds.BLOCKINFEST_STEP, SRPSounds.BLOCKINFEST_PLACE, SRPSounds.BLOCKINFEST_HIT, SoundEvents.field_187876_fn));
+      this.func_149672_a(SRPSoundTypes.FLESH);
       this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(VARIANT, BlockParasiteStain.EnumType.DIRT));
+   }
+
+   public SoundType getSoundType(IBlockState state, World world, BlockPos pos, @Nullable Entity entity) {
+      switch ((EnumType)state.func_177229_b(VARIANT)) {
+         case DIRT:
+            return SoundType.field_185849_b;
+         case MUD:
+            return SoundType.field_185859_l;
+         case SPORE:
+            return SoundType.field_185850_c;
+         case FLESH:
+         case FEELER:
+         case RED:
+         case SACKFLESH:
+         default:
+            return SRPSoundTypes.FLESH;
+      }
    }
 
    public int func_180651_a(IBlockState state) {
@@ -72,23 +87,6 @@ public class BlockParasiteStain extends BlockBase implements IMetaName {
       return BlockParasiteStain.EnumType.values();
    }
 
-   public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-      if (worldIn.func_175697_a(pos, 3)) {
-         if (worldIn.func_180494_b(pos) instanceof BiomeParasite) {
-            ParasiteEventWorld.spreadBiomeBlockStain(worldIn, pos, rand);
-         } else {
-            int heart = ParasiteEventWorld.canBiomeStillExist(worldIn, pos, true);
-            if (heart > 0) {
-               ParasiteEventWorld.SpreadBiome(worldIn, pos, heart);
-            }
-         }
-
-      }
-   }
-
-   public void func_176199_a(World worldIn, BlockPos pos, Entity entityIn) {
-   }
-
    public ItemBlock getItemBlock() {
       return new ItemBlockVariant(this);
    }
@@ -110,7 +108,10 @@ public class BlockParasiteStain extends BlockBase implements IMetaName {
       DIRT,
       MUD,
       FLESH,
-      FEELER;
+      FEELER,
+      SPORE,
+      RED,
+      SACKFLESH;
 
       public String func_176610_l() {
          return this.name().toLowerCase();

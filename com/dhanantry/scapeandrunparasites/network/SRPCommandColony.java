@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommand;
 import net.minecraft.command.ICommandSender;
@@ -50,15 +51,16 @@ public class SRPCommandColony implements ICommand {
          }
 
          if (argString[0].equals("viewall")) {
+            ParasiteEventWorld.checkColonyStatus(world);
             SRPWorldData data = SRPWorldData.get(world);
             ArrayList<Integer> coloniessX = data.getColonies("x");
             ArrayList<Integer> coloniessY = data.getColonies("y");
             ArrayList<Integer> coloniessZ = data.getColonies("z");
             ArrayList<Integer> coloniessA = data.getColonies("a");
-            String out = "Current colonies in the world (x, y, z, points): ";
+            String out = "Current colonies in the world (x, y, z, points): \n";
 
             for(int i = 0; i < coloniessX.size(); ++i) {
-               out = out + "[" + coloniessX.get(i) + ", " + coloniessY.get(i) + ", " + coloniessZ.get(i) + ", " + coloniessA.get(i) + "] ";
+               out = out + "-> [" + coloniessX.get(i) + ", " + coloniessY.get(i) + ", " + coloniessZ.get(i) + ", " + coloniessA.get(i) + "] \n";
             }
 
             sender.func_145747_a(new TextComponentString(out));
@@ -76,10 +78,10 @@ public class SRPCommandColony implements ICommand {
             SRPWorldData data = SRPWorldData.get(world);
             ArrayList<Integer> a = data.getAdaptationI();
             ArrayList<String> b = data.getAdaptationS();
-            String out = "Current global adaptation (Damage type, points): ";
+            String out = "Current global adaptation (Damage type, points): \n ";
 
             for(int i = 0; i < a.size(); ++i) {
-               out = out + "[" + (String)b.get(i) + ", " + a.get(i) + "] ";
+               out = out + "-> [" + (String)b.get(i) + ", " + a.get(i) + "] \n";
             }
 
             sender.func_145747_a(new TextComponentString(out));
@@ -122,7 +124,7 @@ public class SRPCommandColony implements ICommand {
                   sender.func_145747_a(new TextComponentString("Colonies are not activated"));
                   break;
                case 4:
-                  sender.func_145747_a(new TextComponentString("Evolution Phase is not high enough to place a Colony"));
+                  sender.func_145747_a(new TextComponentString("Evolution Phase or UD level is not high enough to place a Colony"));
                   break;
                case 5:
                   sender.func_145747_a(new TextComponentString("Unable to find a place for the Colony "));
@@ -180,7 +182,7 @@ public class SRPCommandColony implements ICommand {
          atm.add("" + sender.func_180425_c().func_177952_p());
       }
 
-      return atm;
+      return args.length == 1 ? CommandBase.func_175762_a(args, atm) : atm;
    }
 
    public boolean func_82358_a(String[] args, int index) {

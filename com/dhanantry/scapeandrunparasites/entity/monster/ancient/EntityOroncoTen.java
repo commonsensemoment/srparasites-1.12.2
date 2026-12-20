@@ -2,9 +2,9 @@ package com.dhanantry.scapeandrunparasites.entity.monster.ancient;
 
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.util.math.AxisAlignedBB;
@@ -44,7 +44,7 @@ public class EntityOroncoTen extends EntityParasiteBase {
          ++this.ticksGround;
          if (this.ticksGround > 200 && !this.field_70170_p.field_72995_K) {
             if (this.ticksGround % 20 == 0 && this.nearbydangerous() && this.maxMobs < 10) {
-               if (ParasiteEventEntity.SummonM(this, new String[]{"srparasites:lodo;1;1"}, 2, this.func_70638_az())) {
+               if (ParasiteSummon.SummonM(this, new String[]{"srparasites:lodo;1;1"}, 2, 3, this.func_70638_az())) {
                   ++this.maxMobs;
                } else if (this.maxMobs >= 10) {
                   this.func_70106_y();

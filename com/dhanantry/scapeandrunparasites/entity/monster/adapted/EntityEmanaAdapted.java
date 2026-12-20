@@ -1,9 +1,11 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.adapted;
 
+import com.dhanantry.scapeandrunparasites.entity.EntityHitbox;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeNotGround;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackProjectile;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPAdapted;
@@ -19,7 +21,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
@@ -35,14 +36,15 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
-public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAttack, EntityCanShoot {
+public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAttack, EntityCanShoot, EntityCanFly {
+   private final EntityHitbox tendril_1;
+   private final EntityHitbox tendril_2;
    protected static final DataParameter<Byte> VEX_FLAGS;
    private int count;
 
@@ -58,6 +60,9 @@ public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAtt
       }
 
       this.adaptationCap = 0.95F;
+      this.tendril_1 = new EntityHitbox(this, 0.2F, 1.1F, 0.1F, 0.9F, 2.6F, 1.25F);
+      this.tendril_2 = new EntityHitbox(this, 3.0F, 1.1F, 0.1F, 0.9F, 2.6F, 1.25F);
+      this.hitboxes = new EntityHitbox[]{this.tendril_1, this.tendril_2};
    }
 
    public int getParasiteIDRegister() {
@@ -86,7 +91,7 @@ public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAtt
    public void func_70636_d() {
       super.func_70636_d();
       if (!this.field_70170_p.field_72995_K && this.srpTicks == 10) {
-         if (this.field_70122_E && !this.field_70170_p.field_72995_K) {
+         if (this.field_70122_E) {
             this.field_70765_h.func_75642_a(this.field_70165_t, this.field_70163_u + (double)5.0F, this.field_70161_v, (double)0.5F);
          }
 
@@ -162,10 +167,6 @@ public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAtt
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
    }
 
-   public static void registerFixesEmana(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityEmanaAdapted.class);
-   }
-
    private boolean getVexFlag(int mask) {
       int i = (Byte)this.field_70180_af.func_187225_a(VEX_FLAGS);
       return (i & mask) != 0;
@@ -193,7 +194,7 @@ public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAtt
    public EntityFireball getProj(double accelX, double accelY, double accelZ) {
       float pit = 1.0F;
       if (this.count == 3) {
-         pit = 2.0F;
+         pit = 1.5F;
       }
 
       this.func_184185_a(SRPSounds.EMANA_SHOOTING, 2.0F, pit);
@@ -212,8 +213,8 @@ public class EntityEmanaAdapted extends EntityPAdapted implements EntityCutomAtt
       ++this.count;
       if (this.count == 3) {
          this.field_70170_p.func_72960_a(this, (byte)100);
-         float v = (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.4F + 2.0F;
-         this.func_184185_a(this.func_184601_bQ(DamageSource.field_76377_j), 4.0F, v);
+         float v = this.field_70146_Z.nextFloat() * 0.4F + 1.0F;
+         this.func_184185_a(SRPSounds.ATTACKEMANA, 4.0F, v);
       } else {
          this.func_184185_a(SRPSounds.AEMANA_SHOOTINGPOST, 2.0F, 1.0F);
       }

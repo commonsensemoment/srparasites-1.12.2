@@ -1,8 +1,11 @@
 package com.dhanantry.scapeandrunparasites.entity.ai.misc;
 
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteNexusProtection1;
 import java.util.ArrayList;
 import java.util.Objects;
+import java.util.Random;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityList;
 import net.minecraft.nbt.NBTTagCompound;
@@ -23,6 +26,7 @@ public abstract class EntityPDispatcher extends EntityPStationaryArchitect {
 
    public void func_70636_d() {
       super.func_70636_d();
+      this.setScentHPMultiplier(0.5F);
    }
 
    public boolean storeLodo(EntityParasiteBase in, boolean upgrade) {
@@ -266,6 +270,14 @@ public abstract class EntityPDispatcher extends EntityPStationaryArchitect {
 
    public ArrayList<String> getMobList() {
       return this.mobNameId;
+   }
+
+   public void generateStructure() {
+      if (SRPConfig.nexusStructures) {
+         WorldGenParasiteNexusProtection1 p1 = new WorldGenParasiteNexusProtection1(false, 1);
+         p1.func_180709_b(this.field_70170_p, new Random(), this.func_180425_c().func_177977_b());
+      }
+
    }
 
    public void func_70014_b(NBTTagCompound compound) {

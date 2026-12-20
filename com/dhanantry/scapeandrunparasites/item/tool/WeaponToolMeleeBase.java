@@ -4,10 +4,10 @@ import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.google.common.collect.Multimap;
 import java.util.List;
 import java.util.UUID;
-import javax.annotation.Nullable;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -18,17 +18,13 @@ import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.EnumRarity;
-import net.minecraft.item.IItemPropertyGetter;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.relauncher.Side;
-import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class WeaponToolMeleeBase extends ItemSword implements IHaveReach {
    private float addReach;
@@ -49,12 +45,6 @@ public class WeaponToolMeleeBase extends ItemSword implements IHaveReach {
       this.attackDamage = attackD;
       this.calling = fear;
       this.idTool = id;
-      this.func_185043_a(new ResourceLocation("vinni"), new IItemPropertyGetter() {
-         @SideOnly(Side.CLIENT)
-         public float func_185085_a(ItemStack stack, @Nullable World worldIn, @Nullable EntityLivingBase entityIn) {
-            return SRPConfig.useVinniT ? 1.0F : 0.0F;
-         }
-      });
    }
 
    public float getReach() {
@@ -99,7 +89,7 @@ public class WeaponToolMeleeBase extends ItemSword implements IHaveReach {
    public void func_77663_a(ItemStack stack, World worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
       super.func_77663_a(stack, worldIn, entityIn, itemSlot, isSelected);
       if (!worldIn.field_72995_K) {
-         if (this.calling && SRPConfigSystems.useScent && worldIn.field_73012_v.nextInt(100) == 0 && entityIn.field_70173_aa % 40 == 0) {
+         if (this.calling && SRPConfigSystems.useScent && worldIn.field_73012_v.nextInt(100) == 0 && entityIn.field_70173_aa % 40 == 0 && SRPSaveData.get(worldIn, 222).getDeveLevel() >= SRPConfigSystems.deveScentUse) {
             ((EntityLivingBase)entityIn).func_70690_d(new PotionEffect(SRPPotions.PREY_E, 1200, 0, false, false));
          }
 

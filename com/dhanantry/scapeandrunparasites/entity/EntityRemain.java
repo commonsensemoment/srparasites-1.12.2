@@ -1,17 +1,25 @@
 package com.dhanantry.scapeandrunparasites.entity;
 
+import com.dhanantry.scapeandrunparasites.block.BlockGore;
 import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
-import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
+import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import java.util.List;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
@@ -35,15 +43,41 @@ public class EntityRemain extends Entity {
    public void func_70071_h_() {
       super.func_70071_h_();
       if (!this.field_70170_p.field_72995_K) {
-         if (this.field_70173_aa % 20 == 0 && (this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() != SRPBlocks.Gore || this.parasite == null)) {
-            this.func_70106_y();
+         if (this.field_70173_aa % 20 == 0) {
+            if (!(this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() instanceof BlockGore) || this.parasite == null) {
+               this.func_70106_y();
+            }
+
+            if (!this.getActive() && SRPConfigSystems.disloGiveBodies && SRPSaveData.get(this.field_70170_p, 50).getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 20) >= 1) {
+               this.setPlus(SRPConfigMobs.canraadaptedremainplus);
+               this.setHealth(SRPConfigMobs.canraadaptedremainhealth);
+            }
          }
 
          if (this.active) {
             this.count += this.plus;
             if (this.count > this.goal) {
+               List<Entity> serverList = this.field_70170_p.field_72996_f;
+               int count = 0;
+
+               for(int x = 0; x < serverList.size(); ++x) {
+                  if (serverList.get(x) instanceof EntityParasiteBase) {
+                     ++count;
+                  }
+
+                  if (count > SRPConfig.worldMobCap) {
+                     this.count = 0;
+                     return;
+                  }
+               }
+
                EntityParasiteBase out = (EntityParasiteBase)EntityList.func_188429_b(new ResourceLocation(this.parasite), this.field_70170_p);
                if (out == null) {
+                  return;
+               }
+
+               if (!out.field_70170_p.func_184144_a(out, out.func_174813_aQ()).isEmpty()) {
+                  out.func_70106_y();
                   return;
                }
 
@@ -51,6 +85,7 @@ public class EntityRemain extends Entity {
                out.func_180482_a(this.field_70170_p.func_175649_E(new BlockPos(out)), (IEntityLivingData)null);
                out.setSkin(this.skin);
                out.func_70606_j(out.func_110138_aP() * this.health);
+               this.field_70170_p.func_184133_a((EntityPlayer)null, this.func_180425_c(), SRPSounds.RESURRECT, SoundCategory.HOSTILE, 1.0F, 1.0F);
                this.field_70170_p.func_72838_d(out);
                out.particleStatus((byte)7);
                out.func_70690_d(new PotionEffect(SRPPotions.DEBAR_E, 400, 0, false, false));

@@ -8,7 +8,7 @@ import net.minecraft.util.ResourceLocation;
 
 public class RenderDod extends RenderMalleable<EntityDod> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/dod.png");
-   public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sdod.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/dispatcher1snowy.png");
 
    public RenderDod(RenderManager manager) {
       super(manager, new ModelDod(), 0.4F);
@@ -17,13 +17,9 @@ public class RenderDod extends RenderMalleable<EntityDod> {
    protected ResourceLocation getEntityTexture(EntityDod entity) {
       switch (entity.getSkin()) {
          case 120:
-            return STEXTURE;
+            return TEXTURE_FROZEN;
          default:
             return TEXTURES;
       }
-   }
-
-   protected void applyRotations(EntityDod entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {
-      super.func_77043_a(entityLiving, ageInTicks, rotationYaw, partialTicks);
    }
 }

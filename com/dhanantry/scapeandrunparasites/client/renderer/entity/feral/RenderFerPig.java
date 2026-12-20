@@ -1,14 +1,14 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.feral;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.feral.ModelFerPig;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerPig;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderFerPig extends RenderLiving<EntityFerPig> {
+public class RenderFerPig extends RenderSRP<EntityFerPig> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/ferpig.png");
 
    public RenderFerPig(RenderManager manager) {

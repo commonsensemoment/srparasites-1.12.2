@@ -9,13 +9,13 @@ public class EntityAIAttackMeleeStatusAOE extends EntityAIAttackMeleeStatus {
    private boolean ignoreM;
 
    public EntityAIAttackMeleeStatusAOE(EntityParasiteBase creature, double speedIn, boolean useLongMemory, double runningD, double attackD) {
-      super(creature, speedIn, useLongMemory, runningD, 10);
+      super(creature, speedIn, useLongMemory, runningD);
       this.attack = attackD * attackD;
       this.ignoreM = false;
    }
 
    public EntityAIAttackMeleeStatusAOE(EntityParasiteBase creature, double speedIn, boolean useLongMemory, double runningD, double attackD, boolean IM) {
-      super(creature, speedIn, useLongMemory, runningD, 10);
+      super(creature, speedIn, useLongMemory, runningD);
       this.attack = attackD * attackD;
       this.ignoreM = IM;
    }
@@ -28,7 +28,7 @@ public class EntityAIAttackMeleeStatusAOE extends EntityAIAttackMeleeStatus {
             }
 
             if (this.attackTick <= 0) {
-               this.attackTick = 20;
+               this.attackTick = this.attacker.getAttackSpeed();
                EntityCutomAttack thisA = (EntityCutomAttack)this.attacker;
                thisA.attackEntityAsMobAOE(target);
             }

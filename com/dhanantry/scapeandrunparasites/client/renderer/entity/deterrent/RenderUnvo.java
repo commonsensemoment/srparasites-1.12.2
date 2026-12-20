@@ -8,7 +8,7 @@ import net.minecraft.util.ResourceLocation;
 
 public class RenderUnvo extends RenderMalleable<EntityUnvo> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/unvo.png");
-   public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/sunvo.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/sentryfrozen.png");
 
    public RenderUnvo(RenderManager manager) {
       super(manager, new ModelUnvo(), 0.5F);
@@ -17,13 +17,9 @@ public class RenderUnvo extends RenderMalleable<EntityUnvo> {
    protected ResourceLocation getEntityTexture(EntityUnvo entity) {
       switch (entity.getSkin()) {
          case 120:
-            return STEXTURE;
+            return TEXTURE_FROZEN;
          default:
             return TEXTURES;
       }
-   }
-
-   protected void applyRotations(EntityUnvo entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {
-      super.func_77043_a(entityLiving, ageInTicks, rotationYaw, partialTicks);
    }
 }

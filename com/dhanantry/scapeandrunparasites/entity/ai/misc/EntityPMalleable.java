@@ -1,8 +1,9 @@
 package com.dhanantry.scapeandrunparasites.entity.ai.misc;
 
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
-import com.dhanantry.scapeandrunparasites.entity.EntityScaryOrb;
+import com.dhanantry.scapeandrunparasites.entity.EntityOrbScary;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIBlockLight;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxB;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
@@ -10,17 +11,17 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import java.util.ArrayList;
+import java.util.Objects;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.RandomPositionGenerator;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -32,6 +33,7 @@ import net.minecraft.util.CooldownTracker;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -40,7 +42,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.ForgeEventFactory;
 
 public abstract class EntityPMalleable extends EntityParasiteBase {
-   private static final DataParameter<Byte> HIT;
+   protected static final DataParameter<Byte> HIT;
    private ArrayList<String> resistanceS = new ArrayList();
    private ArrayList<Integer> resistanceI = new ArrayList();
    protected int newDamageCooldown = 0;
@@ -55,30 +57,68 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
    protected float regen = 0.0F;
    protected int regenEff = 1;
    protected int regenUse = 1;
-   private int lastTimeDama;
    private int stun;
    public boolean colonySpawned;
    protected int fuseOrb;
    protected int orbStartTimer;
    protected int orbItemCool;
-   private int orbVersionCooldown;
-   protected double foodRott = (double)0.0F;
-   protected int foodRootNumber = 1;
-   private int limitOrb;
+   protected int orbVersionCooldown;
+   protected float damageAmountReduced;
+   protected boolean geneAdaptation = true;
+   protected boolean geneBlocksearch = true;
+   protected boolean geneResidue = true;
+   protected boolean geneOrbbox = true;
+   protected int limitOrb;
    protected int borderOrb;
-   private boolean skillOrb;
+   protected boolean skillOrb;
 
    public EntityPMalleable(World worldIn) {
       super(worldIn);
+      this.foodRott = (double)0.0F;
+      this.foodRootNumber = 1;
       if (SRPConfig.canTargetBlock) {
          this.field_70714_bg.func_75776_a(7, new EntityAIBlockLight(this, 20, 5));
       }
 
+      this.setScentHPMultiplier(2.5F);
    }
 
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(HIT, (byte)0);
+   }
+
+   public boolean getGeneMod(int id) {
+      switch (id) {
+         case 6:
+            return this.geneAdaptation;
+         case 7:
+            return this.geneBlocksearch;
+         case 8:
+            return this.geneResidue;
+         case 9:
+            return this.geneOrbbox;
+         default:
+            return super.getGeneMod(id);
+      }
+   }
+
+   public void applyGene(boolean[] kool, float[] goon) {
+      if (SRPConfigSystems.generationUse) {
+         this.geneMindam = kool[0];
+         this.geneDamcap = kool[1];
+         this.geneLookwall = kool[2];
+         this.geneSprinting = kool[3];
+         this.geneWaterleap = kool[4];
+         this.geneSpecialmove = kool[5];
+         this.geneAdaptation = kool[6];
+         this.geneBlocksearch = kool[7];
+         this.geneResidue = kool[8];
+         this.geneOrbbox = kool[9];
+         this.genePoisonHealing = goon[0];
+         this.geneMobHealing = goon[1];
+         this.geneAttackSpeed = goon[2];
+      }
    }
 
    public void func_70636_d() {
@@ -91,6 +131,15 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
 
             if (this.orbVersionCooldown > 0) {
                --this.orbVersionCooldown;
+            }
+
+            if (!this.field_70128_L && this.func_110143_aJ() > 0.0F && !this.func_70027_ad() && this.regen > 0.0F && this.killcount > (double)1.0F && this.func_110143_aJ() < this.func_110138_aP()) {
+               this.func_70606_j(this.func_110143_aJ() + this.regen);
+               --this.regenUse;
+               if (this.regenUse <= 0) {
+                  --this.killcount;
+                  this.regenUse = this.regenEff;
+               }
             }
          }
 
@@ -106,70 +155,57 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
             --this.newDamageCooldown;
          }
 
-         if (this.lastTimeDama > 0) {
-            --this.lastTimeDama;
-         } else if (!this.field_70128_L && this.func_110143_aJ() > 0.0F && this.regen > 0.0F && this.killcount > (double)1.0F && this.func_110143_aJ() < this.func_110138_aP()) {
-            this.func_70606_j(this.func_110143_aJ() + this.regen);
-            --this.regenUse;
-            if (this.regenUse <= 0) {
-               --this.killcount;
-               this.regenUse = this.regenEff;
-            }
-         }
-
-         if (this.stun >= 0) {
-            --this.stun;
-            if (this.stun < 0 && this.getParasiteStatus() == 25) {
-               this.setParasiteStatus(0);
-            }
+         if (this.stun >= 0 && --this.stun < 0 && this.getParasiteStatus() == 25) {
+            this.setParasiteStatus(0);
          }
       }
 
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       if (this.field_70170_p.field_72995_K) {
          return false;
       } else {
          this.field_70180_af.func_187227_b(HIT, (byte)0);
-         if (SRPConfigSystems.useOneMind && source.func_76346_g() instanceof EntityLivingBase && ParasiteEventEntity.alertOthers(this, (EntityLivingBase)source.func_76346_g(), this.field_70170_p, 3)) {
-            this.func_70690_d(new PotionEffect(SRPPotions.SENS_E, 300, 3, false, false));
+         if (SRPConfigSystems.useOneMind && source.func_76346_g() instanceof EntityLivingBase && ParasiteEventEntity.alertOthers(this, (EntityLivingBase)source.func_76346_g(), this.field_70170_p, 7)) {
+            SRPPotions.applySense(this, 400, this.func_70068_e(source.func_76346_g()), SRPConfigSystems.oneMinRangeCap);
          }
 
-         if (source != DamageSource.field_76380_i && source != DamageSource.field_76368_d) {
+         if (source == DamageSource.field_76376_m && this.func_70644_a(MobEffects.field_76436_u) && amount == 1.0F) {
+            this.func_70691_i(this.genePoisonHealing);
+            return false;
+         } else if (source != DamageSource.field_76380_i && source != DamageSource.field_76368_d) {
             if ((source == DamageSource.field_76372_a || source == DamageSource.field_76370_b) && this.field_70146_Z.nextDouble() < this.chanceLearnFire) {
                this.onFireA = SRPConfig.fireTickWindow;
             }
 
-            float times = 0.0F;
-            if (source.func_76364_f() instanceof EntityLivingBase) {
-               if (source.func_76364_f() instanceof EntityPlayer) {
-                  times = (float)this.hasResistance(((EntityPlayer)source.func_76364_f()).func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b().getRegistryName().toString(), (byte)1);
+            Entity immediate = source.func_76364_f();
+            Entity trueSrc = source.func_76346_g();
+            float times;
+            if (immediate instanceof EntityLivingBase) {
+               if (immediate instanceof EntityPlayer) {
+                  ItemStack stack = ((EntityPlayer)immediate).func_184582_a(EntityEquipmentSlot.MAINHAND);
+                  times = !stack.func_190926_b() && stack.func_77973_b().getRegistryName() != null ? (float)this.hasResistance(stack.func_77973_b().getRegistryName().toString(), (byte)1) : (float)this.hasResistance(source.func_76355_l(), (byte)2);
                } else {
-                  String mobname = EntityList.func_191301_a(source.func_76364_f()).toString();
-                  if (mobname == null) {
-                     times = (float)this.hasResistance(source.func_76355_l(), (byte)2);
-                  } else {
-                     times = (float)this.hasResistance(mobname, (byte)0);
-                  }
+                  ResourceLocation key = EntityList.func_191301_a(immediate);
+                  times = key == null ? (float)this.hasResistance(source.func_76355_l(), (byte)2) : (float)this.hasResistance(key.toString(), (byte)0);
                }
-            } else if (source.func_76346_g() instanceof EntityLivingBase) {
-               if (source.func_76346_g() instanceof EntityPlayer) {
-                  times = (float)this.hasResistance(((EntityPlayer)source.func_76346_g()).func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b().getRegistryName().toString(), (byte)1);
+            } else if (trueSrc instanceof EntityLivingBase) {
+               if (trueSrc instanceof EntityPlayer) {
+                  ItemStack stack = ((EntityPlayer)trueSrc).func_184582_a(EntityEquipmentSlot.MAINHAND);
+                  times = !stack.func_190926_b() && stack.func_77973_b().getRegistryName() != null ? (float)this.hasResistance(stack.func_77973_b().getRegistryName().toString(), (byte)1) : (float)this.hasResistance(source.func_76355_l(), (byte)2);
                } else {
-                  String mobname = EntityList.func_191301_a(source.func_76346_g()).toString();
-                  if (mobname == null) {
-                     times = (float)this.hasResistance(source.func_76355_l(), (byte)2);
-                  } else {
-                     times = (float)this.hasResistance(mobname, (byte)0);
-                  }
+                  ResourceLocation key = EntityList.func_191301_a(trueSrc);
+                  times = key == null ? (float)this.hasResistance(source.func_76355_l(), (byte)2) : (float)this.hasResistance(key.toString(), (byte)0);
                }
             } else {
                times = (float)this.hasResistance(source.func_76355_l(), (byte)2);
             }
 
             float bonus = times * this.pointReduction * amount;
+            float amountTwo = amount;
             amount = Math.max(amount - bonus * this.adaptationCap, 0.0F);
+            this.damageAmountReduced = amountTwo - amount;
             if (bonus != 0.0F && amount != 0.0F) {
                this.particleStatus((byte)9);
                this.particleStatus((byte)9);
@@ -180,18 +216,23 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
                this.particleStatus((byte)9);
             }
 
-            this.outOfRange(source);
             boolean flag = super.func_70097_a(source, amount);
+            SoundEvent sound = SRPSounds.MOBSILENCE;
             if (flag) {
-               this.lastTimeDama = SRPConfig.regenTimer;
                switch (this.getHitStatus()) {
                   case 1:
-                     this.func_184185_a(SRPSounds.ADAPTATION_P, this.func_70599_aP(), (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.2F + 1.0F);
-                     return flag;
+                     sound = SRPSounds.ADAPTATION_P;
+                     break;
                   case 2:
-                     this.func_184185_a(SRPSounds.ADAPTATION_F, this.func_70599_aP(), (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.2F + 1.0F);
-                     return flag;
+                     sound = SRPSounds.ADAPTATION_F;
+                     break;
+                  case 3:
+                     sound = SRPSounds.CYST_EATING;
                }
+            }
+
+            if (sound.equals(SRPSounds.MOBSILENCE)) {
+               this.func_184185_a(sound, this.func_70599_aP(), (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.2F + 1.0F);
             }
 
             return flag;
@@ -202,79 +243,33 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
    }
 
    protected boolean func_184645_a(EntityPlayer player, EnumHand hand) {
-      if (this.field_70170_p.field_72995_K) {
-         return true;
-      } else {
+      if (hand == EnumHand.MAIN_HAND && !this.field_70170_p.field_72995_K) {
          Item wea = player.func_184582_a(EntityEquipmentSlot.MAINHAND).func_77973_b();
          if (wea != SRPItems.itembase) {
             return super.func_184645_a(player, hand);
          } else {
-            String out = "Current adaptation for " + EntityList.func_191301_a(this).toString() + " (Damage type, points): ";
+            StringBuilder out = new StringBuilder("Current adaptation for " + Objects.requireNonNull(EntityList.func_191301_a(this)) + " (Damage type, points): ");
 
             for(int i = 0; i < this.resistanceS.size(); ++i) {
-               out = out + "[" + (String)this.resistanceS.get(i) + ", " + this.resistanceI.get(i) + "] ";
+               out.append("[").append((String)this.resistanceS.get(i)).append(", ").append(this.resistanceI.get(i)).append("] ");
             }
 
-            player.func_145747_a(new TextComponentString(out));
+            player.func_145747_a(new TextComponentString(out.toString()));
             return true;
          }
-      }
-   }
-
-   public boolean func_70652_k(Entity entityIn) {
-      if (this.borderOrb > 0) {
-         return false;
       } else {
-         boolean flag = super.func_70652_k(entityIn);
-         if (flag) {
-            this.attackEntityAsMobFood(entityIn, true);
-         }
-
-         return flag;
+         return super.func_184645_a(player, hand);
       }
    }
 
-   public boolean attackEntityAsMobFood(Entity target, boolean hit) {
-      if (this.field_70146_Z.nextDouble() >= this.foodRott && hit) {
-         return false;
-      } else if (!(target instanceof EntityPlayer)) {
-         return false;
-      } else if (this.foodRootNumber <= 0) {
-         return false;
-      } else {
-         EntityPlayer player = (EntityPlayer)target;
-         if (player.field_71075_bZ.field_75098_d) {
-            return false;
-         } else {
-            for(int i = 0; i < player.field_71071_by.field_70462_a.size(); ++i) {
-               if (((ItemStack)player.field_71071_by.field_70462_a.get(i)).func_77973_b() instanceof ItemFood) {
-                  int amm = this.field_70146_Z.nextInt(this.foodRootNumber) + 1;
-                  ((ItemStack)player.field_71071_by.field_70462_a.get(i)).func_190918_g(amm);
-                  ItemStack stack = new ItemStack(SRPItems.infected_drop, amm);
-                  EntityItem entityitem = new EntityItem(this.field_70170_p, target.field_70165_t, target.field_70163_u, target.field_70161_v, stack);
-                  entityitem.func_174869_p();
-                  this.field_70170_p.func_72838_d(entityitem);
-                  return true;
-               }
-            }
-
-            if (player.func_184582_a(EntityEquipmentSlot.OFFHAND).func_77973_b() instanceof ItemFood) {
-               int amm = this.field_70146_Z.nextInt(this.foodRootNumber) + 1;
-               player.func_184582_a(EntityEquipmentSlot.OFFHAND).func_190918_g(amm);
-               ItemStack stack = new ItemStack(SRPItems.infected_drop, amm);
-               EntityItem entityitem = new EntityItem(this.field_70170_p, target.field_70165_t, target.field_70163_u, target.field_70161_v, stack);
-               entityitem.func_174869_p();
-               this.field_70170_p.func_72838_d(entityitem);
-               return true;
-            } else {
-               return false;
-            }
-         }
-      }
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
+      return this.borderOrb > 0 ? false : super.func_70652_k(entityIn);
    }
 
-   public int hasResistance(String damage, byte type) {
-      if (!this.func_70644_a(SRPPotions.RES_E) && !this.field_70729_aU) {
+   protected int hasResistance(String damage, byte type) {
+      if (!this.geneAdaptation) {
+         return 0;
+      } else if (!this.func_70644_a(SRPPotions.RES_E) && !this.field_70729_aU) {
          if (this.checkList(damage, type)) {
             return 0;
          } else if (this.DamageTypeCap <= 0) {
@@ -287,12 +282,7 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
             for(int i = 0; i < this.resistanceS.size(); ++i) {
                if (((String)this.resistanceS.get(i)).equals(damage)) {
                   int dama = (Integer)this.resistanceI.get(i);
-                  if (dama <= this.pointCap) {
-                     this.field_70180_af.func_187227_b(HIT, (byte)1);
-                  } else {
-                     this.field_70180_af.func_187227_b(HIT, (byte)2);
-                  }
-
+                  this.field_70180_af.func_187227_b(HIT, dama <= this.pointCap ? 1 : 2);
                   return Math.min(dama, this.pointCap);
                }
             }
@@ -307,10 +297,8 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
    private double getChanceLearn() {
       double bonus = (double)0.0F;
       if (SRPConfig.adaptationDimStrong.length > 0) {
-         String[] here = new String[2];
-
          for(int i = 0; i < SRPConfig.adaptationDimStrong.length; ++i) {
-            here = SRPConfigSystems.evolutionDimStart[i].split(";");
+            String[] here = SRPConfigSystems.evolutionDimStart[i].split(";");
             int dim = Integer.parseInt(here[0]);
             double b = Double.parseDouble(here[1]);
             if (dim == this.field_70170_p.field_73011_w.getDimension()) {
@@ -361,8 +349,8 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
       for(int i = 0; i < this.resistanceS.size(); ++i) {
          int iiii = (Integer)this.resistanceI.get(i) - value;
          if (iiii <= 0) {
-            this.resistanceI.remove(i);
-            this.resistanceS.remove(i);
+            this.removeResistance(i);
+            --i;
          } else {
             this.resistanceI.set(i, iiii);
          }
@@ -384,11 +372,7 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
    }
 
    public void increaseAllResistances() {
-      for(int i = 0; i < this.resistanceI.size(); ++i) {
-         int iiii = (Integer)this.resistanceI.get(i) + 1;
-         this.resistanceI.set(i, iiii);
-      }
-
+      this.resistanceI.replaceAll((integer) -> integer + 1);
    }
 
    public void cutResistances(int in) {
@@ -423,19 +407,18 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
                      return;
                   }
 
-                  if (this.resistanceI.size() == 0) {
-                     this.DamageTypeCap = 0;
-                     return;
-                  }
-
-                  this.resistanceI.remove(0);
-                  this.resistanceS.remove(0);
+                  this.removeResistance(0);
                   --in;
                }
-
             }
+
          }
       }
+   }
+
+   public void removeResistance(int index) {
+      this.resistanceI.remove(index);
+      this.resistanceS.remove(index);
    }
 
    public void increaseDamageCap(int in) {
@@ -463,7 +446,7 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
 
    private void outOfRange(DamageSource source) {
       if (this.func_70638_az() == null) {
-         if (source.func_76346_g() instanceof Entity) {
+         if (source.func_76346_g() != null) {
             Entity sss = source.func_76346_g();
             if (sss instanceof EntityPlayer) {
                EntityPlayer pl = (EntityPlayer)sss;
@@ -525,8 +508,8 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
          if (((String)this.resistanceS.get(i)).equals(damage)) {
             int neww = (Integer)this.resistanceI.get(i) - times;
             if (neww <= 0) {
-               this.resistanceS.remove(i);
-               this.resistanceI.remove(i);
+               this.removeResistance(i);
+               --i;
             } else {
                this.resistanceI.set(i, neww);
             }
@@ -553,23 +536,23 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
             }
          }
 
-         this.attackEntityAsMobFood(player, false);
+         this.attackEntityAsMobFood(player, false, this.foodRootNumber, this.foodRott);
       } else {
          if (in == this) {
             return false;
          }
 
-         ResourceLocation enti = EntityList.func_191301_a(in);
-         if (enti == null) {
-            return false;
-         }
-
-         if (ParasiteEventEntity.checkName(enti.toString(), SRPConfig.mobattackingBlackList, SRPConfig.mobattackingBlackListWhite)) {
+         if (in instanceof EntityPCosmical && ((EntityPCosmical)in).getCloneC()) {
             return false;
          }
       }
 
       in.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 1200, 3, false, false));
+      if (!(in instanceof EntityParasiteBase)) {
+         this.attackEntityAsMobMinimum(in, this.getMiniDamage() * 0.5F);
+      }
+
+      SRPPotions.applyStackPotion(MobEffects.field_76436_u, in, 100, 0);
       return true;
    }
 
@@ -577,6 +560,20 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
       super.func_70645_a(cause);
       if (!this.field_70170_p.field_72995_K) {
          ParasiteEventEntity.checkColony(this.field_70170_p, cause, this);
+         if (this.field_70170_p.field_73012_v.nextInt(3) == 0 && this.func_70027_ad() && this.canModRender == 1) {
+            this.madeRng = 0;
+            this.field_70170_p.func_72960_a(this, (byte)40);
+         }
+      }
+
+   }
+
+   protected void selfExplode() {
+      super.selfExplode();
+      if (!this.field_70170_p.field_72995_K && this.func_70027_ad()) {
+         EntityCruxB lol = new EntityCruxB(this.field_70170_p);
+         lol.func_82149_j(this);
+         this.field_70170_p.func_72838_d(lol);
       }
 
    }
@@ -659,38 +656,31 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
    }
 
    public boolean getFinished(byte attID) {
-      switch (attID) {
-         case 21:
-            return this.skillOrb;
-         default:
-            return super.getFinished(attID);
-      }
+      return attID == 21 ? this.skillOrb : super.getFinished(attID);
    }
 
    public void setFinished(byte attID, boolean in) {
-      switch (attID) {
-         case 21:
-            this.skillOrb = in;
-            return;
-         default:
-            super.setFinished(attID, in);
+      if (attID == 21) {
+         this.skillOrb = in;
+      } else {
+         super.setFinished(attID, in);
       }
    }
 
    public void doSpecialSkill(byte id) {
-      switch (id) {
-         case 21:
-            this.scaryOrb();
-            return;
-         default:
-            super.doSpecialSkill(id);
+      if (id == 21) {
+         this.scaryOrb();
+      } else {
+         super.doSpecialSkill(id);
       }
    }
 
    private void scaryOrb() {
-      if (this.borderOrb != -1 && (this.orbVersionCooldown <= 0 || this.borderOrb != 0)) {
+      if (!this.geneOrbbox) {
+         this.skillOrb = true;
+      } else if (this.borderOrb != -1 && (this.orbVersionCooldown <= 0 || this.borderOrb != 0)) {
          if (this.borderOrb == 0) {
-            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)(this.fuseOrb / 2 + 1));
+            AxisAlignedBB axisalignedbb = (new AxisAlignedBB(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70165_t + (double)1.0F, this.field_70163_u + (double)1.0F, this.field_70161_v + (double)1.0F)).func_186662_g((double)this.fuseOrb / (double)2.0F + (double)1.0F);
 
             for(EntityPMalleable mob : this.field_70170_p.func_72872_a(EntityPMalleable.class, axisalignedbb)) {
                if (mob != this && mob.getParasiteType() <= this.getParasiteType()) {
@@ -704,7 +694,7 @@ public abstract class EntityPMalleable extends EntityParasiteBase {
          if (this.field_70173_aa % 20 == 0) {
             ++this.borderOrb;
             if (this.borderOrb == 1) {
-               Entity ttt = new EntityScaryOrb(this.field_70170_p, this, this.fuseOrb, this.orbStartTimer);
+               Entity ttt = new EntityOrbScary(this.field_70170_p, this, this.fuseOrb, this.orbStartTimer);
                ttt.func_82149_j(this);
                this.field_70170_p.func_72838_d(ttt);
                this.func_184185_a(SRPSounds.ORB_S, 1.0F, 1.0F);

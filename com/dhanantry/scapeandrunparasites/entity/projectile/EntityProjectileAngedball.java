@@ -48,7 +48,7 @@ public class EntityProjectileAngedball extends EntitySRPProjectile {
          }
 
          EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-         entityareaeffectcloud.setRadius(2.0F, 2.0F);
+         entityareaeffectcloud.setRadius(2.5F, 0.5F);
          entityareaeffectcloud.setRadiusOnUse(-0.5F);
          entityareaeffectcloud.setWaitTime(10);
          entityareaeffectcloud.setDuration(100);

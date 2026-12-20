@@ -1,14 +1,14 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelDorpa;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityDorpa;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderDorpa extends RenderLiving<EntityDorpa> {
+public class RenderDorpa extends RenderSRP<EntityDorpa> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/dorpa.png");
    public static final ResourceLocation TEXTURE2 = new ResourceLocation("srparasites:textures/entity/monster/dorpa2.png");
 

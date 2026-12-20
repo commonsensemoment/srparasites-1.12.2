@@ -12,6 +12,7 @@ public class RenderLum extends RenderMalleable<EntityLum> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/lum.png");
    public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/lumh.png");
    public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/slum.png");
+   public static final ResourceLocation FROZEN_TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/primitivedevourerfrozen.png");
 
    public RenderLum(RenderManager manager) {
       super(manager, new ModelLum(), 0.8F);

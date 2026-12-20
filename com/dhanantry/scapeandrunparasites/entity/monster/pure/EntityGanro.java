@@ -20,12 +20,13 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
@@ -33,7 +34,6 @@ import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
@@ -94,6 +94,30 @@ public class EntityGanro extends EntityPPure implements EntityCutomAttack, Entit
       this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(SRPAttributes.GANRO_ATTACK_DAMAGE);
       this.func_110148_a(SharedMonsterAttributes.field_111266_c).func_111128_a(SRPAttributes.GANRO_KD_RESISTANCE);
       this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(SRPConfig.pureFollow);
+   }
+
+   private void maybeLaunchTarget(Entity target) {
+      if (!this.field_70170_p.field_72995_K && target instanceof EntityLivingBase) {
+         if (!(this.func_70681_au().nextFloat() >= 0.1F)) {
+            boolean isPlayer = target instanceof EntityPlayer;
+            double BASE_Y = 1.05;
+            double VERT = isPlayer ? 0.525 : 1.05;
+            double HORIZ = 0.4;
+            double dx = target.field_70165_t - this.field_70165_t;
+            double dz = target.field_70161_v - this.field_70161_v;
+            double len = Math.sqrt(dx * dx + dz * dz);
+            if (len < 1.0E-4) {
+               dx = this.func_70681_au().nextDouble() - (double)0.5F;
+               dz = this.func_70681_au().nextDouble() - (double)0.5F;
+               len = Math.sqrt(dx * dx + dz * dz);
+            }
+
+            dx /= len;
+            dz /= len;
+            target.func_70024_g(dx * 0.4, VERT, dz * 0.4);
+            target.field_70133_I = true;
+         }
+      }
    }
 
    public void func_70636_d() {
@@ -165,10 +189,10 @@ public class EntityGanro extends EntityPPure implements EntityCutomAttack, Entit
       return new PathNavigateClimberStatus(this, worldIn);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag) {
-         entityIn.field_70181_x += 0.5000000059604645;
+         this.maybeLaunchTarget(entityIn);
       }
 
       return flag;
@@ -179,10 +203,6 @@ public class EntityGanro extends EntityPPure implements EntityCutomAttack, Entit
 
    public float func_70047_e() {
       return 3.5F;
-   }
-
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityGanro.class);
    }
 
    protected SoundEvent func_184639_G() {

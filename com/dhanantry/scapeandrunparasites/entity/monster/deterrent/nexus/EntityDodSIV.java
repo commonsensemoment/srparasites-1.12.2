@@ -12,7 +12,10 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import java.util.Arrays;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -46,14 +49,9 @@ public class EntityDodSIV extends EntityPDispatcher implements EntityBodyParts {
       this.mobID = new int[3];
       this.mobPT = new int[3];
       this.stage = 4;
-      this.field_70728_aV = SRPAttributes.XP_INFECTED * 2;
-
-      for(int i = 0; i < this.mobID.length; ++i) {
-         this.mobID[i] = -777;
-      }
-
+      Arrays.fill(this.mobID, -777);
       this.head = new EntityBodyModel(this, 1.2F, 2.5F, 1.0F, 0.0F, 6.3F, -1, 1, false, 0.2F);
-      this.head.setSkin(1);
+      this.head.setSkin(0);
       this.valueEvDeath = SRPConfig.nexussivLoosingEPValue;
    }
 
@@ -169,7 +167,7 @@ public class EntityDodSIV extends EntityPDispatcher implements EntityBodyParts {
       this.bossInfo.func_186761_b(player);
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag && source.func_76346_g() != null && source.func_76346_g() instanceof EntityPlayerMP) {
          this.bossInfo.func_186760_a((EntityPlayerMP)source.func_76346_g());
@@ -220,5 +218,10 @@ public class EntityDodSIV extends EntityPDispatcher implements EntityBodyParts {
          }
       }
 
+   }
+
+   protected boolean onDeathDislo(DamageSource cause) {
+      ParasiteEventWorld.setDisloWorldPhase(this.field_70170_p, SRPAttributes.EVENTPARANEXUSIVD, SRPConfigSystems.chanceEventParaNexusIVD, 0, (BlockPos)null);
+      return super.onDeathDislo(cause);
    }
 }

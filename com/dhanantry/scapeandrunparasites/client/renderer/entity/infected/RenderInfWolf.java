@@ -1,15 +1,16 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfWolf;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfWolf;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderInfWolf extends RenderLiving<EntityInfWolf> {
+public class RenderInfWolf extends RenderSRP<EntityInfWolf> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/wolf.png");
+   public static final ResourceLocation TEXTURES_TAMED = new ResourceLocation("srparasites:textures/entity/monster/wolftamed.png");
 
    public RenderInfWolf(RenderManager manager) {
       super(manager, new ModelInfWolf(), 0.5F);
@@ -28,7 +29,7 @@ public class RenderInfWolf extends RenderLiving<EntityInfWolf> {
    }
 
    protected ResourceLocation getEntityTexture(EntityInfWolf entity) {
-      return TEXTURES;
+      return entity.hasTamedWolfTexture() ? TEXTURES_TAMED : TEXTURES;
    }
 
    protected void applyRotations(EntityInfWolf entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {

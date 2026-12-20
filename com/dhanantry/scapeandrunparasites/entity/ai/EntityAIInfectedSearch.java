@@ -17,14 +17,12 @@ public class EntityAIInfectedSearch extends EntityAIBase {
    private double moveSpeed;
    private EntityParasiteBase[] array = new EntityParasiteBase[4];
    private int delay;
-   private boolean canmelt;
 
-   public EntityAIInfectedSearch(EntityParasiteBase animal, double speedIn, boolean melt) {
+   public EntityAIInfectedSearch(EntityParasiteBase animal, double speedIn) {
       this.parent = animal;
       this.world = animal.field_70170_p;
       this.moveSpeed = speedIn;
       this.parentID = animal.func_145782_y();
-      this.canmelt = melt;
    }
 
    public boolean func_75250_a() {
@@ -50,7 +48,7 @@ public class EntityAIInfectedSearch extends EntityAIBase {
             }
          }
 
-         if (count >= 3 && this.canmelt) {
+         if (count >= 3) {
             EntityCanMelt meh = (EntityCanMelt)this.parent;
             meh.melt();
          } else {
@@ -60,7 +58,7 @@ public class EntityAIInfectedSearch extends EntityAIBase {
                   if (!meh.isMelting()) {
                      ++count;
                      meh.melt();
-                     if (count >= 3 && this.canmelt) {
+                     if (count >= 3) {
                         EntityCanMelt moh = (EntityCanMelt)this.parent;
                         moh.melt();
                         return;
@@ -69,11 +67,8 @@ public class EntityAIInfectedSearch extends EntityAIBase {
                }
             }
 
-            if (this.canmelt) {
-               EntityCanMelt out = (EntityCanMelt)this.parent;
-               out.melt();
-            }
-
+            EntityCanMelt out = (EntityCanMelt)this.parent;
+            out.melt();
          }
       }
    }
@@ -100,7 +95,7 @@ public class EntityAIInfectedSearch extends EntityAIBase {
          }
       }
 
-      if (countL >= 1 && countL <= 3 && this.canmelt) {
+      if (countL >= 1 && countL <= 3) {
          EntityCanMelt meh = (EntityCanMelt)this.parent;
          meh.melt();
          return false;

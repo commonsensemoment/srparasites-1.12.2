@@ -2,6 +2,7 @@ package com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.primitive.ModelEmana;
 import com.dhanantry.scapeandrunparasites.client.renderer.RenderMalleable;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.layer.LayerGlowing;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityEmana;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.entity.RenderManager;
@@ -12,9 +13,11 @@ public class RenderEmana extends RenderMalleable<EntityEmana> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/emana.png");
    public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/emanah.png");
    public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/semana.png");
+   public static final ResourceLocation FROZEN_TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/primitiveyelloweyefrozen.png");
 
    public RenderEmana(RenderManager manager) {
       super(manager, new ModelEmana(), 0.2F);
+      this.func_177094_a(new LayerGlowing(this));
    }
 
    protected void preRenderCallback(EntityEmana entitylivingbaseIn, float partialTickTime) {

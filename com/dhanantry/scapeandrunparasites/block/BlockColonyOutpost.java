@@ -1,12 +1,11 @@
 package com.dhanantry.scapeandrunparasites.block;
 
-import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityKol;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
-import com.dhanantry.scapeandrunparasites.network.SRPPacketBiomeChange;
+import com.dhanantry.scapeandrunparasites.init.SRPSoundTypes;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import com.dhanantry.scapeandrunparasites.util.convert.BeckonBlockInfestation;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigBall;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteColonyB1;
@@ -15,7 +14,6 @@ import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteColo
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteColonyBS1;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteColonyBase;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteMouth;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteNodeCore;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteSpine;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTallFlower;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTenFlower;
@@ -39,112 +37,86 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 
 public class BlockColonyOutpost extends BlockBase {
    public static final PropertyInteger ACTIVE = PropertyInteger.func_177719_a("active", 0, 3);
 
    public BlockColonyOutpost(Material material, String name, float hardness, boolean creative, boolean tick, float resistance) {
       super(material, name, hardness, creative, tick, resistance);
+      this.func_149672_a(SRPSoundTypes.FLESH);
       this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(ACTIVE, 0));
    }
 
    public boolean func_180639_a(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
       int i = 2;
       Random rand = new Random();
-      if (!worldIn.field_72995_K && i == -2) {
-         this.func_180650_b(worldIn, pos, state, rand);
-      }
-
-      if (!worldIn.field_72995_K && i == 1) {
-         EntityKol out = new EntityKol(worldIn);
-         out.func_70080_a((double)pos.func_177958_n(), (double)(pos.func_177956_o() + 1), (double)pos.func_177952_p(), 0.0F, 0.0F);
-         worldIn.func_72838_d(out);
-         out.setOrigin(pos);
-      }
-
-      if (!worldIn.field_72995_K && i == 2) {
-         WorldGenParasiteColonyBase tree = new WorldGenParasiteColonyB3(false, 1);
-         tree.func_180709_b(worldIn, new Random(), pos.func_177984_a());
-      }
-
-      if (!worldIn.field_72995_K && i == 3) {
-         worldIn.func_180501_a(pos, Blocks.field_150355_j.func_176223_P(), 1);
-      }
-
-      if (!worldIn.field_72995_K && i == 4) {
-         System.out.println("ssa");
-         SRPMain.network.sendToAll(new SRPPacketBiomeChange(pos, true));
-      }
-
-      if (!worldIn.field_72995_K && i == 5) {
-         ParasiteEventEntity.spawnFromBlock(worldIn, new String[]{"srparasites:worker;1"}, 5, pos.func_177984_a());
-      }
-
-      if (!worldIn.field_72995_K && i == 6) {
-         System.out.println("ssa666666");
-         ParasiteEventWorld.spawnGenFeatureParasite(worldIn, pos.func_177984_a(), RANDOM);
-      }
-
-      if (!worldIn.field_72995_K && i == 7) {
-         WorldGenAbstractTree gen = new WorldGenParasiteTreeThin(false);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+      if (worldIn.field_72995_K) {
+         return false;
+      } else {
+         switch (i) {
+            case -2:
+               this.func_180650_b(worldIn, pos, state, rand);
+            case -1:
+            case 0:
+            case 4:
+            case 6:
+            case 13:
+            default:
+               break;
+            case 1:
+               EntityKol out = new EntityKol(worldIn);
+               out.func_70080_a((double)pos.func_177958_n(), (double)(pos.func_177956_o() + 1), (double)pos.func_177952_p(), 0.0F, 0.0F);
+               worldIn.func_72838_d(out);
+               out.setOrigin(pos);
+               break;
+            case 2:
+               (new WorldGenParasiteColonyB3(false, 1)).func_180709_b(worldIn, new Random(), pos.func_177984_a());
+               break;
+            case 3:
+               worldIn.func_180501_a(pos, Blocks.field_150355_j.func_176223_P(), 1);
+               break;
+            case 5:
+               ParasiteEventEntity.spawnFromBlock(worldIn, new String[]{"srparasites:worker;1"}, 5, pos.func_177984_a());
+               break;
+            case 7:
+               if (!(new WorldGenParasiteTreeThin(false)).func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
+                  worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+               }
+               break;
+            case 8:
+               if (!(new WorldGenParasiteTree(false)).func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
+                  worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+               }
+               break;
+            case 9:
+               if (!(new WorldGenParasiteTenFlower(false)).func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
+                  worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+               }
+               break;
+            case 10:
+               if (!(new WorldGenParasiteTallFlower(false)).func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
+                  worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+               }
+               break;
+            case 11:
+               if (!(new WorldGenParasiteSpine(false)).func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
+                  worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+               }
+               break;
+            case 12:
+               if (!(new WorldGenParasiteMouth(false)).func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
+                  worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
+               }
+               break;
+            case 14:
+               BeckonBlockInfestation.spawnGenRoofInfested(worldIn, pos.func_177979_c(1), rand);
+               break;
+            case 15:
+               (new WorldGenParasiteBigBall(false)).func_180709_b(worldIn, new Random(), pos.func_177984_a());
          }
-      }
 
-      if (!worldIn.field_72995_K && i == 8) {
-         WorldGenAbstractTree gen = new WorldGenParasiteTree(false);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-         }
+         return false;
       }
-
-      if (!worldIn.field_72995_K && i == 9) {
-         WorldGenParasiteTenFlower gen = new WorldGenParasiteTenFlower(false);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-         }
-      }
-
-      if (!worldIn.field_72995_K && i == 10) {
-         WorldGenParasiteTallFlower gen = new WorldGenParasiteTallFlower(false);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-         }
-      }
-
-      if (!worldIn.field_72995_K && i == 11) {
-         WorldGenParasiteSpine gen = new WorldGenParasiteSpine(false);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-         }
-      }
-
-      if (!worldIn.field_72995_K && i == 12) {
-         WorldGenParasiteMouth gen = new WorldGenParasiteMouth(false);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(3)) && worldIn.func_180495_p(pos.func_177981_b(3)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(3), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-         }
-      }
-
-      if (!worldIn.field_72995_K && i == 13) {
-         WorldGenParasiteNodeCore gen = new WorldGenParasiteNodeCore(false, 1);
-         if (!gen.func_180709_b(worldIn, rand, pos.func_177981_b(6)) && worldIn.func_180495_p(pos.func_177981_b(6)).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos.func_177981_b(6), SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-         }
-      }
-
-      if (!worldIn.field_72995_K && i == 14) {
-         ParasiteEventWorld.spawnGenRoofInfested(worldIn, pos.func_177979_c(1), rand);
-      }
-
-      if (!worldIn.field_72995_K && i == 15) {
-         WorldGenParasiteBigBall tree = new WorldGenParasiteBigBall(false);
-         tree.func_180709_b(worldIn, new Random(), pos.func_177984_a());
-      }
-
-      return false;
    }
 
    public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {

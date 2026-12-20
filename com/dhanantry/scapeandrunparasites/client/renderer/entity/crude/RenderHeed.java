@@ -1,15 +1,16 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.crude;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.crude.ModelHeed;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHeed;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderHeed extends RenderLiving<EntityHeed> {
+public class RenderHeed extends RenderSRP<EntityHeed> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/heed.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
 
    public RenderHeed(RenderManager manager) {
       super(manager, new ModelHeed(), 0.8F);
@@ -27,6 +28,11 @@ public class RenderHeed extends RenderLiving<EntityHeed> {
    }
 
    protected ResourceLocation getEntityTexture(EntityHeed entity) {
-      return TEXTURES;
+      switch (entity.getSkin()) {
+         case 120:
+            return TEXTURE_FROZEN;
+         default:
+            return TEXTURES;
+      }
    }
 }

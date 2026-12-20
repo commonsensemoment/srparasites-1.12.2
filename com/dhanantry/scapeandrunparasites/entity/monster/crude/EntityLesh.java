@@ -6,10 +6,16 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import com.google.common.base.Predicate;
+import java.util.Random;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackMelee;
@@ -27,8 +33,8 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -110,7 +116,7 @@ public class EntityLesh extends EntityParasiteBase {
          this.func_70105_a(0.7F + (this.getaSize() - 1.0F), 0.5F + (this.getaSize() - 1.0F));
       }
 
-      if (this.getTimes() >= 4 && this.field_70173_aa % 20 == 0) {
+      if (this.getTimes() >= 4 && this.srpTicks == 10 || this.field_70173_aa > 800 && this.getTimes() > 1) {
          ++this.delay;
          this.st1 = true;
       }
@@ -119,8 +125,15 @@ public class EntityLesh extends EntityParasiteBase {
          this.setSelfeState(1);
       }
 
-      if (!this.field_70170_p.field_72995_K && !this.field_70128_L && this.func_110143_aJ() > 0.0F && this.func_110143_aJ() < this.func_110138_aP()) {
-         this.func_70606_j(this.func_110143_aJ() + 0.007F);
+      if (!this.field_70170_p.field_72995_K) {
+         if (SRPConfigSystems.disloGiveBodies && this.func_70089_S() && this.srpTicks == 10 && SRPSaveData.get(this.field_70170_p, 40).getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 20) >= 1) {
+            ParasiteEventEntity.spawnNext(this, ParasiteEventEntity.getRandomPrimitive(this.field_70170_p), true, false);
+            return;
+         }
+
+         if (!this.field_70128_L && this.func_110143_aJ() > 0.0F && this.func_110143_aJ() < this.func_110138_aP()) {
+            this.func_70606_j(this.func_110143_aJ() + 0.007F);
+         }
       }
 
    }
@@ -176,7 +189,7 @@ public class EntityLesh extends EntityParasiteBase {
       }
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (!(entityIn instanceof EntityLesh)) {
          return true;
       } else {
@@ -243,10 +256,6 @@ public class EntityLesh extends EntityParasiteBase {
       this.delay = 0;
    }
 
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityLesh.class);
-   }
-
    protected SoundEvent func_184639_G() {
       return SRPSounds.FLESH_GROWL;
    }
@@ -257,6 +266,10 @@ public class EntityLesh extends EntityParasiteBase {
 
    protected SoundEvent func_184615_bR() {
       return SRPSounds.FLESH_DEATH;
+   }
+
+   protected void func_180429_a(BlockPos pos, Block blockIn) {
+      this.func_184185_a(SRPSounds.LITE_FLESH_SLIDE, 0.3F, 1.0F);
    }
 
    public void func_70014_b(NBTTagCompound compound) {
@@ -306,7 +319,82 @@ public class EntityLesh extends EntityParasiteBase {
 
    private void spawnPrimitive(EntityLesh host, int code) {
       host.func_70106_y();
-      ParasiteEventEntity.merge(this, code, this.func_95999_t());
+      this.merge(this, code, this.func_95999_t());
+   }
+
+   private boolean merge(EntityParasiteBase entityin, int code, String name) {
+      if (SRPConfigSystems.mergeRandom) {
+         entityin.particleStatus((byte)7);
+         Random rand = new Random();
+         int index = rand.nextInt(SRPConfigSystems.mergeMobTable.length);
+         boolean flag = true;
+
+         for(int limit = 0; flag; ++index) {
+            if (index >= SRPConfigSystems.mergeMobTable.length) {
+               index = 0;
+               ++limit;
+            }
+
+            if (limit == 2) {
+               return false;
+            }
+
+            if (SRPConfigSystems.mergeMobTable[index] != null) {
+               String[] entityC = SRPConfigSystems.mergeMobTable[index].split(";");
+               ParasiteSummon.spawnM(entityin, new String[]{entityC[0] + ";1;1"}, 7, true, name);
+               flag = false;
+               if (SRPConfigSystems.useEvolution) {
+                  SRPWorldData data = SRPWorldData.get(entityin.field_70170_p);
+                  SRPSaveData.get(entityin.field_70170_p, 100).setTotalKills(entityin.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueMerge, true, entityin.field_70170_p, true, 40);
+               }
+
+               return true;
+            }
+         }
+      } else {
+         for(int i = 0; i < SRPConfigSystems.mergeMobTable.length; ++i) {
+            if (SRPConfigSystems.mergeMobTable[i] != null) {
+               String[] entityC = SRPConfigSystems.mergeMobTable[i].split(";");
+               int points = Integer.parseInt(entityC[1]);
+               if (points == code) {
+                  ParasiteSummon.spawnM(entityin, new String[]{entityC[0] + ";1;1"}, 7, true, name);
+                  if (SRPConfigSystems.useEvolution) {
+                     SRPSaveData.get(entityin.field_70170_p, 96).setTotalKills(entityin.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueMerge, true, entityin.field_70170_p, true, 41);
+                  }
+
+                  return true;
+               }
+            }
+         }
+
+         Random rand = new Random();
+         int index = rand.nextInt(SRPConfigSystems.mergeMobTable.length);
+         boolean flag = true;
+
+         for(int limit = 0; flag; ++index) {
+            if (index >= SRPConfigSystems.mergeMobTable.length) {
+               index = 0;
+               ++limit;
+            }
+
+            if (limit == 2) {
+               return false;
+            }
+
+            if (SRPConfigSystems.mergeMobTable[index] != null) {
+               String[] entityC = SRPConfigSystems.mergeMobTable[index].split(";");
+               ParasiteSummon.spawnM(entityin, new String[]{entityC[0] + ";1;1"}, 7, true, name);
+               flag = false;
+               if (SRPConfigSystems.useEvolution) {
+                  SRPSaveData.get(entityin.field_70170_p, 95).setTotalKills(entityin.field_70170_p.field_73011_w.getDimension(), SRPConfigSystems.valueMerge, true, entityin.field_70170_p, true, 42);
+               }
+
+               return true;
+            }
+         }
+      }
+
+      return false;
    }
 
    static {

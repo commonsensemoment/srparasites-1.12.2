@@ -28,11 +28,45 @@ public class SRPConfigMobs {
    public static double shycoadapteddamageincrease = (double)1.0F;
    public static String[] shycoadaptedloot = new String[]{"srparasites:ada_longarms_drop;60;2;true", "srparasites:lurecomponent4;80;1;false", "srparasites:bone;20;2;true"};
    public static String[] shycoadaptedOrbEffects = new String[]{"0;15;2;minecraft:hunger;0;0", "0;35;2;srparasites:needler;0;0", "0;15;2;minecraft:slowness;0;0"};
+   public static boolean infendermanWaterDamageEnabled = true;
+   public static boolean pearlDestroyedOnBeholderKill = true;
    public static int shycoSpawnRate = 15;
    public static int shycoASpawnRate = 15;
    public static boolean shycoEnabled = true;
    public static String[] shycoLoot = new String[]{"srparasites:lurecomponent3;60;2;false", "srparasites:ada_longarms_drop;40;2;true", "srparasites:bone;10;1;true"};
    public static String[] shycoOrbEffects = new String[]{"0;15;1;minecraft:hunger;0;0", "0;15;1;minecraft:slowness;0;0"};
+   private static final String GIM_CATEGORY = "srparasites:viscera";
+   public static float gimHealthMultiplier = 1.0F;
+   public static float gimDamageMultiplier = 1.0F;
+   public static float gimArmorMultiplier = 1.0F;
+   public static float gimKDResistanceMultiplier = 1.0F;
+   public static float gimadaptedhealth = 50.0F;
+   public static float gimadapteddamage = 12.0F;
+   public static float gimadaptedarmor = 7.0F;
+   public static float gimadaptedkdresistance = 0.3F;
+   public static String[] gimadaptedloot = new String[]{"srparasites:ada_viscera_drop;60;2;true", "srparasites:lurecomponent4;80;1;false", "srparasites:bone;20;2;true"};
+   public static String[] gimadaptedOrbEffects = new String[]{"0;15;2;minecraft:hunger;0;0", "0;35;2;srparasites:needler;0;0", "0;15;2;minecraft:slowness;0;0"};
+   public static int gimSpawnRate = 15;
+   public static int gimASpawnRate = 15;
+   public static boolean gimEnabled = true;
+   public static String[] gimLoot = new String[]{"srparasites:lurecomponent3;60;2;false", "srparasites:ada_viscera_drop;40;2;true", "srparasites:bone;10;1;true"};
+   public static String[] gimOrbEffects = new String[]{"0;15;1;minecraft:hunger;0;0", "0;15;1;minecraft:slowness;0;0"};
+   private static final String ZAA_CATEGORY = "srparasites:burrower";
+   public static float zaaHealthMultiplier = 1.0F;
+   public static float zaaDamageMultiplier = 1.0F;
+   public static float zaaArmorMultiplier = 1.0F;
+   public static float zaaKDResistanceMultiplier = 1.0F;
+   public static float zaaadaptedhealth = 50.0F;
+   public static float zaaadapteddamage = 12.0F;
+   public static float zaaadaptedarmor = 7.0F;
+   public static float zaaadaptedkdresistance = 0.3F;
+   public static String[] zaaadaptedloot = new String[]{"srparasites:ada_burrower_drop;60;2;true", "srparasites:lurecomponent4;80;1;false", "srparasites:bone;20;2;true"};
+   public static String[] zaaadaptedOrbEffects = new String[]{"0;15;2;minecraft:hunger;0;0", "0;35;2;srparasites:needler;0;0", "0;15;2;minecraft:slowness;0;0"};
+   public static int zaaSpawnRate = 15;
+   public static int zaaASpawnRate = 15;
+   public static boolean zaaEnabled = true;
+   public static String[] zaaLoot = new String[]{"srparasites:lurecomponent3;60;2;false", "srparasites:ada_burrower_drop;40;2;true", "srparasites:bone;10;1;true"};
+   public static String[] zaaOrbEffects = new String[]{"0;15;1;minecraft:hunger;0;0", "0;15;1;minecraft:slowness;0;0"};
    private static final String DORPA_CATEGORY = "srparasites:sim_bigspider";
    public static float dorpaHealthMultiplier = 1.0F;
    public static float dorpaDamageMultiplier = 1.0F;
@@ -53,7 +87,7 @@ public class SRPConfigMobs {
    public static boolean ratholEnabled = true;
    public static boolean ratholGriefing = false;
    public static String[] ratholLoot = new String[0];
-   public static String[] ratholMobs = new String[]{"srparasites:rupter;5;4", "srparasites:gnat;7;5", "srparasites:pri_yelloweye;3;3"};
+   public static String[] ratholMobs = new String[]{"srparasites:rupter;4;1", "srparasites:buglin;5;2", "srparasites:gnat;6;2"};
    private static final String GOTHOL_CATEGORY = "srparasites:carrier_light";
    public static float gotholHealthMultiplier = 1.0F;
    public static float gotholDamageMultiplier = 1.0F;
@@ -63,7 +97,7 @@ public class SRPConfigMobs {
    public static boolean gotholEnabled = true;
    public static boolean gotholGriefing = false;
    public static String[] gotholLoot = new String[0];
-   public static String[] gotholMobs = new String[]{"srparasites:rupter;3;2", "srparasites:gnat;5;4"};
+   public static String[] gotholMobs = new String[]{"srparasites:rupter;3;2", "srparasites:buglin;4;3", "srparasites:gnat;5;3"};
    private static final String EMANA_CATEGORY = "srparasites:yelloweye";
    public static float emanaHealthMultiplier = 1.0F;
    public static float emanaDamageMultiplier = 1.0F;
@@ -91,7 +125,7 @@ public class SRPConfigMobs {
    public static float lodoKDResistanceMultiplier = 1.0F;
    public static int lodoSpawnRate = 30;
    public static boolean lodoEnabled = true;
-   public static String[] LodoLoot = new String[0];
+   public static String[] LodoLoot = new String[]{"srpmeshi:raw_buglin;50;1;true"};
    private static final String HULL_CATEGORY = "srparasites:manducater";
    public static float hullHealthMultiplier = 1.0F;
    public static float hullDamageMultiplier = 1.0F;
@@ -162,6 +196,7 @@ public class SRPConfigMobs {
    public static float noglaDamageMultiplier = 1.0F;
    public static float noglaArmorMultiplier = 1.0F;
    public static float noglaKDResistanceMultiplier = 1.0F;
+   public static boolean noglaRicardoVariantEnabled = false;
    public static float noglaadaptedhealth = 50.0F;
    public static float noglaadapteddamage = 20.0F;
    public static float noglaadaptedarmor = 15.0F;
@@ -183,7 +218,7 @@ public class SRPConfigMobs {
    public static boolean ButholGriefing = false;
    public static String[] butholLoot = new String[0];
    public static int butholMaxY = 256;
-   public static String[] butholMobs = new String[]{"srparasites:rupter;4;3", "srparasites:buglin;3;2"};
+   public static String[] butholMobs = new String[]{"srparasites:rupter;3;1", "srparasites:buglin;3;2"};
    private static final String MUDO_CATEGORY = "srparasites:rupter";
    public static float mudoHealthMultiplier = 1.0F;
    public static float mudoDamageMultiplier = 1.0F;
@@ -215,8 +250,18 @@ public class SRPConfigMobs {
    public static int ataSpawnRate = 30;
    public static boolean ataEnabled = true;
    public static float ataMinDamage = 0.3F;
-   public static String[] ataLoot = new String[]{"srparasites:lurecomponent1;30;2;true"};
+   public static String[] ataLoot = new String[]{"srparasites:lurecomponent1;30;2;true", "srparasites:hijacked_drop;30;2;true"};
    public static boolean ataAnimalAttacking = true;
+   private static final String VIIN_CATEGORY = "srparasites:lice";
+   public static float viinHealthMultiplier = 1.0F;
+   public static float viinDamageMultiplier = 1.0F;
+   public static float viinArmorMultiplier = 1.0F;
+   public static float viinKDResistanceMultiplier = 1.0F;
+   public static int viinSpawnRate = 30;
+   public static boolean viinEnabled = true;
+   public static float viinMinDamage = 0.3F;
+   public static String[] viinLoot = new String[]{"srparasites:lurecomponent1;30;2;true", "srparasites:hijacked_drop;30;2;true"};
+   public static boolean viinAnimalAttacking = true;
    private static final String HOST_CATEGORY = "srparasites:host";
    public static float hostHealthMultiplier = 1.0F;
    public static float hostDamageMultiplier = 1.0F;
@@ -253,18 +298,19 @@ public class SRPConfigMobs {
    public static int infbearSpawnRate = 30;
    public static int infbearCanSpawnAssimilatedNat = 2;
    public static boolean infbearEnabled = true;
-   public static String[] infbearLoot = new String[]{"srparasites:assimilated_flesh;80;1;false", "srparasites:lurecomponent2;10;1;true"};
+   public static String[] infbearLoot = new String[]{"srparasites:assimilated_flesh;80;1;false", "srparasites:lurecomponent2;10;1;true", "srparasites:fishlin;20;3;true"};
    private static final String INFENDERMAN_CATEGORY = "srparasites:sim_enderman";
    public static float infendermanHealthMultiplier = 1.0F;
    public static float infendermanDamageMultiplier = 1.0F;
    public static float infendermanArmorMultiplier = 1.0F;
+   public static float infendermanTeleDist = 10.0F;
    public static float infendermanKDResistanceMultiplier = 1.0F;
    public static int infendermanSpawnRate = 5;
    public static int infendermanCanSpawnAssimilatedNat = 9;
    public static boolean infendermanEnabled = true;
    public static int infendermantelefreq = 2;
    public static boolean infendermanteleally = true;
-   public static String[] infendermanLoot = new String[0];
+   public static String[] infendermanLoot = new String[]{"srparasites:pearl;10;1;false"};
    public static String[] infendermanheadLoot = new String[0];
    public static float infendermanHealthHead = 0.3F;
    public static float infendermanDamageHead = 0.3F;
@@ -291,7 +337,7 @@ public class SRPConfigMobs {
    public static float infsquidArmorMultiplier = 1.0F;
    public static float infsquidKDResistanceMultiplier = 1.0F;
    public static int infsquidSpawnRate = 25;
-   public static int infsquidCanSpawnAssimilatedNat = 5;
+   public static int infsquidCanSpawnAssimilatedNat = -1;
    public static boolean infsquidEnabled = true;
    public static String[] infsquidLoot = new String[]{"srparasites:assimilated_flesh;80;2;false", "srparasites:lurecomponent2;10;1;true"};
    private static final String INFCOW_CATEGORY = "srparasites:sim_cow";
@@ -302,7 +348,7 @@ public class SRPConfigMobs {
    public static int infcowSpawnRate = 25;
    public static int infcowCanSpawnAssimilatedNat = 4;
    public static boolean infcowEnabled = true;
-   public static String[] infcowLoot = new String[]{"srparasites:assimilated_flesh;80;2;false", "srparasites:lurecomponent2;10;1;true"};
+   public static String[] infcowLoot = new String[]{"srparasites:assimilated_flesh;80;2;false", "srparasites:lurecomponent2;10;1;true", "srpmeshi:vilebeefr;30;1;true"};
    public static String[] infcowheadLoot = new String[0];
    public static float infcowHealthHead = 0.3F;
    public static float infcowDamageHead = 0.3F;
@@ -358,7 +404,7 @@ public class SRPConfigMobs {
    public static int infvillagerSpawnRate = 25;
    public static int infvillagerCanSpawnAssimilatedNat = 6;
    public static boolean infvillagerEnabled = true;
-   public static String[] infvillagerLoot = new String[]{"srparasites:assimilated_flesh;80;1;false", "srparasites:lurecomponent2;10;1;true"};
+   public static String[] infvillagerLoot = new String[]{"srparasites:assimilated_flesh;80;1;false", "srparasites:lurecomponent2;10;1;true", "srparasites:false_apple;5;1;true"};
    public static String[] infvillagerheadLoot = new String[0];
    public static float infvillagerHealthHead = 0.3F;
    public static float infvillagerDamageHead = 0.3F;
@@ -401,7 +447,7 @@ public class SRPConfigMobs {
    public static float infdragoneKDResistanceMultiplier = 1.0F;
    public static float infdragoneRangeDamageMultiplier = 1.0F;
    public static int infdragoneSpawnRate = 2;
-   public static int infdragoneCanSpawnAssimilatedNat = 0;
+   public static int infdragoneCanSpawnAssimilatedNat = -1;
    public static boolean infdragoneEnabled = true;
    public static String[] infdragoneLoot = new String[0];
    public static String[] infdragoneheadLoot = new String[0];
@@ -414,7 +460,7 @@ public class SRPConfigMobs {
    public static float ferbearKDResistanceMultiplier = 1.0F;
    public static int ferbearSpawnRate = 20;
    public static boolean ferbearEnabled = true;
-   public static String[] ferbearLoot = new String[0];
+   public static String[] ferbearLoot = new String[]{"srparasites:fishlin;20;3;true"};
    private static final String FERCOW_CATEGORY = "srparasites:fer_cow";
    public static float fercowHealthMultiplier = 1.0F;
    public static float fercowDamageMultiplier = 1.0F;
@@ -422,11 +468,12 @@ public class SRPConfigMobs {
    public static float fercowKDResistanceMultiplier = 1.0F;
    public static int fercowSpawnRate = 20;
    public static boolean fercowEnabled = true;
-   public static String[] fercowLoot = new String[0];
+   public static String[] fercowLoot = new String[]{"srpmeshi:vilebeefr;40;1;true"};
    private static final String FERENDERMAN_CATEGORY = "srparasites:fer_enderman";
    public static float ferendermanHealthMultiplier = 1.0F;
    public static float ferendermanDamageMultiplier = 1.0F;
    public static float ferendermanArmorMultiplier = 1.0F;
+   public static float ferendermanTeleDist = 7.0F;
    public static float ferendermanKDResistanceMultiplier = 1.0F;
    public static int ferendermanSpawnRate = 20;
    public static boolean ferendermanEnabled = true;
@@ -484,6 +531,83 @@ public class SRPConfigMobs {
    public static int ferwolfSpawnRate = 20;
    public static boolean ferwolfEnabled = true;
    public static String[] ferwolfLoot = new String[0];
+   private static final String MARBEAR_CATEGORY = "srparasites:mar_bear";
+   public static float marbearHealthMultiplier = 1.0F;
+   public static float marbearDamageMultiplier = 1.0F;
+   public static float marbearArmorMultiplier = 1.0F;
+   public static float marbearKDResistanceMultiplier = 1.0F;
+   public static int marbearSpawnRate = 20;
+   public static boolean marbearEnabled = true;
+   public static String[] marbearLoot = new String[]{"srparasites:fishlin;20;3;true"};
+   private static final String MARCOW_CATEGORY = "srparasites:mar_cow";
+   public static float marcowHealthMultiplier = 1.0F;
+   public static float marcowDamageMultiplier = 1.0F;
+   public static float marcowArmorMultiplier = 1.0F;
+   public static float marcowKDResistanceMultiplier = 1.0F;
+   public static int marcowSpawnRate = 20;
+   public static boolean marcowEnabled = true;
+   public static String[] marcowLoot = new String[0];
+   private static final String MARENDERMAN_CATEGORY = "srparasites:mar_enderman";
+   public static float marendermanHealthMultiplier = 1.0F;
+   public static float marendermanDamageMultiplier = 1.0F;
+   public static float marendermanArmorMultiplier = 1.0F;
+   public static float marendermanKDResistanceMultiplier = 1.0F;
+   public static int marendermanSpawnRate = 20;
+   public static boolean marendermanEnabled = true;
+   public static String[] marendermanLoot = new String[0];
+   public static int maralendermanallyCool = 10;
+   public static int maralendermansaw = 30;
+   public static float maralendermanTeleDamage = 0.5F;
+   public static int maralendermantelefreq = 2;
+   public static boolean maralendermanteleally = true;
+   private static final String MARHORSE_CATEGORY = "srparasites:mar_horse";
+   public static float marhorseHealthMultiplier = 1.0F;
+   public static float marhorseDamageMultiplier = 1.0F;
+   public static float marhorseArmorMultiplier = 1.0F;
+   public static float marhorseKDResistanceMultiplier = 1.0F;
+   public static int marhorseSpawnRate = 20;
+   public static boolean marhorseEnabled = true;
+   public static String[] marhorseLoot = new String[0];
+   private static final String MARHUMAN_CATEGORY = "srparasites:mar_human";
+   public static float marhumanHealthMultiplier = 1.0F;
+   public static float marhumanDamageMultiplier = 1.0F;
+   public static float marhumanArmorMultiplier = 1.0F;
+   public static float marhumanKDResistanceMultiplier = 1.0F;
+   public static int marhumanSpawnRate = 20;
+   public static boolean marhumanEnabled = true;
+   public static String[] marhumanLoot = new String[0];
+   private static final String MARPIG_CATEGORY = "srparasites:mar_pig";
+   public static float marpigHealthMultiplier = 1.0F;
+   public static float marpigDamageMultiplier = 1.0F;
+   public static float marpigArmorMultiplier = 1.0F;
+   public static float marpigKDResistanceMultiplier = 1.0F;
+   public static int marpigSpawnRate = 20;
+   public static boolean marpigEnabled = true;
+   public static String[] marpigLoot = new String[0];
+   private static final String MARSHEEP_CATEGORY = "srparasites:mar_sheep";
+   public static float marsheepHealthMultiplier = 1.0F;
+   public static float marsheepDamageMultiplier = 1.0F;
+   public static float marsheepArmorMultiplier = 1.0F;
+   public static float marsheepKDResistanceMultiplier = 1.0F;
+   public static int marsheepSpawnRate = 20;
+   public static boolean marsheepEnabled = true;
+   public static String[] marsheepLoot = new String[0];
+   private static final String MARVILLAGER_CATEGORY = "srparasites:mar_villager";
+   public static float marvillagerHealthMultiplier = 1.0F;
+   public static float marvillagerDamageMultiplier = 1.0F;
+   public static float marvillagerArmorMultiplier = 1.0F;
+   public static float marvillagerKDResistanceMultiplier = 1.0F;
+   public static int marvillagerSpawnRate = 20;
+   public static boolean marvillagerEnabled = true;
+   public static String[] marvillagerLoot = new String[]{"srparasites:false_apple;10;1;true"};
+   private static final String MARWOLF_CATEGORY = "srparasites:mar_wolf";
+   public static float marwolfHealthMultiplier = 1.0F;
+   public static float marwolfDamageMultiplier = 1.0F;
+   public static float marwolfArmorMultiplier = 1.0F;
+   public static float marwolfKDResistanceMultiplier = 1.0F;
+   public static int marwolfSpawnRate = 20;
+   public static boolean marwolfEnabled = true;
+   public static String[] marwolfLoot = new String[0];
    private static final String HIBLAZE_CATEGORY = "srparasites:hi_blaze";
    public static float hiblazeHealthMultiplier = 1.0F;
    public static float hiblazeDamageMultiplier = 1.0F;
@@ -491,7 +615,7 @@ public class SRPConfigMobs {
    public static float hiblazeKDResistanceMultiplier = 1.0F;
    public static int hiblazeSpawnRate = 20;
    public static boolean hiblazeEnabled = true;
-   public static String[] hiblazeLoot = new String[0];
+   public static String[] hiblazeLoot = new String[]{"srparasites:bloody_rod;20;3;true"};
    private static final String HIGOLEM_CATEGORY = "srparasites:hi_golem";
    public static float higolemHealthMultiplier = 1.0F;
    public static float higolemDamageMultiplier = 1.0F;
@@ -500,7 +624,7 @@ public class SRPConfigMobs {
    public static int higolemSpawnRate = 20;
    public static int higolemCanSpawnAssimilatedNat = 6;
    public static boolean higolemEnabled = true;
-   public static String[] higolemLoot = new String[0];
+   public static String[] higolemLoot = new String[]{"srparasites:hijacked_drop;20;1;true", "srparasites:bloody_iron_ingot;20;3;true"};
    private static final String HISKELETON_CATEGORY = "srparasites:hi_skeleton";
    public static float hiskeletonHealthMultiplier = 1.0F;
    public static float hiskeletonDamageMultiplier = 1.0F;
@@ -508,7 +632,7 @@ public class SRPConfigMobs {
    public static float hiskeletonKDResistanceMultiplier = 1.0F;
    public static int hiskeletonSpawnRate = 20;
    public static boolean hiskeletonEnabled = true;
-   public static String[] hiskeletonLoot = new String[0];
+   public static String[] hiskeletonLoot = new String[]{"srparasites:bloody_bone;20;3;true"};
    private static final String ZETMO_CATEGORY = "srparasites:bolster";
    public static float zetmoHealthMultiplier = 1.0F;
    public static float zetmoDamageMultiplier = 1.0F;
@@ -688,6 +812,38 @@ public class SRPConfigMobs {
    public static int inhooMSpawnRate = 15;
    public static boolean inhooMEnabled = true;
    public static String[] inhooMLoot = new String[0];
+   private static final String DONE_CATEGORY = "srparasites:dredge";
+   public static float doneHealthMultiplier = 1.0F;
+   public static float doneDamageMultiplier = 1.0F;
+   public static float doneArmorMultiplier = 1.0F;
+   public static float doneKDResistanceMultiplier = 1.0F;
+   public static int doneSpawnRate = 15;
+   public static boolean doneEnabled = true;
+   public static String[] doneLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   private static final String LEER_CATEGORY = "srparasites:airscrew";
+   public static float leerHealthMultiplier = 1.0F;
+   public static float leerDamageMultiplier = 1.0F;
+   public static float leerArmorMultiplier = 1.0F;
+   public static float leerKDResistanceMultiplier = 1.0F;
+   public static int leerSpawnRate = 15;
+   public static boolean leerEnabled = true;
+   public static String[] leerLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   private static final String QUAC_CATEGORY = "srparasites:worm_carrier";
+   public static float quacHealthMultiplier = 1.0F;
+   public static float quacDamageMultiplier = 1.0F;
+   public static float quacArmorMultiplier = 1.0F;
+   public static float quacKDResistanceMultiplier = 1.0F;
+   public static int quacSpawnRate = 2;
+   public static boolean quacEnabled = true;
+   public static String[] quacLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   private static final String ROND_CATEGORY = "srparasites:carrier_worm";
+   public static float rondHealthMultiplier = 1.0F;
+   public static float rondDamageMultiplier = 1.0F;
+   public static float rondArmorMultiplier = 1.0F;
+   public static float rondKDResistanceMultiplier = 1.0F;
+   public static int rondSpawnRate = 15;
+   public static boolean rondEnabled = true;
+   public static String[] rondLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
    private static final String OMBOO_CATEGORY = "srparasites:bomber_light";
    public static float ombooHealthMultiplier = 1.0F;
    public static float ombooDamageMultiplier = 1.0F;
@@ -709,7 +865,7 @@ public class SRPConfigMobs {
    public static float jinjoDamage = 12.0F;
    public static boolean jinjoEnabled = true;
    public static boolean jinjoGriefing = true;
-   public static String[] jinjoLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   public static String[] jinjoLoot = new String[]{"srparasites:lurecomponent5;80;1;false", "srparasites:hive_scrap;80;7;false"};
    public static String[] jinjoOrbEffects = new String[]{"0;15;4;minecraft:hunger;0;0", "0;120;4;srparasites:needler;0;0", "0;15;4;minecraft:mining_fatigue;0;0", "0;10;4;minecraft:wither;0;0"};
    public static int jinjoMaxY = 256;
    public static String[] jinjoMobs = new String[]{"srparasites:overseer", "srparasites:vigilante", "srparasites:marauder", "srparasites:monarch"};
@@ -718,7 +874,7 @@ public class SRPConfigMobs {
    public static float flamArmorMultiplier = 1.0F;
    public static float flamKDResistanceMultiplier = 1.0F;
    public static boolean flamEnabled = true;
-   public static String[] flamLoot = new String[0];
+   public static String[] flamLoot = new String[]{"srparasites:hive_scrap;80;3;false"};
    private static final String VESTA_CATEGORY = "srparasites:carrier_colony";
    public static float vestaHealthMultiplier = 1.0F;
    public static float vestaDamageMultiplier = 1.0F;
@@ -728,7 +884,7 @@ public class SRPConfigMobs {
    public static int vestacd = 30;
    public static int vestarange = 60;
    public static boolean vestaEnabled = true;
-   public static String[] vestaLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   public static String[] vestaLoot = new String[]{"srparasites:lurecomponent5;80;1;false", "srparasites:hive_scrap;80;7;false"};
    public static String[] vestaOrbEffects = new String[]{"0;15;4;minecraft:hunger;0;0", "0;120;4;srparasites:needler;0;0", "0;15;4;minecraft:mining_fatigue;0;0", "0;10;4;minecraft:wither;0;0"};
    public static String[] vestaeffects = new String[]{"30;3;minecraft:regeneration", "60;2;srparasites:foster", "10;1;srparasites:link"};
    private static final String ELVIA_CATEGORY = "srparasites:wraith";
@@ -739,7 +895,7 @@ public class SRPConfigMobs {
    public static int elviaSpawnRate = 15;
    public static boolean elviaEnabled = true;
    public static double elvianeededhealth = 0.4;
-   public static String[] elviaLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   public static String[] elviaLoot = new String[]{"srparasites:lurecomponent5;80;1;false", "srparasites:hive_scrap;80;7;false"};
    public static String[] elviaOrbEffects = new String[]{"0;15;4;minecraft:hunger;0;0", "0;120;4;srparasites:needler;0;0", "0;15;4;minecraft:mining_fatigue;0;0", "0;10;4;minecraft:wither;0;0", "0;15;-20;minecraft:levitation;0;0"};
    private static final String LENCIA_CATEGORY = "srparasites:bogle";
    public static float lenciaHealthMultiplier = 1.0F;
@@ -750,7 +906,7 @@ public class SRPConfigMobs {
    public static boolean lenciaGriefing = true;
    public static boolean lenciaEnabled = true;
    public static double lencianeededhealth = 0.4;
-   public static String[] lenciaLoot = new String[]{"srparasites:lurecomponent5;70;1;false"};
+   public static String[] lenciaLoot = new String[]{"srparasites:lurecomponent5;70;1;false", "srparasites:hive_scrap;80;7;false"};
    public static String[] lenciaOrbEffects = new String[]{"0;15;4;minecraft:hunger;0;0", "0;120;6;srparasites:needler;0;0", "0;15;4;minecraft:mining_fatigue;0;0", "0;10;4;minecraft:wither;0;0", "0;15;-20;minecraft:levitation;0;0"};
    private static final String PHEON_CATEGORY = "srparasites:haunter";
    public static float pheonHealthMultiplier = 1.0F;
@@ -759,7 +915,7 @@ public class SRPConfigMobs {
    public static float pheonKDResistanceMultiplier = 1.0F;
    public static int pheonSpawnRate = 15;
    public static boolean pheonEnabled = true;
-   public static String[] pheonLoot = new String[]{"srparasites:lurecomponent5;80;1;false"};
+   public static String[] pheonLoot = new String[]{"srparasites:lurecomponent5;80;1;false", "srparasites:hive_scrap;80;7;false"};
    public static String[] pheonOrbEffects = new String[]{"0;15;4;minecraft:hunger;0;0", "0;120;4;srparasites:needler;0;0", "0;15;4;minecraft:mining_fatigue;0;0", "0;10;4;minecraft:wither;0;0"};
    private static final String CRUXA_CATEGORY = "srparasites:cruxa";
    public static float cruxaHealthMultiplier = 1.0F;
@@ -771,6 +927,8 @@ public class SRPConfigMobs {
    public static String[] cruxaLoot = new String[0];
    public static double cruxaDamageGain = 0.12;
    public static int cruxaDamageCap = 10;
+   public static int cruxMinGrowTime = 20;
+   public static int cruxMaxGrowTime = 60;
    private static final String HEED_CATEGORY = "srparasites:heed";
    public static float heedHealthMultiplier = 1.0F;
    public static float heedDamageMultiplier = 1.0F;
@@ -788,11 +946,12 @@ public class SRPConfigMobs {
    public static float lumadapteddamage = 0.0F;
    public static float lumadaptedarmor = 0.0F;
    public static float lumadaptedkdresistance = 0.0F;
-   public static String[] lumadaptedloot = new String[]{"srparasites:ada_devourer_drop;40;4;true", "srparasites:lurecomponent4;30;3;false", "srparasites:bone;10;2;true"};
+   public static String[] lumadaptedloot = new String[]{"srparasites:ada_devourer_drop;40;4;true", "srparasites:lurecomponent4;30;3;false", "srparasites:bone;10;2;true", "srpmeshi:devourercala;50;1;true"};
    public static int lumSpawnRate = 15;
    public static int lumASpawnRate = 0;
    public static boolean lumEnabled = true;
-   public static String[] lumLoot = new String[]{"srparasites:ada_devourer_drop;40;2;true", "srparasites:lurecomponent3;40;2;false", "srparasites:bone;10;1;true"};
+   public static boolean lumWaterPlacement = true;
+   public static String[] lumLoot = new String[]{"srparasites:ada_devourer_drop;40;2;true", "srparasites:lurecomponent3;40;2;false", "srparasites:bone;10;1;true", "srpmeshi:devourercala;30;1;true"};
    private static final String NAK_CATEGORY = "srparasites:seizer";
    public static float nakHealthMultiplier = 1.0F;
    public static float nakDamageMultiplier = 1.0F;
@@ -814,7 +973,6 @@ public class SRPConfigMobs {
    public static int venkrolCooldown = 10;
    public static int venkrollimit = 4;
    public static int venkrolTotalActiveMobs = 4;
-   public static int venkrolBlockTime = 60;
    public static String[] venkrolmoblist = new String[]{"ground;srparasites:rupter;1;1"};
    public static String[] venkrolLoot = new String[]{"srparasites:beckon_drop;20;3;true"};
    public static int venkrolCAMinimumV = 4;
@@ -827,7 +985,6 @@ public class SRPConfigMobs {
    public static int venkrolsiiCooldown = 12;
    public static int venkrolsiilimit = 3;
    public static int venkrolsiiTotalActiveMobs = 9;
-   public static int venkrolsiiBlockTime = 55;
    public static String[] venkrolsiimoblist = new String[]{"ground;srparasites:sim_human;0.2;3", "ground;srparasites:sim_cow;0.2;3", "ground;srparasites:sim_sheep;0.2;3", "ground;srparasites:sim_wolf;0.2;3", "ground;srparasites:sim_bigspider;0.2;3", "ground;srparasites:sim_pig;0.2;3", "ground;srparasites:sim_villager;0.2;3", "ground;srparasites:sim_horse;0.2;3", "ground;srparasites:sim_bear;0.2;3", "ground;srparasites:sim_enderman;0.2;3", "ground;srparasites:rupter;0.1;1", "air;srparasites:carrier_flying;0.3;3"};
    public static String[] venkrolsiiLoot = new String[]{"srparasites:beckon_drop;60;7;true"};
    public static int venkrolsiiCAMinimumV = 4;
@@ -840,7 +997,6 @@ public class SRPConfigMobs {
    public static int venkrolsiiiCooldown = 14;
    public static int venkrolsiiilimit = 2;
    public static int venkrolsiiiTotalActiveMobs = 12;
-   public static int venkrolsiiiBlockTime = 50;
    public static String[] venkrolsiiimoblist = new String[]{"ground;srparasites:pri_summoner;0.2;6", "ground;srparasites:pri_manducater;0.4;6", "ground;srparasites:pri_bolster;0.1;6", "ground;srparasites:pri_reeker;0.4;6", "ground;srparasites:pri_longarms;0.4;6", "ground;srparasites:pri_arachnida;0.4;6", "ground;srparasites:pri_vermin;0.3;6", "ground;srparasites:pri_tozoon;0.3;3", "ground;srparasites:sim_human;0.2;3", "ground;srparasites:sim_cow;0.2;3", "ground;srparasites:sim_sheep;0.2;3", "ground;srparasites:sim_wolf;0.2;3", "ground;srparasites:sim_bigspider;0.2;3", "ground;srparasites:sim_pig;0.2;3", "ground;srparasites:sim_villager;0.2;3", "ground;srparasites:sim_horse;0.2;3", "ground;srparasites:sim_bear;0.2;3", "ground;srparasites:sim_enderman;0.2;3", "ground;srparasites:carrier_heavy;0.2;6", "ground;srparasites:rupter;0.1;1", "ground;srparasites:vigilante;0.2;6", "ground;srparasites:warden;0.2;6", "air;srparasites:overseer;0.2;6", "air;srparasites:bomber_light;0.2;6", "air;srparasites:carrier_flying;0.5;3", "air;srparasites:pri_yelloweye;0.5;6"};
    public static String[] venkrolsiiiLoot = new String[]{"srparasites:beckon_drop;80;10;true"};
    public static int venkrolsiiiCAMinimumV = 4;
@@ -887,28 +1043,28 @@ public class SRPConfigMobs {
    public static float leemHealthMultiplier = 1.0F;
    public static float leemDamageMultiplier = 1.0F;
    public static float leemArmorMultiplier = 1.0F;
-   public static int leemRange = 4;
+   public static int leemRange = 16;
    public static int leemRangeEffect = 20;
    public static int leemCooldown = 12;
    public static int leemlimit = 3;
    public static float leemsiiHealthMultiplier = 1.0F;
    public static float leemsiiDamageMultiplier = 1.0F;
    public static float leemsiiArmorMultiplier = 1.0F;
-   public static int leemsiiRange = 7;
+   public static int leemsiiRange = 32;
    public static int leemsiiRangeEffect = 30;
    public static int leemsiiCooldown = 10;
    public static int leemsiilimit = 4;
    public static float leemsiiiHealthMultiplier = 1.0F;
    public static float leemsiiiDamageMultiplier = 1.0F;
    public static float leemsiiiArmorMultiplier = 1.0F;
-   public static int leemsiiiRange = 11;
+   public static int leemsiiiRange = 48;
    public static int leemsiiiRangeEffect = 40;
    public static int leemsiiiCooldown = 8;
    public static int leemsiiilimit = 5;
    public static float leemsivHealthMultiplier = 1.0F;
    public static float leemsivDamageMultiplier = 1.0F;
    public static float leemsivArmorMultiplier = 1.0F;
-   public static int leemsivRange = 14;
+   public static int leemsivRange = 128;
    public static int leemsivRangeEffect = 56;
    public static int leemsivCooldown = 6;
    public static int leemsivlimit = 6;
@@ -930,11 +1086,24 @@ public class SRPConfigMobs {
    public static float hebluArmorMultiplier = 1.0F;
    public static float hebluKDResistanceMultiplier = 1.0F;
    public static int hebluSpawnRate = 1;
+   public static int hebluLightBarrageCount = 20;
    public static boolean hebluEnabled = true;
-   public static String[] hebluLoot = new String[0];
+   public static boolean hebluDebugSpecialAttack = false;
+   public static String[] hebluLoot = new String[]{"srparasites:false_apple;100;1;true", "srparasites:trophy_boom_orb;100;1;true"};
+   private static final String KIRIN_CATEGORY = "srparasites:kirin";
+   public static float kirinHealthMultiplier = 1.0F;
+   public static float kirinDamageMultiplier = 1.0F;
+   public static float kirinArmorMultiplier = 1.0F;
+   public static float kirinKDResistanceMultiplier = 1.0F;
+   public static boolean kirinDebugTargetCreativePlayers = false;
+   public static boolean kirinDebugTargetPlayerIfNoTarget = false;
+   public static int kirinSpawnRate = 1;
+   public static boolean kirinEnabled = true;
+   public static boolean kirinDebugSpecialAttack = false;
+   public static String[] kirinLoot = new String[]{"srparasites:trophy_void_orb;100;1;true"};
 
    private static void initGeneralMobsConfig(Configuration cfg) {
-      cfg.addCustomCategoryComment("configuration_mobs", "Mob configuration \nVersion:1.9.21\n \nEntities IDs: \nsrparasites:sim_bigspider \nsrparasites:sim_human \nsrparasites:sim_cow \nsrparasites:sim_sheep \nsrparasites:sim_wolf \nsrparasites:sim_pig \nsrparasites:sim_villager \nsrparasites:sim_adventurer \nsrparasites:sim_horse \nsrparasites:sim_bear \nsrparasites:sim_enderman \nsrparasites:sim_dragone \nsrparasites:sim_sheephead \nsrparasites:sim_wolfhead \nsrparasites:sim_cowhead \nsrparasites:sim_pighead \nsrparasites:sim_villagerhead \nsrparasites:sim_horsehead \nsrparasites:sim_humanhead \nsrparasites:sim_endermanhead \nsrparasites:sim_dragonehead \nsrparasites:sim_adventurerhead \nsrparasites:fer_bear \nsrparasites:fer_cow \nsrparasites:fer_enderman \nsrparasites:fer_horse \nsrparasites:fer_human \nsrparasites:fer_pig \nsrparasites:fer_sheep \nsrparasites:fer_villager \nsrparasites:fer_wolf \nsrparasites:hi_blaze \nsrparasites:hi_golem \nsrparasites:hi_skeleton \nsrparasites:incompleteform_small \nsrparasites:incompleteform_medium \nsrparasites:carrier_heavy \nsrparasites:carrier_light \nsrparasites:buglin \nsrparasites:carrier_flying \nsrparasites:rupter \nsrparasites:movingflesh \nsrparasites:worker \nsrparasites:mangler \nsrparasites:gnat \nsrparasites:beckon_si \nsrparasites:beckon_sii \nsrparasites:beckon_siii \nsrparasites:beckon_siv \nsrparasites:dispatcherten \nsrparasites:dispatcher_si \nsrparasites:dispatcher_sii \nsrparasites:dispatcher_siii \nsrparasites:dispatcher_siv \nsrparasites:kyphosis \nsrparasites:sentry \nsrparasites:seizer \nsrparasites:worm \nsrparasites:host \nsrparasites:hostii \nsrparasites:heed \nsrparasites:crux \nsrparasites:thrall \nsrparasites:pri_longarms \nsrparasites:pri_manducater \nsrparasites:pri_reeker \nsrparasites:pri_yelloweye \nsrparasites:pri_summoner \nsrparasites:pri_bolster \nsrparasites:pri_arachnida \nsrparasites:pri_devourer \nsrparasites:pri_tozoon \nsrparasites:pri_vermin \nsrparasites:ada_longarms \nsrparasites:ada_manducater \nsrparasites:ada_reeker \nsrparasites:ada_yelloweye \nsrparasites:ada_summoner \nsrparasites:ada_bolster \nsrparasites:ada_arachnida \nsrparasites:overseer \nsrparasites:vigilante \nsrparasites:warden \nsrparasites:bomber_light \nsrparasites:marauder \nsrparasites:monarch \nsrparasites:grunt \nsrparasites:bomber_heavy \nsrparasites:wraith \nsrparasites:bogle \nsrparasites:haunter \nsrparasites:carrier_colony \nsrparasites:succor \nsrparasites:seeker \nsrparasites:architect \nsrparasites:anc_dreadnaut \nsrparasites:anc_overlord \nsrparasites:anc_pod \nsrparasites:anc_dreadnaut_ten \nsrparasites:pullingball \nsrparasites:webball \nsrparasites:spineball \nsrparasites:nadeball \nsrparasites:salivaball \nsrparasites:ballball \nsrparasites:ancientball \nsrparasites:homming \nsrparasites:antiinfestedblock \nsrparasites:biomassball \nsrparasites:missile \nsrparasites:balltall \nsrparasites:ballmall \nsrparasites:kirin \nsrparasites:draconite \nsrparasites:orb \nsrparasites:source \nsrparasites:remain \nsrparasites:bomb \nsrparasites:cloudtoxic \nsrparasites:biomass \nsrparasites:gore \nsrparasites:tendril \nsrparasites:scent \nsrparasites:wave \nsrparasites:waveshock \nsrparasites:nade \n");
+      cfg.addCustomCategoryComment("configuration_mobs", "Mob configuration \nVersion:1.10.9\n \nEntities IDs: \nsrparasites:sim_bigspider \nsrparasites:sim_human \nsrparasites:sim_cow \nsrparasites:sim_sheep \nsrparasites:sim_wolf \nsrparasites:sim_pig \nsrparasites:sim_villager \nsrparasites:sim_adventurer \nsrparasites:sim_horse \nsrparasites:sim_bear \nsrparasites:sim_enderman \nsrparasites:sim_dragone \nsrparasites:sim_sheephead \nsrparasites:sim_wolfhead \nsrparasites:sim_cowhead \nsrparasites:sim_pighead \nsrparasites:sim_villagerhead \nsrparasites:sim_horsehead \nsrparasites:sim_humanhead \nsrparasites:sim_endermanhead \nsrparasites:sim_dragonehead \nsrparasites:sim_adventurerhead \nsrparasites:fer_bear \nsrparasites:fer_cow \nsrparasites:fer_enderman \nsrparasites:fer_horse \nsrparasites:fer_human \nsrparasites:fer_pig \nsrparasites:fer_sheep \nsrparasites:fer_villager \nsrparasites:fer_wolf \nsrparasites:hi_blaze \nsrparasites:hi_golem \nsrparasites:hi_skeleton \nsrparasites:incompleteform_small \nsrparasites:incompleteform_medium \nsrparasites:carrier_heavy \nsrparasites:carrier_light \nsrparasites:buglin \nsrparasites:carrier_flying \nsrparasites:rupter \nsrparasites:movingflesh \nsrparasites:worker \nsrparasites:mangler \nsrparasites:gnat \nsrparasites:beckon_si \nsrparasites:beckon_sii \nsrparasites:beckon_siii \nsrparasites:beckon_siv \nsrparasites:dispatcherten \nsrparasites:dispatcher_si \nsrparasites:dispatcher_sii \nsrparasites:dispatcher_siii \nsrparasites:dispatcher_siv \nsrparasites:kyphosis \nsrparasites:sentry \nsrparasites:seizer \nsrparasites:worm \nsrparasites:host \nsrparasites:hostii \nsrparasites:heed \nsrparasites:crux \nsrparasites:thrall \nsrparasites:pri_longarms \nsrparasites:pri_manducater \nsrparasites:pri_reeker \nsrparasites:pri_yelloweye \nsrparasites:pri_summoner \nsrparasites:pri_bolster \nsrparasites:pri_arachnida \nsrparasites:pri_devourer \nsrparasites:pri_tozoon \nsrparasites:pri_vermin \nsrparasites:ada_longarms \nsrparasites:ada_manducater \nsrparasites:ada_reeker \nsrparasites:ada_yelloweye \nsrparasites:ada_summoner \nsrparasites:ada_bolster \nsrparasites:ada_arachnida \nsrparasites:overseer \nsrparasites:vigilante \nsrparasites:warden \nsrparasites:bomber_light \nsrparasites:marauder \nsrparasites:monarch \nsrparasites:grunt \nsrparasites:bomber_heavy \nsrparasites:wraith \nsrparasites:bogle \nsrparasites:haunter \nsrparasites:carrier_colony \nsrparasites:succor \nsrparasites:seeker \nsrparasites:architect \nsrparasites:anc_dreadnaut \nsrparasites:anc_overlord \nsrparasites:anc_pod \nsrparasites:anc_dreadnaut_ten \nsrparasites:pullingball \nsrparasites:webball \nsrparasites:spineball \nsrparasites:nadeball \nsrparasites:salivaball \nsrparasites:ballball \nsrparasites:ancientball \nsrparasites:homming \nsrparasites:antiinfestedblock \nsrparasites:biomassball \nsrparasites:missile \nsrparasites:balltall \nsrparasites:ballmall \nsrparasites:kirin \nsrparasites:draconite \nsrparasites:orb \nsrparasites:source \nsrparasites:remain \nsrparasites:bomb \nsrparasites:cloudtoxic \nsrparasites:biomass \nsrparasites:gore \nsrparasites:tendril \nsrparasites:scent \nsrparasites:wave \nsrparasites:waveshock \nsrparasites:nade \n");
    }
 
    private static void initShycoConfig(Configuration cfg) {
@@ -957,6 +1126,46 @@ public class SRPConfigMobs {
       shycoadaptedloot = cfg.getStringList("Stage Adapted loot Table", "srparasites:longarms", shycoadaptedloot, "Items you want the Adapted Longarms to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       shycoASpawnRate = cfg.getInt("Stage Adapted spawnweight", "srparasites:longarms", shycoASpawnRate, 0, 100, "Spawn rate for Adapted Longarms (This value is ignored if Evolution Phases are enabled, it has its own option).");
       shycoadaptedOrbEffects = cfg.getStringList("Stage Adapted Orb Effects", "srparasites:longarms", shycoadaptedOrbEffects, "Orb effects " + orb);
+   }
+
+   private static void initGimConfig(Configuration cfg) {
+      String orb = " Ex. \"0;60;2;minecraft:fire_resistance;4;3\" Where: \n \"0\" mode of applying, 0 to non parasite mobs, 1 to self, 2 to parasite mobs, \n \"60\" potion duration in seconds, \n \"2\" potion amplifier, \n \"minecraft:fire_resistance\" potion itself, \n \"4\" if != 0 then amplifier += (mobs inside the orb / this value), \n \"3\" if != 0 then amplifier += (mobs inside the orb / this value) * 20. \n";
+      cfg.addCustomCategoryComment("srparasites:viscera", "Viscera \n Base Health: " + SRPAttributes.GIM_HEALTH + " \n Base Damage: " + SRPAttributes.GIM_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.GIM_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.GIM_KD_RESISTANCE);
+      gimEnabled = cfg.getBoolean("Primitive Viscera Enabled", "srparasites:viscera", gimEnabled, "Set to false if you want to disable Primitive Viscera.");
+      gimHealthMultiplier = cfg.getFloat("Primitive Viscera" + health, "srparasites:viscera", 1.0F, 0.01F, 100.0F, "Health multiplier for Primitive Viscera.");
+      gimDamageMultiplier = cfg.getFloat("Primitive Viscera" + damage, "srparasites:viscera", 1.0F, 0.01F, 100.0F, "Damage multiplier for Primitive Viscera.");
+      gimArmorMultiplier = cfg.getFloat("Primitive Viscera" + armor, "srparasites:viscera", 1.0F, 0.01F, 100.0F, "Armor multiplier for Primitive Viscera.");
+      gimKDResistanceMultiplier = cfg.getFloat("Primitive Viscera" + kd, "srparasites:viscera", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Primitive Viscera.");
+      gimSpawnRate = cfg.getInt("Primitive Viscera SpawnWeight", "srparasites:viscera", gimSpawnRate, 0, 100, "Spawn rate for Primitive Viscera (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      gimLoot = cfg.getStringList("Primitive Viscera Loot Table", "srparasites:viscera", gimLoot, "Items you want the Primitive Viscera to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+      gimOrbEffects = cfg.getStringList("Primitive Viscera Orb Effects", "srparasites:viscera", gimOrbEffects, "Orb effects " + orb);
+      gimadaptedhealth = cfg.getFloat("Stage Adapted additional Health", "srparasites:viscera", gimadaptedhealth, 0.01F, 100.0F, "Additional health for Adapted Viscera.");
+      gimadapteddamage = cfg.getFloat("Stage Adapted additional Damage", "srparasites:viscera", gimadapteddamage, 0.01F, 100.0F, "Additional damage for Adapted Viscera.");
+      gimadaptedarmor = cfg.getFloat("Stage Adapted additional Armor", "srparasites:viscera", gimadaptedarmor, 0.01F, 100.0F, "Additional armor for Adapted Viscera.");
+      gimadaptedkdresistance = cfg.getFloat("Stage Adapted additional Knockback Resistance", "srparasites:viscera", gimadaptedkdresistance, 0.01F, 100.0F, "Additional Knockback Resistance for Adapted Viscera.");
+      gimadaptedloot = cfg.getStringList("Stage Adapted loot Table", "srparasites:viscera", gimadaptedloot, "Items you want the Adapted Viscera to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+      gimASpawnRate = cfg.getInt("Stage Adapted spawnweight", "srparasites:viscera", gimASpawnRate, 0, 100, "Spawn rate for Adapted Viscera (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      gimadaptedOrbEffects = cfg.getStringList("Stage Adapted Orb Effects", "srparasites:viscera", gimadaptedOrbEffects, "Orb effects " + orb);
+   }
+
+   private static void initZaaConfig(Configuration cfg) {
+      String orb = " Ex. \"0;60;2;minecraft:fire_resistance;4;3\" Where: \n \"0\" mode of applying, 0 to non parasite mobs, 1 to self, 2 to parasite mobs, \n \"60\" potion duration in seconds, \n \"2\" potion amplifier, \n \"minecraft:fire_resistance\" potion itself, \n \"4\" if != 0 then amplifier += (mobs inside the orb / this value), \n \"3\" if != 0 then amplifier += (mobs inside the orb / this value) * 20. \n";
+      cfg.addCustomCategoryComment("srparasites:burrower", "Burrower \n Base Health: " + SRPAttributes.ZAA_HEALTH + " \n Base Damage: " + SRPAttributes.ZAA_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.ZAA_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.ZAA_KD_RESISTANCE);
+      zaaEnabled = cfg.getBoolean("Primitive Burrower Enabled", "srparasites:burrower", zaaEnabled, "Set to false if you want to disable Primitive Burrower.");
+      zaaHealthMultiplier = cfg.getFloat("Primitive Burrower" + health, "srparasites:burrower", 1.0F, 0.01F, 100.0F, "Health multiplier for Primitive Burrower.");
+      zaaDamageMultiplier = cfg.getFloat("Primitive Burrower" + damage, "srparasites:burrower", 1.0F, 0.01F, 100.0F, "Damage multiplier for Primitive Burrower.");
+      zaaArmorMultiplier = cfg.getFloat("Primitive Burrower" + armor, "srparasites:burrower", 1.0F, 0.01F, 100.0F, "Armor multiplier for Primitive Burrower.");
+      zaaKDResistanceMultiplier = cfg.getFloat("Primitive Burrower" + kd, "srparasites:burrower", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Primitive Burrower.");
+      zaaSpawnRate = cfg.getInt("Primitive Burrower SpawnWeight", "srparasites:burrower", zaaSpawnRate, 0, 100, "Spawn rate for Primitive Burrower (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      zaaLoot = cfg.getStringList("Primitive Burrower Loot Table", "srparasites:burrower", zaaLoot, "Items you want the Primitive Burrower to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+      zaaOrbEffects = cfg.getStringList("Primitive Burrower Orb Effects", "srparasites:burrower", zaaOrbEffects, "Orb effects " + orb);
+      zaaadaptedhealth = cfg.getFloat("Stage Adapted additional Health", "srparasites:burrower", zaaadaptedhealth, 0.01F, 100.0F, "Additional health for Adapted Burrower.");
+      zaaadapteddamage = cfg.getFloat("Stage Adapted additional Damage", "srparasites:burrower", zaaadapteddamage, 0.01F, 100.0F, "Additional damage for Adapted Burrower.");
+      zaaadaptedarmor = cfg.getFloat("Stage Adapted additional Armor", "srparasites:burrower", zaaadaptedarmor, 0.01F, 100.0F, "Additional armor for Adapted Burrower.");
+      zaaadaptedkdresistance = cfg.getFloat("Stage Adapted additional Knockback Resistance", "srparasites:burrower", zaaadaptedkdresistance, 0.01F, 100.0F, "Additional Knockback Resistance for Adapted Burrower.");
+      zaaadaptedloot = cfg.getStringList("Stage Adapted loot Table", "srparasites:burrower", zaaadaptedloot, "Items you want the Adapted Burrower to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+      zaaASpawnRate = cfg.getInt("Stage Adapted spawnweight", "srparasites:burrower", zaaASpawnRate, 0, 100, "Spawn rate for Adapted Burrower (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      zaaadaptedOrbEffects = cfg.getStringList("Stage Adapted Orb Effects", "srparasites:burrower", zaaadaptedOrbEffects, "Orb effects " + orb);
    }
 
    private static void initdorpaConfig(Configuration cfg) {
@@ -1125,6 +1334,7 @@ public class SRPConfigMobs {
       noglaSpawnRate = cfg.getInt("Primitive Reeker SpawnWeight", "srparasites:reeker", noglaSpawnRate, 0, 100, "Spawn rate for Primitive Reeker (This value is ignored if Evolution Phases are enabled, it has its own option).");
       noglaLoot = cfg.getStringList("Primitive Reeker Loot Table", "srparasites:reeker", noglaLoot, "Items you want the Primitive Reeker to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       noglaOrbEffects = cfg.getStringList("Primitive Reeker Orb Effects", "srparasites:reeker", noglaOrbEffects, "Orb effects " + orb);
+      noglaRicardoVariantEnabled = cfg.getBoolean("Enable Ricardo variant", "srparasites:reeker", noglaRicardoVariantEnabled, "If false, naming a Reeker \"Ricardo\" will not transform it into the Ricardo variant.");
       noglaadaptedhealth = cfg.getFloat("Stage Adapted additional Health", "srparasites:reeker", noglaadaptedhealth, 0.01F, 100.0F, "Additional health for Adapted Reeker.");
       noglaadapteddamage = cfg.getFloat("Stage Adapted additional Damage", "srparasites:reeker", noglaadapteddamage, 0.01F, 100.0F, "Additional damage for Adapted Reeker.");
       noglaadaptedarmor = cfg.getFloat("Stage Adapted additional Armor", "srparasites:reeker", noglaadaptedarmor, 0.01F, 100.0F, "Additional armor for Adapted Reeker.");
@@ -1191,6 +1401,19 @@ public class SRPConfigMobs {
       ataMinDamage = cfg.getFloat("Gnat Minimum Damage", "srparasites:gnat", ataMinDamage, 0.0F, 1024.0F, "Minimum Damage for Gnat.");
    }
 
+   private static void initviinConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:lice", "Lice \n Base Health: " + SRPAttributes.VIIN_HEALTH + " \n Base Damage: " + SRPAttributes.VIIN_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.VIIN_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.VIIN_KD_RESISTANCE);
+      viinEnabled = cfg.getBoolean("Lice Enabled", "srparasites:lice", viinEnabled, "Set to false if you want to disable Lice.");
+      viinHealthMultiplier = cfg.getFloat("Lice" + health, "srparasites:lice", 1.0F, 0.01F, 100.0F, "Health multiplier for Lice.");
+      viinDamageMultiplier = cfg.getFloat("Lice" + damage, "srparasites:lice", 1.0F, 0.01F, 100.0F, "Damage multiplier for Lice.");
+      viinArmorMultiplier = cfg.getFloat("Lice" + armor, "srparasites:lice", 1.0F, 0.01F, 100.0F, "Armor multiplier for Lice.");
+      viinKDResistanceMultiplier = cfg.getFloat("Lice" + kd, "srparasites:lice", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Lice.");
+      viinSpawnRate = cfg.getInt("Lice SpawnWeight", "srparasites:lice", viinSpawnRate, 0, 100, "Spawn rate for Lice (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      viinLoot = cfg.getStringList("Lice Loot Table", "srparasites:lice", viinLoot, "Items you want the Lice to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+      viinAnimalAttacking = cfg.getBoolean("Lice Passive Mob Attacking", "srparasites:lice", viinAnimalAttacking, "Set to false if you don't want the Lice to attack passive mobs.");
+      viinMinDamage = cfg.getFloat("Lice Minimum Damage", "srparasites:lice", viinMinDamage, 0.0F, 1024.0F, "Minimum Damage for Lice.");
+   }
+
    private static void inithostConfig(Configuration cfg) {
       cfg.addCustomCategoryComment("srparasites:host", "Host \n Base Health: " + SRPAttributes.HOST_HEALTH + " \n Base Damage: " + SRPAttributes.HOST_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.HOST_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.HOST_KD_RESISTANCE);
       hostEnabled = cfg.getBoolean("Host Enabled", "srparasites:host", hostEnabled, "Set to false if you want to disable Host.");
@@ -1236,7 +1459,7 @@ public class SRPConfigMobs {
       infbearArmorMultiplier = cfg.getFloat("Assimilated Bear" + armor, "srparasites:sim_bear", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Bear.");
       infbearKDResistanceMultiplier = cfg.getFloat("Assimilated Bear" + kd, "srparasites:sim_bear", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Bear.");
       infbearSpawnRate = cfg.getInt("Assimilated Bear SpawnWeight", "srparasites:sim_bear", infbearSpawnRate, 0, 100, "Spawn rate for Assimilated Bear (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infbearCanSpawnAssimilatedNat = cfg.getInt("Assimilated Bear Needed Assimilation Value", "srparasites:sim_bear", infbearCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infbearCanSpawnAssimilatedNat = cfg.getInt("Assimilated Bear Needed Assimilation Value", "srparasites:sim_bear", infbearCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infbearLoot = cfg.getStringList("Assimilated Bear Loot Table", "srparasites:sim_bear", infbearLoot, "Items you want the Assimilated Bear to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
    }
 
@@ -1246,9 +1469,10 @@ public class SRPConfigMobs {
       infendermanHealthMultiplier = cfg.getFloat("Assimilated Enderman" + health, "srparasites:sim_enderman", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimilated Enderman.");
       infendermanDamageMultiplier = cfg.getFloat("Assimilated Enderman" + damage, "srparasites:sim_enderman", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimilated Enderman.");
       infendermanArmorMultiplier = cfg.getFloat("Assimilated Enderman" + armor, "srparasites:sim_enderman", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Enderman.");
+      infendermanTeleDist = cfg.getFloat("Assimilated Enderman Minimum Teleport Distance", "srparasites:sim_enderman", 8.0F, 0.01F, 20.0F, "How close the Assimilated Enderman can teleport to targets.");
       infendermanKDResistanceMultiplier = cfg.getFloat("Assimilated Enderman" + kd, "srparasites:sim_enderman", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Enderman.");
       infendermanSpawnRate = cfg.getInt("Assimilated Enderman SpawnWeight", "srparasites:sim_enderman", infendermanSpawnRate, 0, 100, "Spawn rate for Assimilated Enderman (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infendermanCanSpawnAssimilatedNat = cfg.getInt("Assimilated Enderman Needed Assimilation Value", "srparasites:sim_enderman", infendermanCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infendermanCanSpawnAssimilatedNat = cfg.getInt("Assimilated Enderman Needed Assimilation Value", "srparasites:sim_enderman", infendermanCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infendermanLoot = cfg.getStringList("Assimilated Enderman Loot Table", "srparasites:sim_enderman", infendermanLoot, "Items you want the Assimilated Enderman to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infendermanteleally = cfg.getBoolean("Assimilated Enderman Teleport Parasites", "srparasites:sim_enderman", infendermanteleally, "Set to false if you don't want the Assimilated Enderman to teleport other parasites.");
       infendermantelefreq = cfg.getInt("Assimilated Enderman Teleport Frequency", "srparasites:sim_enderman", infendermantelefreq, 0, 2147483640, "The lower the number, the more the Assimilated Enderman will teleport.");
@@ -1269,7 +1493,7 @@ public class SRPConfigMobs {
       infhumanArmorMultiplier = cfg.getFloat("Assimilated Human" + armor, "srparasites:sim_human", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Human.");
       infhumanKDResistanceMultiplier = cfg.getFloat("Assimilated Human" + kd, "srparasites:sim_human", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Human.");
       infhumanSpawnRate = cfg.getInt("Assimilated Human SpawnWeight", "srparasites:sim_human", infhumanSpawnRate, 0, 100, "Spawn rate for Assimilated Human (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infhumanCanSpawnAssimilatedNat = cfg.getInt("Assimilated Human Needed Assimilation Value", "srparasites:sim_human", infhumanCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infhumanCanSpawnAssimilatedNat = cfg.getInt("Assimilated Human Needed Assimilation Value", "srparasites:sim_human", infhumanCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infhumanLoot = cfg.getStringList("Assimilated Human Loot Table", "srparasites:sim_human", infhumanLoot, "Items you want the Assimilated Human to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infhumanheadLoot = cfg.getStringList("Assimilated Human Head Loot Table", "srparasites:sim_human", infhumanheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infhumanHealthHead = cfg.getFloat("Assimilated Human Head Health", "srparasites:sim_human", infhumanHealthHead, 0.01F, 100.0F, "Percentage of health it will have fron the host.");
@@ -1286,7 +1510,7 @@ public class SRPConfigMobs {
       infsquidArmorMultiplier = cfg.getFloat("Assimilated Squid" + armor, "srparasites:sim_squid", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Squid.");
       infsquidKDResistanceMultiplier = cfg.getFloat("Assimilated Squid" + kd, "srparasites:sim_squid", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Squid.");
       infsquidSpawnRate = cfg.getInt("Assimilated Squid SpawnWeight", "srparasites:sim_squid", infsquidSpawnRate, 0, 100, "Spawn rate for Assimilated Squid (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infsquidCanSpawnAssimilatedNat = cfg.getInt("Assimilated Squid Needed Assimilation Value", "srparasites:sim_squid", infsquidCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infsquidCanSpawnAssimilatedNat = cfg.getInt("Assimilated Squid Needed Assimilation Value", "srparasites:sim_squid", infsquidCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infsquidLoot = cfg.getStringList("Assimilated Squid Loot Table", "srparasites:sim_squid", infsquidLoot, "Items you want the Assimilated Squid to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
    }
 
@@ -1299,7 +1523,7 @@ public class SRPConfigMobs {
       infcowArmorMultiplier = cfg.getFloat("Assimilated Cow" + armor, "srparasites:sim_cow", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Cow.");
       infcowKDResistanceMultiplier = cfg.getFloat("Assimilated Cow" + kd, "srparasites:sim_cow", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Cow.");
       infcowSpawnRate = cfg.getInt("Assimilated Cow SpawnWeight", "srparasites:sim_cow", infcowSpawnRate, 0, 100, "Spawn rate for Assimilated Cow (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infcowCanSpawnAssimilatedNat = cfg.getInt("Assimilated Cow Needed Assimilation Value", "srparasites:sim_cow", infcowCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infcowCanSpawnAssimilatedNat = cfg.getInt("Assimilated Cow Needed Assimilation Value", "srparasites:sim_cow", infcowCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infcowLoot = cfg.getStringList("Assimilated Cow Loot Table", "srparasites:sim_cow", infcowLoot, "Items you want the Assimilated Cow to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infcowmob = cfg.getString("Assimilated Cow Mobs Inside", "srparasites:sim_cow", infcowmob, "Mob the Assimilated Cow spawns when killed." + mobTable);
       infcowheadLoot = cfg.getStringList("Assimilated Cow Head Loot Table", "srparasites:sim_cow", infcowheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1317,7 +1541,7 @@ public class SRPConfigMobs {
       infsheepArmorMultiplier = cfg.getFloat("Assimilated Sheep" + armor, "srparasites:sim_sheep", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Sheep.");
       infsheepKDResistanceMultiplier = cfg.getFloat("Assimilated Sheep" + kd, "srparasites:sim_sheep", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Sheep.");
       infsheepSpawnRate = cfg.getInt("Assimilated Sheep SpawnWeight", "srparasites:sim_sheep", infsheepSpawnRate, 0, 100, "Spawn rate for Assimilated Sheep (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infsheepCanSpawnAssimilatedNat = cfg.getInt("Assimilated Sheep Needed Assimilation Value", "srparasites:sim_sheep", infsheepCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infsheepCanSpawnAssimilatedNat = cfg.getInt("Assimilated Sheep Needed Assimilation Value", "srparasites:sim_sheep", infsheepCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infsheepLoot = cfg.getStringList("Assimilated Sheep Loot Table", "srparasites:sim_sheep", infsheepLoot, "Items you want the Assimilated Sheep to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infsheepmob = cfg.getString("Assimilated Sheep Mobs Inside", "srparasites:sim_sheep", infsheepmob, "Mob the Assimilated Sheep spawns when killed." + mobTable);
       infsheepheadLoot = cfg.getStringList("Assimilated Sheep Head Loot Table", "srparasites:sim_sheep", infsheepheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1335,7 +1559,7 @@ public class SRPConfigMobs {
       infwolfArmorMultiplier = cfg.getFloat("Assimilated Wolf" + armor, "srparasites:sim_wolf", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Wolf.");
       infwolfKDResistanceMultiplier = cfg.getFloat("Assimilated Wolf" + kd, "srparasites:sim_wolf", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Wolf.");
       infwolfSpawnRate = cfg.getInt("Assimilated Wolf SpawnWeight", "srparasites:sim_wolf", infwolfSpawnRate, 0, 100, "Spawn rate for Assimilated Wolf (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infwolfCanSpawnAssimilatedNat = cfg.getInt("Assimilated Wolf Needed Assimilation Value", "srparasites:sim_wolf", infwolfCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infwolfCanSpawnAssimilatedNat = cfg.getInt("Assimilated Wolf Needed Assimilation Value", "srparasites:sim_wolf", infwolfCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infwolfLoot = cfg.getStringList("Assimilated Wolf Loot Table", "srparasites:sim_wolf", infwolfLoot, "Items you want the Assimilated Wolf to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infwolfmob = cfg.getString("Assimilated Wolf Mobs Inside", "srparasites:sim_wolf", infwolfmob, "Mob the Assimilated Wolf spawns when killed." + mobTable);
       infwolfheadLoot = cfg.getStringList("Assimilated Wolf Head Loot Table", "srparasites:sim_wolf", infwolfheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1353,7 +1577,7 @@ public class SRPConfigMobs {
       infpigArmorMultiplier = cfg.getFloat("Assimilated Pig" + armor, "srparasites:sim_pig", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Pig.");
       infpigKDResistanceMultiplier = cfg.getFloat("Assimilated Pig" + kd, "srparasites:sim_pig", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Pig.");
       infpigSpawnRate = cfg.getInt("Assimilated Pig SpawnWeight", "srparasites:sim_pig", infpigSpawnRate, 0, 100, "Spawn rate for Assimilated Pig (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infpigCanSpawnAssimilatedNat = cfg.getInt("Assimilated Pig Needed Assimilation Value", "srparasites:sim_pig", infpigCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infpigCanSpawnAssimilatedNat = cfg.getInt("Assimilated Pig Needed Assimilation Value", "srparasites:sim_pig", infpigCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infpigLoot = cfg.getStringList("Assimilated Pig Loot Table", "srparasites:sim_pig", infpigLoot, "Items you want the Assimilated Pig to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infpigmob = cfg.getString("Assimilated Pig Mobs Inside", "srparasites:sim_pig", infpigmob, "Mob the Assimilated Pig spawns when killed." + mobTable);
       infpigheadLoot = cfg.getStringList("Assimilated Pig Head Loot Table", "srparasites:sim_pig", infpigheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1371,7 +1595,7 @@ public class SRPConfigMobs {
       infvillagerArmorMultiplier = cfg.getFloat("Assimilated Villager" + armor, "srparasites:sim_villager", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Villager.");
       infvillagerKDResistanceMultiplier = cfg.getFloat("Assimilated Villager" + kd, "srparasites:sim_villager", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Villager.");
       infvillagerSpawnRate = cfg.getInt("Assimilated Villager SpawnWeight", "srparasites:sim_villager", infvillagerSpawnRate, 0, 100, "Spawn rate for Assimilated Villager (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infvillagerCanSpawnAssimilatedNat = cfg.getInt("Assimilated Villager Needed Assimilation Value", "srparasites:sim_villager", infvillagerCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infvillagerCanSpawnAssimilatedNat = cfg.getInt("Assimilated Villager Needed Assimilation Value", "srparasites:sim_villager", infvillagerCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infvillagerLoot = cfg.getStringList("Assimilated Villager Loot Table", "srparasites:sim_villager", infvillagerLoot, "Items you want the Assimilated Villager to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infvillagermob = cfg.getString("Assimilated Villager Mobs Inside", "srparasites:sim_villager", infvillagermob, "Mob the Assimilated Villager spawns when killed." + mobTable);
       infvillagerheadLoot = cfg.getStringList("Assimilated Villager Head Loot Table", "srparasites:sim_villager", infvillagerheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1389,7 +1613,7 @@ public class SRPConfigMobs {
       infhorseArmorMultiplier = cfg.getFloat("Assimilated Horse" + armor, "srparasites:sim_horse", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Horse.");
       infhorseKDResistanceMultiplier = cfg.getFloat("Assimilated Horse" + kd, "srparasites:sim_horse", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Horse.");
       infhorseSpawnRate = cfg.getInt("Assimilated Horse SpawnWeight", "srparasites:sim_horse", infhorseSpawnRate, 0, 100, "Spawn rate for Assimilated Horse (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infhorseCanSpawnAssimilatedNat = cfg.getInt("Assimilated Horse Needed Assimilation Value", "srparasites:sim_horse", infhorseCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infhorseCanSpawnAssimilatedNat = cfg.getInt("Assimilated Horse Needed Assimilation Value", "srparasites:sim_horse", infhorseCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infhorseLoot = cfg.getStringList("Assimilated Horse Loot Table", "srparasites:sim_horse", infhorseLoot, "Items you want the Assimilated Horse to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infhorsemob = cfg.getString("Assimilated Horse Mobs Inside", "srparasites:sim_horse", infhorsemob, "Mob the Assimilated Horse spawns when killed." + mobTable);
       infhorseExplotionMult = cfg.getFloat("Assimilated Horse Explotion Multiplier", "srparasites:sim_horse", infhorseExplotionMult, 1.0F, 100.0F, "Explotion damage will take base Damage and multiply it by this value.");
@@ -1427,7 +1651,7 @@ public class SRPConfigMobs {
       infdragoneArmorMultiplier = cfg.getFloat("Assimilated Ender Dragon" + armor, "srparasites:sim_dragone", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimilated Ender Dragon.");
       infdragoneKDResistanceMultiplier = cfg.getFloat("Assimilated Ender Dragon" + kd, "srparasites:sim_dragone", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimilated Ender Dragon.");
       infdragoneSpawnRate = cfg.getInt("Assimilated Ender Dragon SpawnWeight", "srparasites:sim_dragone", infdragoneSpawnRate, 0, 100, "Spawn rate for Assimilated Ender Dragon (This value is ignored if Evolution Phases are enabled, it has its own option).");
-      infdragoneCanSpawnAssimilatedNat = cfg.getInt("Assimilated Ender Dragon Needed Assimilation Value", "srparasites:sim_dragone", infdragoneCanSpawnAssimilatedNat, 0, 100, "Total number of assimilations required to spawn naturally.");
+      infdragoneCanSpawnAssimilatedNat = cfg.getInt("Assimilated Ender Dragon Needed Assimilation Value", "srparasites:sim_dragone", infdragoneCanSpawnAssimilatedNat, -1, 100, "Total number of assimilations required to spawn naturally.");
       infdragoneLoot = cfg.getStringList("Assimilated Ender Dragon Loot Table", "srparasites:sim_dragone", new String[0], "Items you want the Assimilated Ender Dragon to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       infdragoneRangeDamageMultiplier = cfg.getFloat("Assimilated Ender Dragon Range" + damage, "srparasites:sim_dragone", infdragoneRangeDamageMultiplier, 0.01F, 100.0F, "Range damage multiplier for Assimilated Ender Dragon.");
       infdragoneheadLoot = cfg.getStringList("Assimilated Ender Dragon Head Loot Table", "srparasites:sim_dragone", infdragoneheadLoot, "Items you want the Walking Head to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1463,6 +1687,7 @@ public class SRPConfigMobs {
       ferendermanHealthMultiplier = cfg.getFloat("Feral Enderman" + health, "srparasites:fer_enderman", 1.0F, 0.01F, 100.0F, "Health multiplier for Feral Enderman.");
       ferendermanDamageMultiplier = cfg.getFloat("Feral Enderman" + damage, "srparasites:fer_enderman", 1.0F, 0.01F, 100.0F, "Damage multiplier for Feral Enderman.");
       ferendermanArmorMultiplier = cfg.getFloat("Feral Enderman" + armor, "srparasites:fer_enderman", 1.0F, 0.01F, 100.0F, "Armor multiplier for Feral Enderman.");
+      ferendermanTeleDist = cfg.getFloat("Feral Enderman Minimum Teleport Distance", "srparasites:fer_enderman", 7.0F, 0.01F, 20.0F, "How close the Feral Endermen can teleport to targets.");
       ferendermanKDResistanceMultiplier = cfg.getFloat("Feral Enderman" + kd, "srparasites:fer_enderman", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Feral Enderman.");
       ferendermanSpawnRate = cfg.getInt("Feral Enderman SpawnWeight", "srparasites:fer_enderman", ferendermanSpawnRate, 0, 100, "Spawn rate for Feral Enderman (This value is ignored if Evolution Phases are enabled, it has its own option).");
       ferendermanLoot = cfg.getStringList("Feral Enderman Loot Table", "srparasites:fer_enderman", ferendermanLoot, "Items you want the Feral Enderman to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
@@ -1537,6 +1762,110 @@ public class SRPConfigMobs {
       ferwolfKDResistanceMultiplier = cfg.getFloat("Feral Wolf" + kd, "srparasites:fer_wolf", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Feral Wolf.");
       ferwolfSpawnRate = cfg.getInt("Feral Wolf SpawnWeight", "srparasites:fer_wolf", ferwolfSpawnRate, 0, 100, "Spawn rate for Feral Wolf (This value is ignored if Evolution Phases are enabled, it has its own option).");
       ferwolfLoot = cfg.getStringList("Feral Wolf Loot Table", "srparasites:fer_wolf", ferwolfLoot, "Items you want the Feral Wolf to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarbearConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_bear", "Assimara Bear \n Base Health: " + SRPAttributes.MARBEAR_HEALTH + " \n Base Damage: " + SRPAttributes.MARBEAR_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARBEAR_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARBEAR_KD_RESISTANCE);
+      marbearEnabled = cfg.getBoolean("Assimara Bear Enabled", "srparasites:mar_bear", marbearEnabled, "Set to false if you want to disable Assimara Bear.");
+      marbearHealthMultiplier = cfg.getFloat("Assimara Bear" + health, "srparasites:mar_bear", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Bear.");
+      marbearDamageMultiplier = cfg.getFloat("Assimara Bear" + damage, "srparasites:mar_bear", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Bear.");
+      marbearArmorMultiplier = cfg.getFloat("Assimara Bear" + armor, "srparasites:mar_bear", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Bear.");
+      marbearKDResistanceMultiplier = cfg.getFloat("Assimara Bear" + kd, "srparasites:mar_bear", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Bear.");
+      marbearSpawnRate = cfg.getInt("Assimara Bear SpawnWeight", "srparasites:mar_bear", marbearSpawnRate, 0, 100, "Spawn rate for Assimara Bear (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marbearLoot = cfg.getStringList("Assimara Bear Loot Table", "srparasites:mar_bear", marbearLoot, "Items you want the Assimara Bear to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarcowConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_cow", "Assimara Cow \n Base Health: " + SRPAttributes.MARCOW_HEALTH + " \n Base Damage: " + SRPAttributes.MARCOW_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARCOW_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARCOW_KD_RESISTANCE);
+      marcowEnabled = cfg.getBoolean("Assimara Cow Enabled", "srparasites:mar_cow", marcowEnabled, "Set to false if you want to disable Assimara Cow.");
+      marcowHealthMultiplier = cfg.getFloat("Assimara Cow" + health, "srparasites:mar_cow", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Cow.");
+      marcowDamageMultiplier = cfg.getFloat("Assimara Cow" + damage, "srparasites:mar_cow", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Cow.");
+      marcowArmorMultiplier = cfg.getFloat("Assimara Cow" + armor, "srparasites:mar_cow", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Cow.");
+      marcowKDResistanceMultiplier = cfg.getFloat("Assimara Cow" + kd, "srparasites:mar_cow", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Cow.");
+      marcowSpawnRate = cfg.getInt("Assimara Cow SpawnWeight", "srparasites:mar_cow", marcowSpawnRate, 0, 100, "Spawn rate for Assimara Cow (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marcowLoot = cfg.getStringList("Assimara Cow Loot Table", "srparasites:mar_cow", marcowLoot, "Items you want the Assimara Cow to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarendermanConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_enderman", "Assimara Enderman \n Base Health: " + SRPAttributes.MARENDERMAN_HEALTH + " \n Base Damage: " + SRPAttributes.MARENDERMAN_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARENDERMAN_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARENDERMAN_KD_RESISTANCE);
+      marendermanEnabled = cfg.getBoolean("Assimara Enderman Enabled", "srparasites:mar_enderman", marendermanEnabled, "Set to false if you want to disable Assimara Enderman.");
+      marendermanHealthMultiplier = cfg.getFloat("Assimara Enderman" + health, "srparasites:mar_enderman", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Enderman.");
+      marendermanDamageMultiplier = cfg.getFloat("Assimara Enderman" + damage, "srparasites:mar_enderman", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Enderman.");
+      marendermanArmorMultiplier = cfg.getFloat("Assimara Enderman" + armor, "srparasites:mar_enderman", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Enderman.");
+      marendermanKDResistanceMultiplier = cfg.getFloat("Assimara Enderman" + kd, "srparasites:mar_enderman", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Enderman.");
+      marendermanSpawnRate = cfg.getInt("Assimara Enderman SpawnWeight", "srparasites:mar_enderman", marendermanSpawnRate, 0, 100, "Spawn rate for Assimara Enderman (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marendermanLoot = cfg.getStringList("Assimara Enderman Loot Table", "srparasites:mar_enderman", marendermanLoot, "Items you want the Assimara Enderman to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+      maralendermanteleally = cfg.getBoolean("Assimara Enderman Teleport Parasites", "srparasites:mar_enderman", maralendermanteleally, "Set to false if you don't want the Assimara Enderman to teleport other parasites.");
+      maralendermantelefreq = cfg.getInt("Assimara Enderman Teleport Frequency", "srparasites:mar_enderman", maralendermantelefreq, 0, 2147483640, "The lower the number, the more the Assimara Enderman will teleport.");
+      maralendermanallyCool = cfg.getInt("Assimara Enderman Ally Teleport Cooldown", "srparasites:mar_enderman", maralendermanallyCool, 0, 2147483640, "Cooldown in ticks for teleporting allies.");
+      maralendermansaw = cfg.getInt("Assimara Enderman First Sighting Teleport Cooldown", "srparasites:mar_enderman", maralendermansaw, 0, 2147483640, "Cooldown in ticks to start teleporting when engaging an enemy.");
+      maralendermanTeleDamage = cfg.getFloat("Assimara Enderman Ally Teleport Damage", "srparasites:mar_enderman", maralendermanTeleDamage, 0.0F, 100.0F, "Damage to teleported allies.");
+   }
+
+   private static void initmarhorseConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_horse", "Assimara Horse \n Base Health: " + SRPAttributes.MARHORSE_HEALTH + " \n Base Damage: " + SRPAttributes.MARHORSE_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARHORSE_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARHORSE_KD_RESISTANCE);
+      marhorseEnabled = cfg.getBoolean("Assimara Horse Enabled", "srparasites:mar_horse", marhorseEnabled, "Set to false if you want to disable Assimara Horse.");
+      marhorseHealthMultiplier = cfg.getFloat("Assimara Horse" + health, "srparasites:mar_horse", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Horse.");
+      marhorseDamageMultiplier = cfg.getFloat("Assimara Horse" + damage, "srparasites:mar_horse", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Horse.");
+      marhorseArmorMultiplier = cfg.getFloat("Assimara Horse" + armor, "srparasites:mar_horse", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Horse.");
+      marhorseKDResistanceMultiplier = cfg.getFloat("Assimara Horse" + kd, "srparasites:mar_horse", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Horse.");
+      marhorseSpawnRate = cfg.getInt("Assimara Horse SpawnWeight", "srparasites:mar_horse", marhorseSpawnRate, 0, 100, "Spawn rate for Assimara Horse (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marhorseLoot = cfg.getStringList("Assimara Horse Loot Table", "srparasites:mar_horse", marhorseLoot, "Items you want the Assimara Horse to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarhumanConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_human", "Assimara Human \n Base Health: " + SRPAttributes.MARHUMAN_HEALTH + " \n Base Damage: " + SRPAttributes.MARHUMAN_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARHUMAN_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARHUMAN_KD_RESISTANCE);
+      marhumanEnabled = cfg.getBoolean("Assimara Human Enabled", "srparasites:mar_human", marhumanEnabled, "Set to false if you want to disable Assimara Human.");
+      marhumanHealthMultiplier = cfg.getFloat("Assimara Human" + health, "srparasites:mar_human", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Human.");
+      marhumanDamageMultiplier = cfg.getFloat("Assimara Human" + damage, "srparasites:mar_human", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Human.");
+      marhumanArmorMultiplier = cfg.getFloat("Assimara Human" + armor, "srparasites:mar_human", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Human.");
+      marhumanKDResistanceMultiplier = cfg.getFloat("Assimara Human" + kd, "srparasites:mar_human", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Human.");
+      marhumanSpawnRate = cfg.getInt("Assimara Human SpawnWeight", "srparasites:mar_human", marhumanSpawnRate, 0, 100, "Spawn rate for Assimara Human (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marhumanLoot = cfg.getStringList("Assimara Human Loot Table", "srparasites:mar_human", marhumanLoot, "Items you want the Assimara Human to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarpigConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_pig", "Assimara Pig \n Base Health: " + SRPAttributes.MARPIG_HEALTH + " \n Base Damage: " + SRPAttributes.MARPIG_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARPIG_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARPIG_KD_RESISTANCE);
+      marpigEnabled = cfg.getBoolean("Assimara Pig Enabled", "srparasites:mar_pig", marpigEnabled, "Set to false if you want to disable Assimara Pig.");
+      marpigHealthMultiplier = cfg.getFloat("Assimara Pig" + health, "srparasites:mar_pig", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Pig.");
+      marpigDamageMultiplier = cfg.getFloat("Assimara Pig" + damage, "srparasites:mar_pig", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Pig.");
+      marpigArmorMultiplier = cfg.getFloat("Assimara Pig" + armor, "srparasites:mar_pig", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Pig.");
+      marpigKDResistanceMultiplier = cfg.getFloat("Assimara Pig" + kd, "srparasites:mar_pig", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Pig.");
+      marpigSpawnRate = cfg.getInt("Assimara Pig SpawnWeight", "srparasites:mar_pig", marpigSpawnRate, 0, 100, "Spawn rate for Assimara Pig (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marpigLoot = cfg.getStringList("Assimara Pig Loot Table", "srparasites:mar_pig", marpigLoot, "Items you want the Assimara Pig to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarsheepConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_sheep", "Assimara Sheep \n Base Health: " + SRPAttributes.MARSHEEP_HEALTH + " \n Base Damage: " + SRPAttributes.MARSHEEP_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARSHEEP_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARSHEEP_KD_RESISTANCE);
+      marsheepEnabled = cfg.getBoolean("Assimara Sheep Enabled", "srparasites:mar_sheep", marsheepEnabled, "Set to false if you want to disable Assimara Sheep.");
+      marsheepHealthMultiplier = cfg.getFloat("Assimara Sheep" + health, "srparasites:mar_sheep", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Sheep.");
+      marsheepDamageMultiplier = cfg.getFloat("Assimara Sheep" + damage, "srparasites:mar_sheep", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Sheep.");
+      marsheepArmorMultiplier = cfg.getFloat("Assimara Sheep" + armor, "srparasites:mar_sheep", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Sheep.");
+      marsheepKDResistanceMultiplier = cfg.getFloat("Assimara Sheep" + kd, "srparasites:mar_sheep", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Sheep.");
+      marsheepSpawnRate = cfg.getInt("Assimara Sheep SpawnWeight", "srparasites:mar_sheep", marsheepSpawnRate, 0, 100, "Spawn rate for Assimara Sheep (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marsheepLoot = cfg.getStringList("Assimara Sheep Loot Table", "srparasites:mar_sheep", marsheepLoot, "Items you want the Assimara Sheep to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarvillagerConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_villager", "Assimara Villager \n Base Health: " + SRPAttributes.MARVILLAGER_HEALTH + " \n Base Damage: " + SRPAttributes.MARVILLAGER_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARVILLAGER_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARVILLAGER_KD_RESISTANCE);
+      marvillagerEnabled = cfg.getBoolean("Assimara Villager Enabled", "srparasites:mar_villager", marvillagerEnabled, "Set to false if you want to disable Assimara Villager.");
+      marvillagerHealthMultiplier = cfg.getFloat("Assimara Villager" + health, "srparasites:mar_villager", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Villager.");
+      marvillagerDamageMultiplier = cfg.getFloat("Assimara Villager" + damage, "srparasites:mar_villager", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Villager.");
+      marvillagerArmorMultiplier = cfg.getFloat("Assimara Villager" + armor, "srparasites:mar_villager", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Villager.");
+      marvillagerKDResistanceMultiplier = cfg.getFloat("Assimara Villager" + kd, "srparasites:mar_villager", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Villager.");
+      marvillagerSpawnRate = cfg.getInt("Assimara Villager SpawnWeight", "srparasites:mar_villager", marvillagerSpawnRate, 0, 100, "Spawn rate for Assimara Villager (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marvillagerLoot = cfg.getStringList("Assimara Villager Loot Table", "srparasites:mar_villager", marvillagerLoot, "Items you want the Assimara Villager to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initmarwolfConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:mar_wolf", "Assimara Wolf \n Base Health: " + SRPAttributes.MARWOLF_HEALTH + " \n Base Damage: " + SRPAttributes.MARWOLF_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.MARWOLF_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.MARWOLF_KD_RESISTANCE);
+      marwolfEnabled = cfg.getBoolean("Assimara Wolf Enabled", "srparasites:mar_wolf", marwolfEnabled, "Set to false if you want to disable Assimara Wolf.");
+      marwolfHealthMultiplier = cfg.getFloat("Assimara Wolf" + health, "srparasites:mar_wolf", 1.0F, 0.01F, 100.0F, "Health multiplier for Assimara Wolf.");
+      marwolfDamageMultiplier = cfg.getFloat("Assimara Wolf" + damage, "srparasites:mar_wolf", 1.0F, 0.01F, 100.0F, "Damage multiplier for Assimara Wolf.");
+      marwolfArmorMultiplier = cfg.getFloat("Assimara Wolf" + armor, "srparasites:mar_wolf", 1.0F, 0.01F, 100.0F, "Armor multiplier for Assimara Wolf.");
+      marwolfKDResistanceMultiplier = cfg.getFloat("Assimara Wolf" + kd, "srparasites:mar_wolf", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Assimara Wolf.");
+      marwolfSpawnRate = cfg.getInt("Assimara Wolf SpawnWeight", "srparasites:mar_wolf", marwolfSpawnRate, 0, 100, "Spawn rate for Assimara Wolf (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      marwolfLoot = cfg.getStringList("Assimara Wolf Loot Table", "srparasites:mar_wolf", marwolfLoot, "Items you want the Assimara Wolf to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
    }
 
    private static void inithiblazeConfig(Configuration cfg) {
@@ -1810,6 +2139,50 @@ public class SRPConfigMobs {
       inhooMLoot = cfg.getStringList("Incomplete Form (Medium) Loot Table", "srparasites:inhoom", inhooMLoot, "Items you want the Incomplete Form (Medium) to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
    }
 
+   private static void initdoneConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:dredge", "Dredge \n Base Health: " + SRPAttributes.LEEM_HEALTH + " \n Base Damage: " + SRPAttributes.LEER_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.LEER_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.LEER_KD_RESISTANCE + " \nNote: This mob will only spawn within the range of a Colony");
+      doneEnabled = cfg.getBoolean("Dredge Enabled", "srparasites:dredge", doneEnabled, "Set to false if you want to disable Dredge.");
+      doneHealthMultiplier = cfg.getFloat("Dredge" + health, "srparasites:dredge", 1.0F, 0.01F, 100.0F, "Health multiplier for Dredge.");
+      doneDamageMultiplier = cfg.getFloat("Dredge" + damage, "srparasites:dredge", 1.0F, 0.01F, 100.0F, "Damage multiplier for Dredge.");
+      doneArmorMultiplier = cfg.getFloat("Dredge" + armor, "srparasites:dredge", 1.0F, 0.01F, 100.0F, "Armor multiplier for Dredge.");
+      doneKDResistanceMultiplier = cfg.getFloat("Dredge" + kd, "srparasites:dredge", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Dredge.");
+      doneSpawnRate = cfg.getInt("Dredge SpawnWeight", "srparasites:dredge", doneSpawnRate, 0, 100, "Spawn rate for Dredge (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      doneLoot = cfg.getStringList("Dredge Loot Table", "srparasites:dredge", doneLoot, "Items you want the Dredge to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initleerConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:airscrew", "Airscrew \n Base Health: " + SRPAttributes.LEER_HEALTH + " \n Base Damage: " + SRPAttributes.LEER_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.LEER_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.LEER_KD_RESISTANCE + " \nNote: This mob will only spawn within the range of a Colony");
+      leerEnabled = cfg.getBoolean("Airscrew Enabled", "srparasites:airscrew", leerEnabled, "Set to false if you want to disable Airscrew.");
+      leerHealthMultiplier = cfg.getFloat("Airscrew" + health, "srparasites:airscrew", 1.0F, 0.01F, 100.0F, "Health multiplier for Airscrew.");
+      leerDamageMultiplier = cfg.getFloat("Airscrew" + damage, "srparasites:airscrew", 1.0F, 0.01F, 100.0F, "Damage multiplier for Airscrew.");
+      leerArmorMultiplier = cfg.getFloat("Airscrew" + armor, "srparasites:airscrew", 1.0F, 0.01F, 100.0F, "Armor multiplier for Airscrew.");
+      leerKDResistanceMultiplier = cfg.getFloat("Airscrew" + kd, "srparasites:airscrew", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Airscrew.");
+      leerSpawnRate = cfg.getInt("Airscrew SpawnWeight", "srparasites:airscrew", leerSpawnRate, 0, 100, "Spawn rate for Airscrew (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      leerLoot = cfg.getStringList("Airscrew Loot Table", "srparasites:airscrew", leerLoot, "Items you want the Airscrew to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initquacConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:worm_carrier", "Worm Carrier \n Base Health: " + SRPAttributes.QUAC_HEALTH + " \n Base Damage: " + SRPAttributes.QUAC_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.QUAC_ARMOR);
+      quacEnabled = cfg.getBoolean("Worm Carrier Enabled", "srparasites:worm_carrier", quacEnabled, "Set to false if you want to disable Worm Carrier.");
+      quacHealthMultiplier = cfg.getFloat("Worm Carrier" + health, "srparasites:worm_carrier", 1.0F, 0.01F, 100.0F, "Health multiplier for Worm Carrier.");
+      quacDamageMultiplier = cfg.getFloat("Worm Carrier" + damage, "srparasites:worm_carrier", 1.0F, 0.01F, 100.0F, "Damage multiplier for Worm Carrier.");
+      quacArmorMultiplier = cfg.getFloat("Worm Carrier" + armor, "srparasites:worm_carrier", 1.0F, 0.01F, 100.0F, "Armor multiplier for Worm Carrier.");
+      quacKDResistanceMultiplier = cfg.getFloat("Worm Carrier" + kd, "srparasites:worm_carrier", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Worm Carrier.");
+      quacSpawnRate = cfg.getInt("Worm Carrier SpawnWeight", "srparasites:worm_carrier", quacSpawnRate, 0, 100, "Spawn rate for Worm Carrier (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      quacLoot = cfg.getStringList("Worm Carrier Loot Table", "srparasites:worm_carrier", quacLoot, "Items you want the Worm Carrier to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initrondConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:carrier_worm", "Worm Carrier \n Base Health: " + SRPAttributes.ROND_HEALTH + " \n Base Damage: " + SRPAttributes.ROND_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.ROND_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.ROND_KD_RESISTANCE + " \nNote: This mob will only spawn within the range of a Colony");
+      rondEnabled = cfg.getBoolean("Worm Carrier Enabled", "srparasites:carrier_worm", rondEnabled, "Set to false if you want to disable Worm Carrier.");
+      rondHealthMultiplier = cfg.getFloat("Worm Carrier" + health, "srparasites:carrier_worm", 1.0F, 0.01F, 100.0F, "Health multiplier for Worm Carrier.");
+      rondDamageMultiplier = cfg.getFloat("Worm Carrier" + damage, "srparasites:carrier_worm", 1.0F, 0.01F, 100.0F, "Damage multiplier for Worm Carrier.");
+      rondArmorMultiplier = cfg.getFloat("Worm Carrier" + armor, "srparasites:carrier_worm", 1.0F, 0.01F, 100.0F, "Armor multiplier for Worm Carrier.");
+      rondKDResistanceMultiplier = cfg.getFloat("Worm Carrier" + kd, "srparasites:carrier_worm", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Worm Carrier.");
+      rondSpawnRate = cfg.getInt("Worm Carrier SpawnWeight", "srparasites:carrier_worm", rondSpawnRate, 0, 100, "Spawn rate for Worm Carrier (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      rondLoot = cfg.getStringList("Worm Carrier Loot Table", "srparasites:carrier_worm", rondLoot, "Items you want the Worm Carrier to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
    private static void initombooConfig(Configuration cfg) {
       String mobTable = " Ex. \"minecraft:zombie;4;2\" Where: \n \"minecraft:zombie\" is the entity, \n \"4\" is the maximum number of entities, \n \"2\" is the minimum number of entities. \n";
       cfg.addCustomCategoryComment("srparasites:bomber_light", "Light Bomber \n Base Health: " + SRPAttributes.OMBOO_HEALTH + " \n Base Armor: " + SRPAttributes.OMBOO_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.OMBOO_KD_RESISTANCE);
@@ -1927,6 +2300,8 @@ public class SRPConfigMobs {
       cruxaLoot = cfg.getStringList("Crux Loot Table", "srparasites:cruxa", cruxaLoot, "Items you want the Crux to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
       cruxaDamageGain = (double)cfg.getFloat("Crux Damage Stack Value", "srparasites:cruxa", (float)cruxaDamageGain, 0.01F, 1.0F, "Percentage of damage the Crux will use to increase its damage when killing mobs.");
       cruxaDamageCap = cfg.getInt("Crux Damage Stack Cap", "srparasites:cruxa", cruxaDamageCap, 0, 100, "Limit on how many times the Crux can increase its own damage.");
+      cruxMinGrowTime = cfg.getInt("Crux Incomplete Minimum grow time", "srparasites:cruxa", cruxMinGrowTime, 0, 1000, "Minimum time in seconds for this to grow into a Crux.");
+      cruxMaxGrowTime = cfg.getInt("Crux Incomplete Maximum grow time", "srparasites:cruxa", cruxMaxGrowTime, 0, 1000, "Maximum time in seconds for this to grow into a Crux.");
    }
 
    private static void initheedConfig(Configuration cfg) {
@@ -1943,6 +2318,7 @@ public class SRPConfigMobs {
    private static void initLumConfig(Configuration cfg) {
       cfg.addCustomCategoryComment("srparasites:devourer", "Devourer \n Base Health: " + SRPAttributes.LUM_HEALTH + " \n Base Damage: " + SRPAttributes.LUM_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.LUM_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.LUM_KD_RESISTANCE);
       lumEnabled = cfg.getBoolean("Primitive Devourer Enabled", "srparasites:devourer", lumEnabled, "Set to false if you want to disable Primitive Devourer.");
+      lumWaterPlacement = cfg.getBoolean("Devourer Water Placement", "srparasites:devourer", lumWaterPlacement, "Set to false if you want to disable water placement when this mob breaks blocks.");
       lumHealthMultiplier = cfg.getFloat("Primitive Devourer" + health, "srparasites:devourer", 1.0F, 0.01F, 100.0F, "Health multiplier for Primitive Devourer.");
       lumDamageMultiplier = cfg.getFloat("Primitive Devourer" + damage, "srparasites:devourer", 1.0F, 0.01F, 100.0F, "Damage multiplier for Primitive Devourer.");
       lumArmorMultiplier = cfg.getFloat("Primitive Devourer" + armor, "srparasites:devourer", 1.0F, 0.01F, 100.0F, "Armor multiplier for Primitive Devourer.");
@@ -1990,7 +2366,6 @@ public class SRPConfigMobs {
       venkrolCooldown = cfg.getInt(venkrolName + " Cooldown", "srparasites:beckon_i", venkrolCooldown, 0, 10000, "Summoning cooldown (in seconds) for " + venkrolName + ".");
       venkrollimit = cfg.getInt(venkrolName + " Limit", "srparasites:beckon_i", venkrollimit, 0, 10000, "Number of attacks before its cooldown for " + venkrolName + ".");
       venkrolTotalActiveMobs = cfg.getInt(venkrolName + " Total Active Mobs", "srparasites:beckon_i", venkrolTotalActiveMobs, 0, 100, "Number of total points used in mob spawning for " + venkrolName + ".");
-      venkrolBlockTime = cfg.getInt(venkrolName + " Block Infestation Cooldown", "srparasites:beckon_i", venkrolBlockTime, 4, 10000, "Minimum time required (in seconds) to infest nearby block for " + venkrolName + ".");
       venkrolmoblist = cfg.getStringList(venkrolName + " Mob List", "srparasites:beckon_i", venkrolmoblist, "Mob list for " + venkrolName + "." + RSspawning + "Stage I cannot trigger the air condition. \n");
       venkrolCAMinimumV = cfg.getInt(venkrolName + " CA number", "srparasites:beckon_i", venkrolCAMinimumV, 0, 10000, "Number  for " + venkrolName + " required to do a Collective Attack (only one will attack) for " + venkrolName + ".");
       venkrolCAExtraM = cfg.getFloat(venkrolName + " CA mobs", "srparasites:beckon_i", venkrolCAExtraM, 0.0F, 100.0F, "Value of each " + venkrolName + " to spawn extra mobs (the mobs will not add up to the total points) for " + venkrolName + ".");
@@ -2009,7 +2384,6 @@ public class SRPConfigMobs {
       venkrolsiiCooldown = cfg.getInt(venkrolsiiName + " Cooldown", "srparasites:beckon_ii", venkrolsiiCooldown, 0, 10000, "Summoning cooldown (in seconds) for " + venkrolsiiName + ".");
       venkrolsiilimit = cfg.getInt(venkrolsiiName + " Limit", "srparasites:beckon_ii", venkrolsiilimit, 0, 10000, "Number of attacks before its cooldown for " + venkrolsiiName + ".");
       venkrolsiiTotalActiveMobs = cfg.getInt(venkrolsiiName + " Total Active Mobs", "srparasites:beckon_ii", venkrolsiiTotalActiveMobs, 0, 100, "Number of total points used in mob spawning for " + venkrolsiiName + ".");
-      venkrolsiiBlockTime = cfg.getInt(venkrolsiiName + " Block Infestation Cooldown", "srparasites:beckon_ii", venkrolsiiBlockTime, 4, 10000, "Minimum time required (in seconds) to infest nearby block for " + venkrolsiiName + ".");
       venkrolsiimoblist = cfg.getStringList(venkrolsiiName + " Mob List", "srparasites:beckon_ii", venkrolsiimoblist, "Mob list for " + venkrolsiiName + "." + RSspawning);
       venkrolsiiCAMinimumV = cfg.getInt(venkrolsiiName + " CA number", "srparasites:beckon_ii", venkrolsiiCAMinimumV, 0, 10000, "Number  for " + venkrolsiiName + " required to do a Collective Attack (only one will attack) for " + venkrolsiiName + ".");
       venkrolsiiCAExtraM = cfg.getFloat(venkrolsiiName + " CA mobs", "srparasites:beckon_ii", venkrolsiiCAExtraM, 0.0F, 100.0F, "Value of each " + venkrolsiiName + " to spawn extra mobs (the mobs will not add up to the total points) for " + venkrolsiiName + ".");
@@ -2028,7 +2402,6 @@ public class SRPConfigMobs {
       venkrolsiiiCooldown = cfg.getInt(venkrolsiiiName + " Cooldown", "srparasites:beckon_iii", venkrolsiiiCooldown, 0, 10000, "Summoning cooldown (in seconds) for " + venkrolsiiiName + ".");
       venkrolsiiilimit = cfg.getInt(venkrolsiiiName + " Limit", "srparasites:beckon_iii", venkrolsiiilimit, 0, 10000, "Number attacks before its cooldown for " + venkrolsiiiName + ".");
       venkrolsiiiTotalActiveMobs = cfg.getInt(venkrolsiiiName + " Total Active Mobs", "srparasites:beckon_iii", venkrolsiiiTotalActiveMobs, 0, 100, "Number of total points used in mob spawning for " + venkrolsiiiName + ".");
-      venkrolsiiiBlockTime = cfg.getInt(venkrolsiiiName + " Block Infestation Cooldown", "srparasites:beckon_iii", venkrolsiiiBlockTime, 4, 10000, "Minimum time required (in seconds) to infest nearby block for " + venkrolsiiiName + ".");
       venkrolsiiimoblist = cfg.getStringList(venkrolsiiiName + " Mob List", "srparasites:beckon_iii", venkrolsiiimoblist, "Mob list for " + venkrolsiiiName + "." + RSspawning);
       venkrolsiiiCAMinimumV = cfg.getInt(venkrolsiiiName + " CA number", "srparasites:beckon_iii", venkrolsiiiCAMinimumV, 0, 10000, "Number  for " + venkrolsiiiName + " required to do a Collective Attack (only one will attack) for " + venkrolsiiiName + ".");
       venkrolsiiiCAExtraM = cfg.getFloat(venkrolsiiiName + " CA mobs", "srparasites:beckon_iii", venkrolsiiiCAExtraM, 0.0F, 100.0F, "Value of each " + venkrolsiiiName + " to spawn extra mobs (the mobs will not add up to the total points) for " + venkrolsiiiName + ".");
@@ -2154,12 +2527,28 @@ public class SRPConfigMobs {
    private static void inithebluConfig(Configuration cfg) {
       cfg.addCustomCategoryComment("srparasites:draconite", "Draconite \n Base Health: " + SRPAttributes.HEBLU_HEALTH + " \n Base Damage: " + SRPAttributes.HEBLU_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.HEBLU_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.HEBLU_KD_RESISTANCE);
       hebluEnabled = cfg.getBoolean("Draconite Enabled", "srparasites:draconite", hebluEnabled, "Set to false if you want to disable Draconite.");
+      hebluDebugSpecialAttack = cfg.getBoolean("Draconite Debug Special Attack", "srparasites:draconite", hebluDebugSpecialAttack, "Set to true to allow interacting with srparasites:itemmobspawner_heblu / Spawn Draconite item to force the nearest Draconite to perform its barrage attack.");
+      hebluLightBarrageCount = cfg.getInt("Draconite Barrage Count", "srparasites:draconite", hebluLightBarrageCount, 1, 100, "How many projectiles Draconite spawns per barrage attack.");
       hebluHealthMultiplier = cfg.getFloat("Draconite" + health, "srparasites:draconite", 1.0F, 0.01F, 100.0F, "Health multiplier for Draconite.");
       hebluDamageMultiplier = cfg.getFloat("Draconite" + damage, "srparasites:draconite", 1.0F, 0.01F, 100.0F, "Damage multiplier for Draconite.");
       hebluArmorMultiplier = cfg.getFloat("Draconite" + armor, "srparasites:draconite", 1.0F, 0.01F, 100.0F, "Armor multiplier for Draconite.");
       hebluKDResistanceMultiplier = cfg.getFloat("Draconite" + kd, "srparasites:draconite", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Draconite.");
       hebluSpawnRate = cfg.getInt("Draconite SpawnWeight", "srparasites:draconite", hebluSpawnRate, 0, 100, "Spawn rate for Draconite (This value is ignored if Evolution Phases are enabled, it has its own option).");
       hebluLoot = cfg.getStringList("Draconite Loot Table", "srparasites:draconite", hebluLoot, "Items you want the Draconite to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
+   }
+
+   private static void initkirinConfig(Configuration cfg) {
+      cfg.addCustomCategoryComment("srparasites:kirin", "Kirin \n Base Health: " + SRPAttributes.KIRIN_HEALTH + " \n Base Damage: " + SRPAttributes.KIRIN_ATTACK_DAMAGE + " \n Base Armor: " + SRPAttributes.KIRIN_ARMOR + " \n Base Knockback Resistance: " + SRPAttributes.KIRIN_KD_RESISTANCE);
+      kirinEnabled = cfg.getBoolean("Kirin Enabled", "srparasites:kirin", kirinEnabled, "Set to false if you want to disable Kirin.");
+      kirinDebugSpecialAttack = cfg.getBoolean("Kirin Debug Special Attack", "srparasites:kirin", kirinDebugSpecialAttack, "Set to true to allow interacting with srparasites:itemmobspawner_kirin / Spawn Kirin item to force the nearest Kirin to perform its judgement cut attack.");
+      kirinDebugTargetCreativePlayers = cfg.getBoolean("Kirin Debug Target Creative Players", "srparasites:kirin", kirinDebugTargetCreativePlayers, "Set to true to allow the Kirin debug special attack to target Creative players.");
+      kirinDebugTargetPlayerIfNoTarget = cfg.getBoolean("Kirin Debug Target Player If No Target", "srparasites:kirin", kirinDebugTargetPlayerIfNoTarget, "Set to true to make the Kirin debug special attack target the player using the item if no other valid target is found.");
+      kirinHealthMultiplier = cfg.getFloat("Kirin" + health, "srparasites:kirin", 1.0F, 0.01F, 100.0F, "Health multiplier for Kirin.");
+      kirinDamageMultiplier = cfg.getFloat("Kirin" + damage, "srparasites:kirin", 1.0F, 0.01F, 100.0F, "Damage multiplier for Kirin.");
+      kirinArmorMultiplier = cfg.getFloat("Kirin" + armor, "srparasites:kirin", 1.0F, 0.01F, 100.0F, "Armor multiplier for Kirin.");
+      kirinKDResistanceMultiplier = cfg.getFloat("Kirin" + kd, "srparasites:kirin", 1.0F, 0.01F, 100.0F, "Knockback Resistance multiplier for Kirin.");
+      kirinSpawnRate = cfg.getInt("Kirin SpawnWeight", "srparasites:kirin", kirinSpawnRate, 0, 100, "Spawn rate for Kirin (This value is ignored if Evolution Phases are enabled, it has its own option).");
+      kirinLoot = cfg.getStringList("Kirin Loot Table", "srparasites:kirin", kirinLoot, "Items you want the Kirin to drop. Ex. \"minecraft:nether_star;100;5;true\"" + lootXp);
    }
 
    public static void initConfig(FMLPreInitializationEvent e) {
@@ -2185,6 +2574,8 @@ public class SRPConfigMobs {
          initLumConfig(cfgM);
          initikiConfig(cfgM);
          initwymoConfig(cfgM);
+         initGimConfig(cfgM);
+         initZaaConfig(cfgM);
          initlodoConfig(cfgM);
          initratholConfig(cfgM);
          initbutholConfig(cfgM);
@@ -2192,6 +2583,7 @@ public class SRPConfigMobs {
          initkolConfig(cfgM);
          initnuuhConfig(cfgM);
          initataConfig(cfgM);
+         initviinConfig(cfgM);
          initinfbearConfig(cfgM);
          initinfendermanConfig(cfgM);
          initdorpaConfig(cfgM);
@@ -2214,6 +2606,11 @@ public class SRPConfigMobs {
          initfersheepConfig(cfgM);
          initfervillagerConfig(cfgM);
          initferwolfConfig(cfgM);
+         initmarbearConfig(cfgM);
+         initmarcowConfig(cfgM);
+         initmarendermanConfig(cfgM);
+         initmarhumanConfig(cfgM);
+         initmarvillagerConfig(cfgM);
          inithiblazeConfig(cfgM);
          inithigolemConfig(cfgM);
          inithiskeletonConfig(cfgM);
@@ -2224,6 +2621,9 @@ public class SRPConfigMobs {
          initthrallConfig(cfgM);
          initinhooSConfig(cfgM);
          initinhooMConfig(cfgM);
+         initleerConfig(cfgM);
+         initquacConfig(cfgM);
+         initdoneConfig(cfgM);
          initnakConfig(cfgM);
          inittonroConfig(cfgM);
          initunvoConfig(cfgM);
@@ -2256,6 +2656,7 @@ public class SRPConfigMobs {
          initelviaConfig(cfgM);
          initlenciaConfig(cfgM);
          inithebluConfig(cfgM);
+         initkirinConfig(cfgM);
          boolean var1 = true;
          return var1;
       } catch (Exception e) {

@@ -1,6 +1,7 @@
 package com.dhanantry.scapeandrunparasites.entity;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
@@ -44,11 +45,24 @@ public class EntityBodyModel extends EntityBody {
    }
 
    public byte getSkin() {
-      return (byte)this.parent.getSkin();
+      return (Byte)this.field_70180_af.func_187225_a(SKIN);
    }
 
    public void setSkin(int texture) {
       this.field_70180_af.func_187227_b(SKIN, (byte)texture);
+   }
+
+   public void func_70014_b(NBTTagCompound compound) {
+      super.func_70014_b(compound);
+      compound.func_74768_a("entityboduskin", this.getSkin());
+   }
+
+   public void func_70037_a(NBTTagCompound compound) {
+      super.func_70037_a(compound);
+      if (compound.func_150297_b("entityboduskin", 99)) {
+         this.setSkin(compound.func_74762_e("beckonlifeleft"));
+      }
+
    }
 
    static {

@@ -27,9 +27,26 @@ public class ParticleSpawner {
                part = new ParticleBiomass(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
             } else if (type == SRPEnumParticle.EEN) {
                part = new ParticleEen(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
+            } else if (type == SRPEnumParticle.FLASH) {
+               part = new ParticleFlash(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn, r, g, b);
+            } else if (type == SRPEnumParticle.DOT) {
+               part = new ParticleDot(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn, (float)r, (float)g, (float)b);
+            } else if (type == SRPEnumParticle.WIND) {
+               part = new ParticleWind(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
+            } else if (type == SRPEnumParticle.COOLER_FOG) {
+               part = new ParticleCoolerFog(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
+            } else if (type == SRPEnumParticle.RAGE) {
+               part = new ParticleRage(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn);
             }
 
-            mc.field_71452_i.func_78873_a(part);
+            if (type == SRPEnumParticle.BLOOD) {
+               part = new ParticleBlood(mc.field_71441_e, xCoordIn, yCoordIn, zCoordIn, xSpeedIn, ySpeedIn, zSpeedIn, r);
+            }
+
+            if (part != null) {
+               mc.field_71452_i.func_78873_a(part);
+            }
+
             return part;
          }
       } else {

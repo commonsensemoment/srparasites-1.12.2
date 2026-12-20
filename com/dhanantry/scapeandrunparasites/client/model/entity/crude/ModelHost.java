@@ -1264,7 +1264,7 @@ public class ModelHost extends ModelSRP {
       float ft6 = parasite.getBurrowTimer();
       boolean g6 = parasite.getBurrowed();
       boolean open = parasite.getOpen();
-      if ((double)ft6 >= 4.8 && !g6) {
+      if (ft6 >= 4.8F && !g6) {
          this.mainbody.field_78807_k = true;
       } else {
          this.mainbody.field_78807_k = false;

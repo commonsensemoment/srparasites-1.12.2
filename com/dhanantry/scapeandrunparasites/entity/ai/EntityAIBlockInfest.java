@@ -1,8 +1,7 @@
 package com.dhanantry.scapeandrunparasites.entity.ai;
 
-import com.dhanantry.scapeandrunparasites.block.IMetaName;
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -34,11 +33,7 @@ public class EntityAIBlockInfest extends EntityAIBase {
          this.ticks = 0;
          World world = this.parentEntity.field_70170_p;
          Block block = world.func_180495_p(this.parentEntity.func_180425_c()).func_177230_c();
-         if (block instanceof IMetaName) {
-            return;
-         }
-
-         ParasiteEventWorld.canInfestBlock(world, this.parentEntity.func_180425_c(), new Random(), this.stage, true);
+         BlockParasiteSpreading.canInfestBlock(world, this.parentEntity.func_180425_c(), new Random(), this.stage, true);
       }
 
    }

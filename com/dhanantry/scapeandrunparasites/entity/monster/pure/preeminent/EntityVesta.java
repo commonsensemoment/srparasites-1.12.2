@@ -10,19 +10,21 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityBodyParts;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPreeminent;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
+import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import net.minecraft.entity.EntityLiving;
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.util.DamageSource;
-import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
@@ -37,6 +39,7 @@ public class EntityVesta extends EntityPPreeminent implements EntityBodyParts {
       this.canTeleportToo = true;
       this.field_70158_ak = true;
       this.type = 31;
+      this.attackSpeedT = 10;
       this.head = new EntityBody(this, 3.8F, 3.8F, 1.0F, 3.1F, 1.6F, 1, 1, false, 0.2F);
    }
 
@@ -48,7 +51,7 @@ public class EntityVesta extends EntityPPreeminent implements EntityBodyParts {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.15));
       this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 0));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)8.0F, 10));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)8.0F));
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 2, 16));
       this.field_70714_bg.func_75776_a(3, new EntityAIGiveEffectsArea(this, SRPAttributes.VESTA_CD, SRPAttributes.VESTA_RANGE, SRPConfigMobs.vestaeffects));
    }
@@ -113,13 +116,29 @@ public class EntityVesta extends EntityPPreeminent implements EntityBodyParts {
       return 1.5F;
    }
 
-   public static void registerFixesBano(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityVesta.class);
+   protected SoundEvent func_184639_G() {
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.VESTA_GROWL;
+   }
+
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return this.field_70146_Z.nextBoolean() && this.getHitStatus() > 0 ? SRPSounds.MOBSILENCE : SRPSounds.VESTA_HURT;
+   }
+
+   protected void func_180429_a(BlockPos pos, Block blockIn) {
+      this.func_184185_a(SRPSounds.HEAVY_STEPS_MULTIPLE, 0.15F, 1.0F);
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.VESTA_DEATH;
    }
 
    public void func_70074_a(EntityLivingBase entityLivingIn) {
       super.func_70074_a(entityLivingIn);
       this.particleStatus((byte)5);
+   }
+
+   protected float func_70599_aP() {
+      return 5.0F;
    }
 
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {

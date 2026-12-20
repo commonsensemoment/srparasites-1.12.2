@@ -13,6 +13,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
@@ -34,7 +35,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public abstract class EntityPPreeminent extends EntityPMalleable implements EntityCanSummon {
+public abstract class EntityPPreeminent extends EntityPMalleable implements EntityCanSummon, EntityCanColony {
    protected int totalP;
    protected int actualP;
    protected int[] mobID;
@@ -74,9 +75,10 @@ public abstract class EntityPPreeminent extends EntityPMalleable implements Enti
       this.MiniDamage = SRPConfig.preeminentMinDamage;
       this.regen = SRPConfig.preeminentRegen * SRPConfig.globalHealthMultiplier;
       this.oneMindDeathValue = SRPConfig.preeminentOneMindDeathV;
-      this.regenEff = 3;
+      this.regenEff = 25;
       this.foodRott = SRPConfig.preeminentFoodChance;
       this.foodRootNumber = SRPConfig.preeminentFoodAmount;
+      this.cothSpread = SRPConfigSystems.cothPure;
       this.totalP = SRPConfig.preeminentFlamTotal;
       this.mobID = new int[this.totalP];
       this.mobPT = new int[this.totalP];
@@ -86,6 +88,11 @@ public abstract class EntityPPreeminent extends EntityPMalleable implements Enti
       }
 
       this.valueEvDeath = SRPConfig.preeminentLoosingEPValue;
+      this.setScentHPMultiplier(0.25F);
+   }
+
+   public boolean onlySpawnInside() {
+      return false;
    }
 
    public void func_70636_d() {
@@ -121,25 +128,7 @@ public abstract class EntityPPreeminent extends EntityPMalleable implements Enti
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
-      boolean flag = super.func_70652_k(entityIn);
-      if (flag && entityIn instanceof EntityLivingBase && this.field_70146_Z.nextDouble() < (double)SRPConfigSystems.cothPure) {
-         EntityLivingBase target = (EntityLivingBase)entityIn;
-         if (!target.func_70644_a(SRPPotions.COTH_E)) {
-            if (target.func_70644_a(SRPPotions.EPEL_E)) {
-               if (this.field_70146_Z.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-               }
-            } else {
-               target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-            }
-         }
-      }
-
-      return flag;
-   }
-
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag) {
       }
@@ -225,13 +214,13 @@ public abstract class EntityPPreeminent extends EntityPMalleable implements Enti
             Block block = this.field_70170_p.func_180495_p(blockpos).func_177230_c();
             Block blockDown = this.field_70170_p.func_180495_p(blockpos.func_177977_b()).func_177230_c();
             if (block == Blocks.field_150350_a && blockDown != Blocks.field_150350_a && this.field_70170_p.func_180495_p(blockpos.func_177977_b()).func_185913_b() && blockDown != SRPBlocks.InfestedStain && this.field_70170_p.field_73012_v.nextInt(4) == 0) {
-               this.field_70170_p.func_175656_a(blockpos, SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.PURE_FLAT));
+               this.field_70170_p.func_175656_a(blockpos, SRPBlocks.gorePur.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.FLAT));
             }
          }
       }
 
       if (this.field_70170_p.func_180495_p(this.func_180425_c().func_177977_b()).func_185913_b() && (this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() instanceof BlockBush || this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() == Blocks.field_150350_a)) {
-         this.field_70170_p.func_175656_a(this.func_180425_c(), SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.PURE_BIG));
+         this.field_70170_p.func_175656_a(this.func_180425_c(), SRPBlocks.gorePur.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.BIG));
          EntityRemain nnn = new EntityRemain(this.field_70170_p);
          nnn.func_70012_b((double)this.func_180425_c().func_177958_n() + (double)0.5F, (double)this.func_180425_c().func_177956_o(), (double)this.func_180425_c().func_177952_p() + (double)0.5F, 0.0F, 0.0F);
          nnn.setParasite(EntityList.func_191301_a(this).toString());

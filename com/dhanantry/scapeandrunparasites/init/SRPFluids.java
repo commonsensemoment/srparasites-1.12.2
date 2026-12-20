@@ -5,7 +5,7 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 
 public class SRPFluids {
-   public static final DeadBloodFluid DEADBLOOD_FLUID = new DeadBloodFluid("deadblood", "srparasites:blocks/deadblood_still", "srparasites:blocks/deadblood_flowing");
+   public static final DeadBloodFluid DEADBLOOD_FLUID = new DeadBloodFluid("deadblood", "srparasites:blocks/deadblood_still", "srparasites:blocks/deadblood_flowing", 500);
 
    public static void init() {
       registerFluid(DEADBLOOD_FLUID);

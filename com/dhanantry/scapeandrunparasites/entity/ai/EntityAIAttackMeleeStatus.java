@@ -23,25 +23,16 @@ public class EntityAIAttackMeleeStatus extends EntityAIBase {
    private double targetY;
    private double targetZ;
    private double blockDistance;
-   private int failedPathFindingPenalty;
-   private boolean canPenalize;
-   private int attackCooldown;
+   private int failedPathFindingPenalty = 0;
+   private boolean canPenalize = false;
 
    public EntityAIAttackMeleeStatus(EntityParasiteBase creature, double speedIn, boolean useLongMemory, double runningD) {
-      this.failedPathFindingPenalty = 0;
-      this.canPenalize = false;
       this.attacker = creature;
       this.world = creature.field_70170_p;
       this.speedTowardsTarget = speedIn;
       this.longMemory = useLongMemory;
       this.blockDistance = runningD * runningD;
       this.func_75248_a(3);
-      this.attackCooldown = 20;
-   }
-
-   public EntityAIAttackMeleeStatus(EntityParasiteBase creature, double speedIn, boolean useLongMemory, double runningD, int attCool) {
-      this(creature, speedIn, useLongMemory, runningD);
-      this.attackCooldown = attCool;
    }
 
    public boolean func_75250_a() {
@@ -90,13 +81,13 @@ public class EntityAIAttackMeleeStatus extends EntityAIBase {
    public void func_75249_e() {
       EntityLivingBase entitylivingbase = this.attacker.func_70638_az();
       if (this.attacker.getParasiteStatus() <= 2 && this.attacker.getLLeap() < 1) {
-         if (!(this.attacker.func_70068_e(entitylivingbase) > this.blockDistance) && this.attacker.getAttackCooldownAni() != 0) {
-            this.attacker.func_70661_as().func_75484_a(this.path, (double)1.0F);
-            this.attacker.setParasiteStatus(1);
-         } else {
+         if ((this.attacker.func_70068_e(entitylivingbase) > this.blockDistance || this.attacker.getAttackCooldownAni() == 0) && this.attacker.getGeneMod(3)) {
             this.attacker.func_70661_as().func_75484_a(this.path, this.speedTowardsTarget);
             this.attacker.setParasiteStatus(2);
             this.attacker.setAttackCooldownAni(0);
+         } else {
+            this.attacker.func_70661_as().func_75484_a(this.path, (double)1.0F);
+            this.attacker.setParasiteStatus(1);
          }
       }
 
@@ -144,19 +135,19 @@ public class EntityAIAttackMeleeStatus extends EntityAIBase {
             }
 
             if (this.attacker.getParasiteStatus() <= 2 && this.attacker.getLLeap() < 1) {
-               if (!(this.attacker.func_70068_e(entitylivingbase) > this.blockDistance) && this.attacker.getAttackCooldownAni() != 0) {
-                  if (!this.attacker.func_70661_as().func_75497_a(entitylivingbase, (double)1.0F)) {
-                     this.delayCounter += 15;
-                  }
-
-                  this.attacker.setParasiteStatus(1);
-               } else {
+               if ((this.attacker.func_70068_e(entitylivingbase) > this.blockDistance || this.attacker.getAttackCooldownAni() == 0) && this.attacker.getGeneMod(3)) {
                   if (!this.attacker.func_70661_as().func_75497_a(entitylivingbase, this.speedTowardsTarget)) {
                      this.delayCounter += 15;
                   }
 
                   this.attacker.setParasiteStatus(2);
                   this.attacker.setAttackCooldownAni(0);
+               } else {
+                  if (!this.attacker.func_70661_as().func_75497_a(entitylivingbase, (double)1.0F)) {
+                     this.delayCounter += 15;
+                  }
+
+                  this.attacker.setParasiteStatus(1);
                }
             }
          }
@@ -172,13 +163,11 @@ public class EntityAIAttackMeleeStatus extends EntityAIBase {
 
    protected void checkAndPerformAttack(EntityLivingBase target, double distance) {
       double d0 = this.getAttackReachSqr(target);
-      if (!this.isTargetParasite(target)) {
-         if (distance <= d0 && this.attackTick <= 0 && this.attacker.func_70685_l(target)) {
-            this.attackTick = this.attackCooldown;
-            this.attacker.func_70652_k(target);
-         }
-
+      if (distance <= d0 && this.attackTick <= 0 && this.attacker.func_70685_l(target)) {
+         this.attackTick = this.attacker.getAttackSpeed();
+         this.attacker.func_70652_k(target);
       }
+
    }
 
    protected double getAttackReachSqr(EntityLivingBase attackTarget) {

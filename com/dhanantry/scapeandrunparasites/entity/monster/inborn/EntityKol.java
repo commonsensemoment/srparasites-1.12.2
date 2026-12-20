@@ -1,32 +1,32 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.inborn;
 
 import com.dhanantry.scapeandrunparasites.block.BlockColonyStructure;
-import com.dhanantry.scapeandrunparasites.block.IMetaName;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanColony;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-public class EntityKol extends EntityParasiteBase {
+public class EntityKol extends EntityParasiteBase implements EntityCanColony {
    EntityAIFindingSpotBlock build;
 
    public EntityKol(World worldIn) {
       super(worldIn);
-      this.func_70105_a(0.85F, 1.0F);
+      this.func_70105_a(0.65F, 0.65F);
       this.field_70728_aV = SRPAttributes.XP_LiTTLE;
       this.field_70714_bg.func_85156_a(this.folow);
       this.type = 7;
@@ -66,6 +66,22 @@ public class EntityKol extends EntityParasiteBase {
 
    public void func_70636_d() {
       super.func_70636_d();
+      if (!this.field_70170_p.field_72995_K && this.srpTicks == 10 && this.field_70146_Z.nextInt(7) == 0) {
+         if (!SRPConfigWorld.coloniesActivated) {
+            return;
+         }
+
+         SRPWorldData data = SRPWorldData.get(this.field_70170_p);
+         if (data == null) {
+            return;
+         }
+
+         BlockPos origin = data.nearestColonyPosition(this.func_180425_c(), false);
+         if (origin != null) {
+            this.setTask(origin, data.getColonyDistanceSpreadByPosition(origin, false));
+         }
+      }
+
    }
 
    public void func_180430_e(float distance, float damageMultiplier) {
@@ -76,11 +92,7 @@ public class EntityKol extends EntityParasiteBase {
    }
 
    public float func_70047_e() {
-      return 0.8F;
-   }
-
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityKol.class);
+      return 0.5F;
    }
 
    public void setOrigin(BlockPos pos) {
@@ -93,7 +105,7 @@ public class EntityKol extends EntityParasiteBase {
 
    public boolean func_70601_bi() {
       IBlockState iblockstate = this.field_70170_p.func_180495_p((new BlockPos(this)).func_177977_b());
-      return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_72820_D();
+      return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
    }
 
    public void func_70014_b(NBTTagCompound compound) {
@@ -126,6 +138,10 @@ public class EntityKol extends EntityParasiteBase {
       this.build = new EntityAIFindingSpotBlock(this, 10);
       this.field_70714_bg.func_75776_a(3, this.build);
       this.setOrigin(x, y, z);
+   }
+
+   public boolean onlySpawnInside() {
+      return true;
    }
 
    public class EntityAIFindingSpotBlock extends EntityAIBase {
@@ -188,31 +204,27 @@ public class EntityKol extends EntityParasiteBase {
       }
 
       private BlockPos checkBlock(World world, BlockPos pos) {
-         if (this.getDistanceSqFromOrigin(pos)) {
+         if (pos.func_177956_o() <= 2) {
+            return null;
+         } else if (this.getDistanceSqFromOrigin(pos)) {
             return null;
          } else {
             pos = ParasiteEventEntity.getFloor(world, pos, 5);
             if (pos != null) {
-               if (this.checkArea(world, pos)) {
-                  return null;
-               }
-
-               Block blockL = world.func_180495_p(pos.func_177977_b()).func_177230_c();
-               if (blockL != SRPBlocks.ParasiteStructure && blockL != SRPBlocks.ColonyHeart && blockL != SRPBlocks.BiomeHeart && blockL != SRPBlocks.ParasiteRubbleDense && !(blockL instanceof IMetaName)) {
-                  return pos;
-               }
+               return this.checkArea(world, pos) ? null : pos;
+            } else {
+               return null;
             }
-
-            return null;
          }
       }
 
       private boolean checkArea(World world, BlockPos pos) {
-         int a = 20;
+         int a = 30;
          int yy = pos.func_177956_o();
 
          for(int i = yy - a; i <= yy + a; ++i) {
-            if (world.func_180495_p(new BlockPos(pos.func_177958_n(), i, pos.func_177952_p())).func_177230_c() == SRPBlocks.ParasiteStructure) {
+            Block block = world.func_180495_p(new BlockPos(pos.func_177958_n(), i, pos.func_177952_p())).func_177230_c();
+            if (block == SRPBlocks.ParasiteStructure || block == SRPBlocks.ColonyHeart || block == SRPBlocks.BiomeHeart) {
                return true;
             }
          }

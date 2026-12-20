@@ -1,12 +1,12 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.inborn.ModelAta;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityAta;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderAta extends RenderLiving<EntityAta> {
+public class RenderAta extends RenderSRP<EntityAta> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/gnat.png");
 
    public RenderAta(RenderManager manager) {

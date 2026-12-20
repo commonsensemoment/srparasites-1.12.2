@@ -1,6 +1,7 @@
 package com.dhanantry.scapeandrunparasites.client.model.entity.primitive;
 
 import com.dhanantry.scapeandrunparasites.client.model.ModelSRP;
+import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityIki;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.MathHelper;
@@ -494,30 +495,56 @@ public class ModelIki extends ModelSRP {
    }
 
    public void func_78087_a(float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scaleFactor, Entity entityIn) {
+      EntityIki mob = (EntityIki)entityIn;
       float f1 = MathHelper.func_76134_b(ageInTicks * 0.14986F) * 0.1872F;
-      float f2 = MathHelper.func_76134_b(ageInTicks * 0.13786F) * 0.2219872F;
+      float f2 = MathHelper.func_76126_a(ageInTicks * 0.13786F) * 0.2219872F;
       float f3 = MathHelper.func_76134_b(ageInTicks * 0.12786F) * 0.2872F;
-      float f4 = MathHelper.func_76134_b(ageInTicks * 0.1286F) * 0.1972F;
+      float f4 = MathHelper.func_76126_a(ageInTicks * 0.1286F) * 0.1972F;
+      float fUp = (float)mob.field_70181_x * 0.2972F;
       this.mainbody.field_82907_q = 0.5F;
+      this.mainbody.field_82908_p = f4 / 2.0F;
+      this.mainbody.field_78795_f = f3 / 2.0F;
+      this.mainbody.field_78808_h = f3 / 8.0F;
+      this.bh.field_78795_f = f4 + 0.15F;
       this.jointFLA.field_78808_h = f1;
       this.jointFLA_1.field_78808_h = -f3;
-      this.jointFLA_2.field_78808_h = f4;
-      this.jointFLA_3.field_78808_h = -f1;
-      this.jointFLA_4.field_78808_h = f2;
+      this.jointFLA_2.field_78808_h = f4 * -3.0F;
+      this.jointFLA_3.field_78808_h = f1 * -6.0F - 0.5F;
+      this.jointFLA_4.field_78808_h = f2 * -3.0F;
+      this.jointFLA.field_78796_g = -fUp;
+      this.jointFLA_1.field_78796_g = -fUp;
+      this.jointFLA_2.field_78796_g = -fUp;
+      this.jointFLA_3.field_78796_g = -fUp;
+      this.jointFLA_4.field_78796_g = -fUp;
       this.jointFRA.field_78808_h = f3;
       this.jointFRA_1.field_78808_h = -f4;
-      this.jointFRA_2.field_78808_h = f1;
-      this.jointFRA_3.field_78808_h = -f2;
-      this.jointFRA_4.field_78808_h = -f3;
+      this.jointFRA_2.field_78808_h = f1 * -3.0F;
+      this.jointFRA_3.field_78808_h = -f2 * -6.0F - 0.5F;
+      this.jointFRA_4.field_78808_h = -f3 * -3.0F;
+      this.jointFRA.field_78796_g = -fUp;
+      this.jointFRA_1.field_78796_g = -fUp;
+      this.jointFRA_2.field_78796_g = -fUp;
+      this.jointFRA_3.field_78796_g = -fUp;
+      this.jointFRA_4.field_78796_g = -fUp;
       this.jointBLA.field_78808_h = -f4;
       this.jointBLA_1.field_78808_h = f3;
-      this.jointBLA_2.field_78808_h = f1;
-      this.jointBLA_3.field_78808_h = f2;
-      this.jointBLA_4.field_78808_h = -f3;
+      this.jointBLA_2.field_78808_h = f1 * -3.0F;
+      this.jointBLA_3.field_78808_h = f2 * -6.0F - 0.5F;
+      this.jointBLA_4.field_78808_h = -f3 * -3.0F;
+      this.jointBLA.field_78796_g = -fUp;
+      this.jointBLA_1.field_78796_g = -fUp;
+      this.jointBLA_2.field_78796_g = -fUp;
+      this.jointBLA_3.field_78796_g = -fUp;
+      this.jointBLA_4.field_78796_g = -fUp;
       this.jointBRA.field_78808_h = f2;
       this.jointBRA_1.field_78808_h = -f1;
-      this.jointBRA_2.field_78808_h = f2;
-      this.jointBRA_3.field_78808_h = f3;
-      this.jointBRA_4.field_78808_h = -f4;
+      this.jointBRA_2.field_78808_h = f2 * -3.0F;
+      this.jointBRA_3.field_78808_h = f3 * -6.0F - 0.5F;
+      this.jointBRA_4.field_78808_h = -f4 * -3.0F;
+      this.jointBRA.field_78796_g = -fUp;
+      this.jointBRA_1.field_78796_g = -fUp;
+      this.jointBRA_2.field_78796_g = -fUp;
+      this.jointBRA_3.field_78796_g = -fUp;
+      this.jointBRA_4.field_78796_g = -fUp;
    }
 }

@@ -4,7 +4,11 @@
     "model": "srparasites:dodn"
   },
   "variants": {
-    "normal": { "model": "srparasites:dodn" },
-    "inventory": [{}]
+    "normal": {
+      "model": "srparasites:dodn"
+    },
+    "inventory": [
+      {}
+    ]
   }
 }

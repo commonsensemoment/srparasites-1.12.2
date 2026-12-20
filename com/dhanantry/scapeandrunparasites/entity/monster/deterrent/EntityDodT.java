@@ -7,7 +7,6 @@ import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import net.minecraft.entity.EntityList;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAILookIdle;
@@ -20,7 +19,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -75,6 +73,10 @@ public class EntityDodT extends EntityPStationary {
          if (this.field_70173_aa > 120 && this.paraToRelo == null && this.tele == null) {
             this.field_70170_p.func_72960_a(this, (byte)51);
             this.up = true;
+         }
+
+         if (this.srpTicks == 10 && this.father != null && this.father.func_70638_az() != null) {
+            this.lookAt(this.father.func_70638_az());
          }
 
          if (!this.up && this.field_70173_aa > 60 && !this.buried()) {
@@ -198,9 +200,5 @@ public class EntityDodT extends EntityPStationary {
 
    public float func_70047_e() {
       return 1.8F;
-   }
-
-   public static void registerFixesTonro(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityDodT.class);
    }
 }

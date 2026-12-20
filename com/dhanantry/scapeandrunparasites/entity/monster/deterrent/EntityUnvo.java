@@ -9,7 +9,6 @@ import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIAttackMelee;
@@ -18,7 +17,6 @@ import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.projectile.EntityFireball;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.world.World;
 
 public class EntityUnvo extends EntityPStationary implements EntityCanShoot {
@@ -69,10 +67,6 @@ public class EntityUnvo extends EntityPStationary implements EntityCanShoot {
 
    public float func_70047_e() {
       return 3.6F;
-   }
-
-   public static void registerFixesUnvo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityUnvo.class);
    }
 
    protected SoundEvent func_184639_G() {

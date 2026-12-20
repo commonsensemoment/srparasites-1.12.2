@@ -6,7 +6,7 @@ import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteBase;
 import java.util.Objects;
 import java.util.Random;
 import net.minecraft.block.BlockRotatedPillar;
@@ -50,8 +50,8 @@ public class BlockInfestedTrunk extends BlockRotatedPillar {
          return flag;
       } else {
          if (SRPConfigSystems.useEvolution && this.func_176201_c(state) > 0) {
-            SRPSaveData data = SRPSaveData.get(world);
-            data.setTotalKills(world.field_73011_w.getDimension(), -SRPConfigSystems.valueLossBlockTrunk, true, world, false);
+            SRPSaveData data = SRPSaveData.get(world, 10);
+            data.setTotalKills(world.field_73011_w.getDimension(), -SRPConfigSystems.valueLossBlockTrunk, true, world, false, 22);
          }
 
          return flag;
@@ -65,20 +65,16 @@ public class BlockInfestedTrunk extends BlockRotatedPillar {
    public void func_180645_a(World worldIn, BlockPos pos, IBlockState state, Random rand) {
       if (worldIn.func_175697_a(pos, 3)) {
          if (rand.nextDouble() < (double)0.5F) {
-            if (worldIn.func_180494_b(pos) instanceof BiomeParasite) {
+            if (worldIn.func_180494_b(pos) instanceof BiomeParasiteBase) {
                worldIn.func_175656_a(pos, SRPBlocks.ParasiteStain.func_176223_P());
             } else {
                int heart = ParasiteEventWorld.canBiomeStillExist(worldIn, pos, true);
                if (heart > 0) {
-                  ParasiteEventWorld.SpreadBiome(worldIn, pos, heart);
+                  BlockParasiteSpreading.SpreadBiome(worldIn, pos, heart, ParasiteEventWorld.canBiomeStillExistType(worldIn, pos, true));
                }
             }
          } else if (rand.nextDouble() <= 0.05) {
-            if (!worldIn.func_184145_b(pos, state.func_177230_c())) {
-               this.func_180650_b(worldIn, pos, state, rand);
-            }
-         } else if (!worldIn.func_184145_b(pos, state.func_177230_c())) {
-            worldIn.func_175654_a(pos, state.func_177230_c(), ParasiteEventWorld.getTimer(this.func_176201_c(state)), 5);
+            this.func_180650_b(worldIn, pos, state, rand);
          }
 
       }
@@ -88,7 +84,7 @@ public class BlockInfestedTrunk extends BlockRotatedPillar {
       if (worldIn.func_175697_a(pos, 3)) {
          if (!worldIn.field_72995_K) {
             this.func_176201_c(state);
-            ParasiteEventWorld.canInfestBlock(worldIn, pos, rand, 2, true);
+            BlockParasiteSpreading.canInfestBlock(worldIn, pos, rand, 2, true);
          }
 
       }

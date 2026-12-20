@@ -5,33 +5,35 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIGetFollowers;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAISwimmingDiving;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanMelt;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPFeral;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLesh;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILeapAtTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
+   private static final DataParameter<Boolean> TAMED_WOLF_TEXTURE;
    private static final DataParameter<Float> HEIGH;
    private static final DataParameter<Boolean> MELTING;
    private float aSize;
@@ -45,6 +47,7 @@ public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
       this.type = 13;
       this.fuseTime = 40;
       this.thisMelting = true;
+      this.attackSpeedT = 10;
    }
 
    public int getParasiteIDRegister() {
@@ -58,7 +61,7 @@ public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
    protected void func_184651_r() {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.08));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)0.0F, 10));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)0.0F));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
       this.field_70714_bg.func_75776_a(4, new EntityAILeapAtTarget(this, 0.4F));
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 1, 16));
@@ -78,6 +81,38 @@ public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(HEIGH, 0.0F);
       this.field_70180_af.func_187214_a(MELTING, false);
+      this.field_70180_af.func_187214_a(TAMED_WOLF_TEXTURE, false);
+   }
+
+   public boolean hasTamedWolfTexture() {
+      return (Boolean)this.field_70180_af.func_187225_a(TAMED_WOLF_TEXTURE);
+   }
+
+   public void setTamedWolfTexture(boolean value) {
+      this.field_70180_af.func_187227_b(TAMED_WOLF_TEXTURE, value);
+   }
+
+   public boolean func_184652_a(EntityPlayer player) {
+      return !this.func_110167_bD();
+   }
+
+   public void func_70014_b(NBTTagCompound compound) {
+      super.func_70014_b(compound);
+      compound.func_74757_a("TamedWolfTexture", this.hasTamedWolfTexture());
+   }
+
+   public void func_70037_a(NBTTagCompound compound) {
+      super.func_70037_a(compound);
+      this.setTamedWolfTexture(compound.func_74767_n("TamedWolfTexture"));
+   }
+
+   public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
+      livingdata = super.func_180482_a(difficulty, livingdata);
+      if (!this.field_70170_p.field_72995_K) {
+         this.setTamedWolfTexture(this.field_70146_Z.nextInt(100) == 0);
+      }
+
+      return livingdata;
    }
 
    public void func_70636_d() {
@@ -92,7 +127,7 @@ public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
       }
 
       if (this.field_70725_aQ == 20 && !this.field_70170_p.field_72995_K && this.field_70146_Z.nextDouble() <= SRPAttributes.INFWOLF_HEADCHANCE) {
-         ParasiteEventEntity.spawnM(this, new String[]{"srparasites:sim_wolfhead;1;1"}, 0, false, this.func_95999_t());
+         ParasiteSummon.spawnM(this, new String[]{"srparasites:sim_wolfhead;1;1"}, 0, false, this.func_95999_t());
       }
 
    }
@@ -164,15 +199,11 @@ public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
 
    protected void selfExplode() {
       super.selfExplode();
-      ParasiteEventEntity.spawnM(this, new String[]{SRPConfigMobs.infwolfmob}, 0, false, this.func_95999_t());
+      ParasiteSummon.spawnM(this, new String[]{SRPConfigMobs.infwolfmob}, 0, false, this.func_95999_t());
    }
 
    public float func_70047_e() {
       return this.field_70131_O * 0.8F;
-   }
-
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfWolf.class);
    }
 
    protected SoundEvent func_184639_G() {
@@ -187,15 +218,12 @@ public class EntityInfWolf extends EntityPInfected implements EntityCanMelt {
       return SRPSounds.INFECTEDWOLF_DEATH;
    }
 
-   public EntityPFeral getFeral() {
-      return null;
-   }
-
    protected void func_180429_a(BlockPos pos, Block blockIn) {
       this.func_184185_a(SoundEvents.field_187869_gK, 0.15F, 1.0F);
    }
 
    static {
+      TAMED_WOLF_TEXTURE = EntityDataManager.func_187226_a(EntityInfWolf.class, DataSerializers.field_187198_h);
       HEIGH = EntityDataManager.func_187226_a(EntityInfWolf.class, DataSerializers.field_187193_c);
       MELTING = EntityDataManager.func_187226_a(EntityInfWolf.class, DataSerializers.field_187198_h);
    }

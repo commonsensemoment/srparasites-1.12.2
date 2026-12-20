@@ -4,17 +4,15 @@ import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
 import java.util.Random;
+import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyEnum;
 import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
@@ -24,15 +22,16 @@ import net.minecraft.util.IStringSerializable;
 import net.minecraft.util.NonNullList;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class BlockParasiteRubble extends BlockBase implements IMetaName {
+public class BlockParasiteRubble extends BlockParasiteSpreading implements IMetaName {
    public static final PropertyEnum<EnumType> VARIANT = PropertyEnum.func_177709_a("variant", EnumType.class);
 
-   public BlockParasiteRubble(Material material, String name, float hardness, boolean creative, boolean tickRandom) {
-      super(material, name, hardness, creative, tickRandom);
+   public BlockParasiteRubble(Material material, String name, float hardness, boolean creative, boolean infested) {
+      super(material, name, hardness, creative, infested);
       this.setHarvestLevel("pickaxe", 1);
       this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(VARIANT, BlockParasiteRubble.EnumType.BONE));
    }
@@ -72,23 +71,6 @@ public class BlockParasiteRubble extends BlockBase implements IMetaName {
       return new ItemBlockVariant(this);
    }
 
-   public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
-      if (worldIn.func_175697_a(pos, 3)) {
-         if (worldIn.func_180494_b(pos) instanceof BiomeParasite) {
-            ParasiteEventWorld.spreadBiomeBlockStain(worldIn, pos, rand);
-         } else {
-            int heart = ParasiteEventWorld.canBiomeStillExist(worldIn, pos, true);
-            if (heart > 0) {
-               ParasiteEventWorld.SpreadBiome(worldIn, pos, heart);
-            }
-         }
-
-      }
-   }
-
-   public void func_176199_a(World worldIn, BlockPos pos, Entity entityIn) {
-   }
-
    @SideOnly(Side.CLIENT)
    public void func_180655_c(IBlockState stateIn, World worldIn, BlockPos pos, Random rand) {
       if (worldIn.func_180495_p(pos.func_177984_a()).func_177230_c() == Blocks.field_150350_a || worldIn.func_180495_p(pos.func_177984_a()).func_177230_c() == SRPBlocks.ParasiteBush) {
@@ -102,6 +84,50 @@ public class BlockParasiteRubble extends BlockBase implements IMetaName {
       }
    }
 
+   public IBlockState func_176221_a(IBlockState state, IBlockAccess worldIn, BlockPos pos) {
+      Block block = worldIn.func_180495_p(pos.func_177984_a()).func_177230_c();
+      switch ((EnumType)state.func_177229_b(VARIANT)) {
+         case WEATHB:
+            if (block != Blocks.field_150433_aE && block != Blocks.field_150431_aC) {
+               return state;
+            }
+
+            return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHBS);
+         case WEATHBS:
+            if (block != Blocks.field_150433_aE && block != Blocks.field_150431_aC) {
+               return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHB);
+            }
+
+            return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHBS);
+         case WEATHBC:
+            if (block != Blocks.field_150433_aE && block != Blocks.field_150431_aC) {
+               return state;
+            }
+
+            return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHBCS);
+         case WEATHBCS:
+            if (block != Blocks.field_150433_aE && block != Blocks.field_150431_aC) {
+               return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHBC);
+            }
+
+            return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHBCS);
+         case WEATHFS:
+            if (block != Blocks.field_150433_aE && block != Blocks.field_150431_aC) {
+               return state;
+            }
+
+            return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHFSS);
+         case WEATHFSS:
+            if (block != Blocks.field_150433_aE && block != Blocks.field_150431_aC) {
+               return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHFS);
+            }
+
+            return state.func_177226_a(VARIANT, BlockParasiteRubble.EnumType.WEATHFSS);
+         default:
+            return state;
+      }
+   }
+
    public static enum EnumType implements IStringSerializable {
       FLESH,
       BONE,
@@ -111,7 +137,13 @@ public class BlockParasiteRubble extends BlockBase implements IMetaName {
       BRICKS,
       METAL,
       OBSIDIAN,
-      FUNGUS;
+      FUNGUS,
+      WEATHB,
+      WEATHBS,
+      WEATHBC,
+      WEATHBCS,
+      WEATHFS,
+      WEATHFSS;
 
       public String func_176610_l() {
          return this.name().toLowerCase();

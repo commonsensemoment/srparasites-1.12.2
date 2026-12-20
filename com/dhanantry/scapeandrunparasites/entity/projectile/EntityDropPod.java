@@ -6,6 +6,7 @@ import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import java.util.List;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAreaEffectCloud;
@@ -98,7 +99,7 @@ public class EntityDropPod extends EntityParasiteBase {
                int cap = 0;
 
                while(limit < SRPConfigMobs.oroncoMaxMobPod && cap < 5) {
-                  if (ParasiteEventEntity.SummonM(this, SRPConfigMobs.oroncoMobList, 1, this.field_70165_t, this.field_70163_u, this.field_70161_v, this.func_70638_az(), false)) {
+                  if (ParasiteSummon.SummonM(this, SRPConfigMobs.oroncoMobList, 1, this.field_70165_t, this.field_70163_u, this.field_70161_v, this.func_70638_az(), false)) {
                      ++limit;
                   } else {
                      ++cap;
@@ -106,7 +107,7 @@ public class EntityDropPod extends EntityParasiteBase {
                }
                break;
             case 63:
-               ParasiteEventEntity.spawnM(this, SRPConfigMobs.oroncoMobList, 0, false, this.func_95999_t());
+               ParasiteSummon.spawnM(this, SRPConfigMobs.oroncoMobList, 0, false, this.func_95999_t());
          }
       }
 

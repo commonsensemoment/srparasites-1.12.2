@@ -9,6 +9,7 @@ import net.minecraft.util.ResourceLocation;
 
 public class RenderVenkrolSII extends RenderMalleable<EntityVenkrolSII> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/venkrolsii.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
 
    public RenderVenkrolSII(RenderManager manager) {
       super(manager, new ModelVenkrolSII(), 0.5F);
@@ -16,7 +17,12 @@ public class RenderVenkrolSII extends RenderMalleable<EntityVenkrolSII> {
    }
 
    protected ResourceLocation getEntityTexture(EntityVenkrolSII entity) {
-      return TEXTURES;
+      switch (entity.getSkin()) {
+         case 120:
+            return TEXTURE_FROZEN;
+         default:
+            return TEXTURES;
+      }
    }
 
    protected void applyRotations(EntityVenkrolSII entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {

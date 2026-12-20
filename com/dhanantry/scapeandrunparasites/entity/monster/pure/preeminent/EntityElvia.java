@@ -4,6 +4,8 @@ import com.dhanantry.scapeandrunparasites.entity.EntityDamage;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackProjectile;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanColony;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPreeminent;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
@@ -14,6 +16,7 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.MoverType;
@@ -34,13 +37,12 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
-public class EntityElvia extends EntityPPreeminent implements EntityCanShoot {
+public class EntityElvia extends EntityPPreeminent implements EntityCanShoot, EntityCanColony, EntityCanFly {
    protected static final DataParameter<Byte> VEX_FLAGS;
    private int timer = 0;
    private boolean camu;
@@ -134,7 +136,7 @@ public class EntityElvia extends EntityPPreeminent implements EntityCanShoot {
       return flag;
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       this.setSSS(false);
       this.timer = 0;
       return super.func_70097_a(source, amount);
@@ -185,10 +187,6 @@ public class EntityElvia extends EntityPPreeminent implements EntityCanShoot {
       return 5.0F;
    }
 
-   public static void registerFixesOronco(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityElvia.class);
-   }
-
    public void func_70014_b(NBTTagCompound compound) {
       super.func_70014_b(compound);
    }
@@ -204,6 +202,10 @@ public class EntityElvia extends EntityPPreeminent implements EntityCanShoot {
       return false;
    }
 
+   public boolean onlySpawnInside() {
+      return false;
+   }
+
    public void func_70091_d(MoverType type, double x, double y, double z) {
       super.func_70091_d(type, x, y, z);
       this.func_145775_I();
@@ -212,10 +214,6 @@ public class EntityElvia extends EntityPPreeminent implements EntityCanShoot {
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesButhol(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityElvia.class);
    }
 
    private boolean getVexFlag(int mask) {

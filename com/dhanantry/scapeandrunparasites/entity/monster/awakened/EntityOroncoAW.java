@@ -9,7 +9,7 @@ import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import java.util.Random;
-import net.minecraft.entity.EntityLiving;
+import javax.annotation.Nonnull;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -24,7 +24,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.BossInfoServer;
@@ -137,7 +136,7 @@ public class EntityOroncoAW extends EntityPAncient {
       this.bossInfo.func_186761_b(player);
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag && source != DamageSource.field_76380_i) {
       }
@@ -179,10 +178,6 @@ public class EntityOroncoAW extends EntityPAncient {
 
    protected float func_70599_aP() {
       return 5.0F;
-   }
-
-   public static void registerFixesOronco(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityOroncoAW.class);
    }
 
    public boolean livingTENUR() {

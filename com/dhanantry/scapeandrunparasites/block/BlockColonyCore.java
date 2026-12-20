@@ -1,9 +1,7 @@
 package com.dhanantry.scapeandrunparasites.block;
 
-import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityTenn;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
+import com.dhanantry.scapeandrunparasites.init.SRPSoundTypes;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
-import java.util.List;
 import java.util.Random;
 import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.Material;
@@ -14,7 +12,6 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
@@ -24,6 +21,7 @@ public class BlockColonyCore extends BlockBase {
 
    public BlockColonyCore(Material material, String name, float hardness, boolean creative, boolean tickRandom, float resistance) {
       super(material, name, hardness, creative, tickRandom, resistance);
+      this.func_149672_a(SRPSoundTypes.FLESH);
       this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(ACTIVE, 0));
    }
 
@@ -60,22 +58,23 @@ public class BlockColonyCore extends BlockBase {
       if (!worldIn.field_72995_K) {
          ParasiteEventWorld.removeColonyInWorld(worldIn, pos);
          super.onBlockExploded(worldIn, pos, explosionIn);
+         ParasiteEventWorld.checkColonyStatus(worldIn);
       }
+   }
+
+   public void func_180663_b(World worldIn, BlockPos pos, IBlockState state) {
+      if (!worldIn.field_72995_K && this.func_176201_c(state) > 0) {
+         ParasiteEventWorld.removeColonyInWorld(worldIn, pos);
+         ParasiteEventWorld.checkColonyStatus(worldIn);
+      }
+
+      super.func_180663_b(worldIn, pos, state);
    }
 
    public void func_180650_b(World worldIn, BlockPos pos, IBlockState state, Random rand) {
       if (!worldIn.field_72995_K) {
          if (worldIn.func_175697_a(pos, 3)) {
-            int meta = this.func_176201_c(state);
-            if (meta > 0) {
-               AxisAlignedBB axisalignedbb = (new AxisAlignedBB((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p(), (double)(pos.func_177958_n() + 1), (double)(pos.func_177956_o() + 1), (double)(pos.func_177952_p() + 1))).func_72314_b((double)20.0F, (double)5.0F, (double)20.0F);
-               List<EntityTenn> moblist = worldIn.func_72872_a(EntityTenn.class, axisalignedbb);
-               if (moblist.isEmpty()) {
-                  ParasiteEventEntity.spawnFromBlock(worldIn, new String[]{"srparasites:architect;1"}, 5, pos.func_177984_a());
-                  ParasiteEventEntity.spawnFromBlock(worldIn, new String[]{"srparasites:architect;1"}, 5, pos.func_177984_a());
-               }
-            }
-
+            this.func_176201_c(state);
          }
       }
    }

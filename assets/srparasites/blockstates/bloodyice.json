@@ -1,4 +1,8 @@
 {
   "forge_marker": 1,
-  "variants": {"normal": { "model": "srparasites:bloodyice" }}
+  "variants": {
+    "normal": {
+      "model": "srparasites:bloodyice"
+    }
+  }
 }

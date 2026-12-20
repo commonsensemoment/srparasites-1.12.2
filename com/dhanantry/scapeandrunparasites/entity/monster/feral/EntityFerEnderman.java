@@ -17,6 +17,7 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import java.util.Random;
 import java.util.UUID;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
@@ -89,7 +90,7 @@ public class EntityFerEnderman extends EntityPFeral {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.08));
       this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 0));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, (double)1.5F, false, (double)0.0F, 13));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, (double)1.5F, false, (double)0.0F));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 1, 16));
    }
@@ -155,20 +156,13 @@ public class EntityFerEnderman extends EntityPFeral {
 
    }
 
-   public void func_184206_a(DataParameter<?> key) {
-      if (SCREAMING.equals(key) && this.isScreaming() && this.field_70170_p.field_72995_K) {
-      }
-
-      super.func_184206_a(key);
-   }
-
    public void func_70636_d() {
       super.func_70636_d();
       if (this.field_70170_p.field_72995_K) {
          for(int i = 0; i < 2; ++i) {
             this.field_70170_p.func_175688_a(EnumParticleTypes.PORTAL, this.field_70165_t + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)this.field_70130_N, this.field_70163_u + this.field_70146_Z.nextDouble() * (double)this.field_70131_O - (double)0.25F, this.field_70161_v + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)this.field_70130_N, (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)2.0F, -this.field_70146_Z.nextDouble(), (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)2.0F, new int[0]);
          }
-      } else if (this.func_70638_az() != null && this.field_70173_aa % 20 == 0 && this.func_70068_e(this.func_70638_az()) > (double)4.0F && this.field_70146_Z.nextInt(SRPConfigMobs.feralendermantelefreq) == 0 && !this.teleportAllies()) {
+      } else if (this.func_70638_az() != null && this.field_70173_aa % 20 == 0 && this.func_70068_e(this.func_70638_az()) > Math.pow(SRPAttributes.FERENDERMAN_TP_DIST / (double)2.0F, (double)2.0F) && this.field_70146_Z.nextInt(SRPConfigMobs.feralendermantelefreq) == 0 && !this.teleportAllies()) {
          this.teleportRandomly();
       }
 
@@ -329,7 +323,7 @@ public class EntityFerEnderman extends EntityPFeral {
          double d0 = this.field_70165_t + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)64.0F;
          double d1 = this.field_70163_u + (double)(this.field_70146_Z.nextInt(64) - 32);
          double d2 = this.field_70161_v + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)64.0F;
-         return this.func_70638_az() != null && this.func_70638_az().func_70011_f(d0, d1, d2) < (double)10.0F ? false : this.teleportTo(d0, d1, d2);
+         return this.func_70638_az() != null && this.func_70638_az().func_70011_f(d0, d1, d2) < Math.pow(SRPAttributes.INFENDERMAN_TP_DIST, (double)2.0F) ? false : this.teleportTo(d0, d1, d2);
       }
    }
 
@@ -448,7 +442,7 @@ public class EntityFerEnderman extends EntityPFeral {
       this.targetZ = z;
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       this.spotCool = 0;
       if (this.func_180431_b(source)) {
          return false;
@@ -470,7 +464,7 @@ public class EntityFerEnderman extends EntityPFeral {
       }
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && this.field_70146_Z.nextInt(SRPConfigMobs.feralendermantelefreq) == 0 && !this.teleportAllies()) {
          this.teleportRandomly();

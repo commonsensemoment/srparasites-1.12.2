@@ -4,11 +4,13 @@ import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.item.ItemBlockVariant;
+import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenDeadheadTreeStructure;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTallFlower;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTree;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTreeThin;
 import java.util.Objects;
 import java.util.Random;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
 import net.minecraft.block.properties.IProperty;
@@ -80,7 +82,6 @@ public class BlockParasiteSapling extends BlockBush implements IGrowable, IMetaN
          WorldGenerator worldgenerator = (WorldGenerator)(rand.nextInt(10) == 0 ? new WorldGenBigTree(true) : new WorldGenTrees(true));
          int i = 0;
          int j = 0;
-         boolean flag = false;
          switch ((EnumType)state.func_177229_b(VARIANT)) {
             case TREE:
                worldgenerator = new WorldGenParasiteTree(true);
@@ -89,6 +90,15 @@ public class BlockParasiteSapling extends BlockBush implements IGrowable, IMetaN
                worldgenerator = new WorldGenParasiteTreeThin(true);
                break;
             case FLOWERTALL:
+               worldgenerator = new WorldGenParasiteTallFlower(true);
+               break;
+            case CONSUMED:
+               worldgenerator = new WorldGenParasiteTree(true);
+               break;
+            case DEADHEAD:
+               worldgenerator = new WorldGenDeadheadTreeStructure(true);
+               break;
+            case INFESTED:
                worldgenerator = new WorldGenParasiteTallFlower(true);
          }
 
@@ -100,16 +110,87 @@ public class BlockParasiteSapling extends BlockBush implements IGrowable, IMetaN
       }
    }
 
+   public boolean tryGrowWithInfestedBonemeal(World world, BlockPos pos, IBlockState state, Random rand) {
+      if ((Integer)state.func_177229_b(STAGE) == 0) {
+         return world.func_180501_a(pos, state.func_177226_a(STAGE, 1), 4);
+      } else {
+         WorldGenerator g;
+         switch ((EnumType)state.func_177229_b(VARIANT)) {
+            case CONSUMED:
+               g = new WorldGenParasiteTree(true);
+               break;
+            case DEADHEAD:
+               g = new WorldGenDeadheadTreeStructure(true);
+               break;
+            case INFESTED:
+               g = new WorldGenParasiteTallFlower(true);
+               break;
+            default:
+               return false;
+         }
+
+         world.func_180501_a(pos, Blocks.field_150350_a.func_176223_P(), 4);
+         if (!g.func_180709_b(world, rand, pos)) {
+            world.func_180501_a(pos, state, 4);
+            return false;
+         } else {
+            return true;
+         }
+      }
+   }
+
+   private boolean generate(World world, BlockPos pos, IBlockState original, Random rand, WorldGenerator g) {
+      world.func_180501_a(pos, Blocks.field_150350_a.func_176223_P(), 4);
+      if (!g.func_180709_b(world, rand, pos)) {
+         world.func_180501_a(pos, original, 4);
+         return false;
+      } else {
+         return true;
+      }
+   }
+
+   private WorldGenerator pickExistingGeneratorFor(EnumType type, Random rand) {
+      switch (type) {
+         case TREE:
+            return new WorldGenParasiteTree(true);
+         case TREETHIN:
+            return new WorldGenParasiteTreeThin(true);
+         case FLOWERTALL:
+            return new WorldGenParasiteTallFlower(true);
+         default:
+            return new WorldGenTrees(true);
+      }
+   }
+
    public boolean func_176196_c(World worldIn, BlockPos pos) {
-      return this.checkBush(worldIn.func_180495_p(pos.func_177977_b()));
+      IBlockState ground = worldIn.func_180495_p(pos.func_177977_b());
+      return this.checkBush(ground) || this.checkVanillaSaplingSoil(ground);
    }
 
    public boolean func_180671_f(World worldIn, BlockPos pos, IBlockState state) {
-      return this.checkBush(worldIn.func_180495_p(pos.func_177977_b()));
+      IBlockState ground = worldIn.func_180495_p(pos.func_177977_b());
+      if (state.func_177229_b(VARIANT) != BlockParasiteSapling.EnumType.DEADHEAD) {
+         return this.checkBush(ground);
+      } else {
+         return this.checkBush(ground) || this.checkVanillaSaplingSoil(ground);
+      }
    }
 
    protected boolean checkBush(IBlockState state) {
-      return state.func_185917_h();
+      Block b = state.func_177230_c();
+      ResourceLocation id = (ResourceLocation)Block.field_149771_c.func_177774_c(b);
+      if (id == null) {
+         return false;
+      } else if (!"srparasites".equals(id.func_110624_b())) {
+         return false;
+      } else {
+         return state.func_185917_h() && state.func_185914_p() && b.func_149730_j(state);
+      }
+   }
+
+   private boolean checkVanillaSaplingSoil(IBlockState state) {
+      Block b = state.func_177230_c();
+      return b == Blocks.field_150349_c || b == Blocks.field_150346_d || b == Blocks.field_150458_ak;
    }
 
    public boolean isTypeAt(World worldIn, BlockPos pos, EnumType type) {
@@ -166,7 +247,10 @@ public class BlockParasiteSapling extends BlockBush implements IGrowable, IMetaN
    public static enum EnumType implements IStringSerializable {
       TREE,
       TREETHIN,
-      FLOWERTALL;
+      FLOWERTALL,
+      CONSUMED,
+      DEADHEAD,
+      INFESTED;
 
       public String func_176610_l() {
          return this.name().toLowerCase();

@@ -14,6 +14,7 @@ public class RenderCanra extends RenderMalleable<EntityCanra> {
    public static final ResourceLocation TEXTUREB = new ResourceLocation("srparasites:textures/entity/monster/canrab.png");
    public static final ResourceLocation TEXTUREH = new ResourceLocation("srparasites:textures/entity/monster/canrah.png");
    public static final ResourceLocation STEXTURE = new ResourceLocation("srparasites:textures/entity/monster/scanra.png");
+   public static final ResourceLocation FROZEN_TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/primitivesummonerfrozen.png");
 
    public RenderCanra(RenderManager manager) {
       super(manager, new ModelCanra(), 1.0F);

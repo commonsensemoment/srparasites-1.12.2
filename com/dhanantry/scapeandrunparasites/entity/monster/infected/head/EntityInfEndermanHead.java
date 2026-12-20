@@ -14,9 +14,12 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
@@ -24,10 +27,10 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityList;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
+import net.minecraft.entity.ai.EntityAILeapAtTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
@@ -43,7 +46,6 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSourceIndirect;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -66,6 +68,7 @@ public class EntityInfEndermanHead extends EntityPInfected {
       super(worldIn);
       this.func_70105_a(0.7F, 0.9F);
       this.killcount = (double)-10.0F;
+      this.attackSpeedT = 15;
    }
 
    public int getParasiteIDRegister() {
@@ -78,10 +81,11 @@ public class EntityInfEndermanHead extends EntityPInfected {
 
    protected void func_184651_r() {
       this.field_70714_bg.func_75776_a(0, new EntityAISkill(this, 40, 100, 3, true, 14));
-      this.setskillLeapValues(0.7F, (double)1.5F, 0);
+      this.setskillLeapValues(0.7F, (double)2.5F, 0);
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimming(this));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
+      this.field_70714_bg.func_75776_a(2, new EntityAILeapAtTarget(this, 0.4F));
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F));
       this.field_70715_bh.func_75776_a(5, new EntityAINearestAttackableTarget(this, EntityInhooM.class, true));
    }
@@ -122,8 +126,15 @@ public class EntityInfEndermanHead extends EntityPInfected {
          for(int i = 0; i < 2; ++i) {
             this.field_70170_p.func_175688_a(EnumParticleTypes.PORTAL, this.field_70165_t + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)this.field_70130_N, this.field_70163_u + this.field_70146_Z.nextDouble() * (double)this.field_70131_O - (double)0.25F, this.field_70161_v + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)this.field_70130_N, (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)2.0F, -this.field_70146_Z.nextDouble(), (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)2.0F, new int[0]);
          }
-      } else if (this.func_70638_az() != null && this.field_70173_aa % 20 == 0 && this.func_70068_e(this.func_70638_az()) > (double)4.0F && this.field_70146_Z.nextInt(SRPConfigMobs.infendermantelefreq * 2) == 0 && !this.teleportAllies()) {
-         this.teleportRandomly();
+      } else {
+         if (this.func_70638_az() != null && this.field_70173_aa % 20 == 0 && this.func_70068_e(this.func_70638_az()) > (double)4.0F && this.field_70146_Z.nextInt(SRPConfigMobs.infendermantelefreq * 2) == 0 && !this.teleportAllies()) {
+            this.teleportRandomly();
+         }
+
+         if (SRPConfigSystems.disloGiveBodies && this.func_70089_S() && this.srpTicks == 10 && SRPSaveData.get(this.field_70170_p, 44).getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 20) >= 1) {
+            ParasiteEventEntity.spawnNext(this, new EntityInfEnderman(this.field_70170_p), true, false);
+            return;
+         }
       }
 
       if (this.ally > 0 && !this.field_70170_p.field_72995_K) {
@@ -352,7 +363,7 @@ public class EntityInfEndermanHead extends EntityPInfected {
       this.targetZ = z;
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       if (this.func_180431_b(source)) {
          return false;
       } else if (source instanceof EntityDamageSourceIndirect) {
@@ -373,7 +384,7 @@ public class EntityInfEndermanHead extends EntityPInfected {
       }
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (entityIn instanceof EntityInhooM && entityIn.func_70089_S() && this.func_70089_S()) {
          ParasiteEventEntity.spawnNext(this, new EntityInfEnderman(this.field_70170_p), true, false);
          ((EntityParasiteBase)entityIn).particleStatus((byte)7);
@@ -426,10 +437,6 @@ public class EntityInfEndermanHead extends EntityPInfected {
 
    public boolean isScreaming() {
       return (Boolean)this.field_70180_af.func_187225_a(SCREAMING);
-   }
-
-   public static void registerFixesInfSheepHead(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfEndermanHead.class);
    }
 
    public void func_180430_e(float distance, float damageMultiplier) {

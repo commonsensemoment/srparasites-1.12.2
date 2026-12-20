@@ -2,23 +2,27 @@ package com.dhanantry.scapeandrunparasites.entity.monster.infected.head;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfDragonE;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileDragonE;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import net.minecraft.block.Block;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
+import net.minecraft.entity.ai.EntityAILeapAtTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
+import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
@@ -28,6 +32,7 @@ public class EntityInfDragonEHead extends EntityPInfected {
       super(worldIn);
       this.func_70105_a(1.75F, 1.95F);
       this.killcount = (double)-10.0F;
+      this.attackSpeedT = 15;
    }
 
    public int getParasiteIDRegister() {
@@ -43,7 +48,9 @@ public class EntityInfDragonEHead extends EntityPInfected {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimming(this));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
+      this.field_70714_bg.func_75776_a(2, new EntityAILeapAtTarget(this, 0.4F));
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F));
+      this.field_70715_bh.func_75776_a(5, new EntityAINearestAttackableTarget(this, EntityPlayer.class, true));
    }
 
    protected void func_110147_ax() {
@@ -54,15 +61,18 @@ public class EntityInfDragonEHead extends EntityPInfected {
       this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a((double)32.0F);
    }
 
+   public void func_70636_d() {
+      super.func_70636_d();
+      if (!this.field_70170_p.field_72995_K && SRPConfigSystems.disloGiveBodies && this.func_70089_S() && this.srpTicks == 10 && SRPSaveData.get(this.field_70170_p, 44).getCurrentCode(this.field_70170_p.field_73011_w.getDimension(), 20) >= 1) {
+         ParasiteEventEntity.spawnNext(this, new EntityInfDragonE(this.field_70170_p), true, false);
+      }
+   }
+
    public void func_70110_aj() {
    }
 
    public float func_70047_e() {
       return 0.8F;
-   }
-
-   public static void registerFixesInfSheepHead(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfDragonEHead.class);
    }
 
    public void func_180430_e(float distance, float damageMultiplier) {

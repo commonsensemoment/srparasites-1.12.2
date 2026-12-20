@@ -1,8 +1,8 @@
 package com.dhanantry.scapeandrunparasites.init;
 
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeInfestedPlain;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteHarlequin;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteShrouded;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
@@ -14,7 +14,8 @@ import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 public class SRPBiomes {
-   public static final BiomeParasite biomeInfested = new BiomeInfestedPlain();
+   public static final BiomeParasiteShrouded biomeShrouded = new BiomeParasiteShrouded();
+   public static final BiomeParasiteHarlequin biomeHarlequin = new BiomeParasiteHarlequin();
 
    private static void register(RegistryEvent.Register<Biome> event, Biome biome, BiomeManager.BiomeType type, String name, int weight, BiomeDictionary.Type... biomeDictTypes) {
       biome.setRegistryName(new ResourceLocation("srparasites", name));
@@ -28,7 +29,10 @@ public class SRPBiomes {
    }
 
    public static void clearMobSpawnList() {
-      biomeInfested.mobListClear();
+      biomeShrouded.mobListClear();
+      biomeShrouded.setBlocks();
+      biomeHarlequin.mobListClear();
+      biomeHarlequin.setBlocks();
    }
 
    @EventBusSubscriber(
@@ -38,7 +42,8 @@ public class SRPBiomes {
       @SubscribeEvent
       public static void onEvent(RegistryEvent.Register<Biome> event) {
          if (SRPConfigWorld.biomeRegster) {
-            SRPBiomes.register(event, SRPBiomes.biomeInfested, BiomeType.COOL, "biome_parasite", SRPConfigWorld.biomeweight, Type.SPOOKY);
+            SRPBiomes.register(event, SRPBiomes.biomeShrouded, BiomeType.COOL, "biomeparasite_shrouded", SRPConfigWorld.biomeOneWeight, Type.SPOOKY);
+            SRPBiomes.register(event, SRPBiomes.biomeHarlequin, BiomeType.COOL, "biomeparasite_harlequin", SRPConfigWorld.biomeThreeWeight, Type.SPOOKY);
          }
 
       }

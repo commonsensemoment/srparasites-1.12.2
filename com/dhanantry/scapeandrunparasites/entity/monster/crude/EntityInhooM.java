@@ -3,11 +3,14 @@ package com.dhanantry.scapeandrunparasites.entity.monster.crude;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINearestAttackableTargetStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPCrude;
+import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.google.common.base.Predicate;
 import javax.annotation.Nullable;
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
@@ -15,10 +18,15 @@ import net.minecraft.entity.ai.EntityAISwimming;
 import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.passive.EntityWaterMob;
-import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public class EntityInhooM extends EntityPCrude {
+   public boolean disloNumberTwenty = false;
+
    public EntityInhooM(World worldIn) {
       super(worldIn);
       this.func_70105_a(0.6F, 1.95F);
@@ -56,16 +64,44 @@ public class EntityInhooM extends EntityPCrude {
 
    public void func_70636_d() {
       super.func_70636_d();
+      if (SRPConfigSystems.disloGiveBodies && this.func_70089_S() && this.srpTicks == 10 && this.disloNumberTwenty) {
+         ParasiteEventEntity.spawnNext(this, ParasiteEventEntity.getRandomFeral(this.field_70170_p), true, false);
+      }
    }
 
    public float func_70047_e() {
       return 1.2F;
    }
 
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInhooM.class);
+   protected void placeNidus() {
    }
 
-   protected void placeNidus() {
+   protected SoundEvent func_184639_G() {
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.INHOOM_GROWL;
+   }
+
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return SRPSounds.INHOOM_HURT;
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.INHOOM_DEATH;
+   }
+
+   protected void func_180429_a(BlockPos pos, Block blockIn) {
+      this.func_184185_a(SRPSounds.LITE_FLESH_SLIDE, 0.3F, 1.0F);
+   }
+
+   public void func_70014_b(NBTTagCompound compound) {
+      super.func_70014_b(compound);
+      compound.func_74757_a("dsltwenty", this.disloNumberTwenty);
+   }
+
+   public void func_70037_a(NBTTagCompound compound) {
+      super.func_70037_a(compound);
+      if (compound.func_150297_b("dsltwenty", 99)) {
+         this.disloNumberTwenty = compound.func_74767_n("dsltwenty");
+      }
+
    }
 }

@@ -1,5 +1,6 @@
 package com.dhanantry.scapeandrunparasites.entity.tile;
 
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPDispatcher;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchitect;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.nexus.EntityDod;
@@ -11,6 +12,8 @@ import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import java.util.List;
+import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -37,6 +40,11 @@ public class TileEntityDod extends TileEntity implements ITickable {
 
    public void func_73660_a() {
       if (!this.field_145850_b.field_72995_K) {
+         if (this.field_145850_b.func_180495_p(this.field_174879_c).func_177230_c() == Blocks.field_150350_a) {
+            this.killSelfTile();
+            return;
+         }
+
          ++this.ticksSinceSync;
          if (this.ticksSinceSync % 20 != 0) {
             return;
@@ -69,59 +77,71 @@ public class TileEntityDod extends TileEntity implements ITickable {
             }
 
             if (ccc == 0) {
-               if (ParasiteEventEntity.entityChunkCount(this.field_145850_b, this.field_174879_c, EntityPStationaryArchitect.class) == 0) {
-                  if (SRPConfigSystems.useEvolution) {
-                     SRPSaveData data = SRPSaveData.get(this.field_145850_b);
-                     if (this.getRSChance(data.getEvolutionPhase(this.field_145850_b.field_73011_w.getDimension())) == (double)0.0F) {
-                        data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), this.killC * SRPConfig.reinforcerNidusMult, true, this.field_145850_b, true);
-                        this.field_145850_b.func_175656_a(this.func_174877_v(), Blocks.field_150350_a.func_176223_P());
+               List<Entity> serverList = this.field_145850_b.field_72996_f;
+               int count = 0;
+
+               for(int x = 0; x < serverList.size(); ++x) {
+                  if (serverList.get(x) instanceof EntityPDispatcher) {
+                     ++count;
+                     if (count > SRPConfig.nexusDodCap || this.getDistanceSq((Entity)serverList.get(x)) < (double)(SRPConfig.nexusDodDis * SRPConfig.nexusDodDis)) {
+                        if (SRPConfigSystems.useEvolution) {
+                           SRPSaveData data = SRPSaveData.get(this.field_145850_b, 49);
+                           data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), this.killC * SRPConfig.reinforcerNidusMult, true, this.field_145850_b, true, 45);
+                        }
+
                         return;
                      }
                   }
+               }
 
-                  EntityDod dod = new EntityDod(this.field_145850_b);
-                  dod.func_70107_b((double)this.field_174879_c.func_177958_n() + (double)0.5F, (double)(this.field_174879_c.func_177956_o() + 1), (double)this.field_174879_c.func_177952_p() + (double)0.5F);
-                  if (!dod.field_70170_p.func_184144_a(dod, dod.func_174813_aQ()).isEmpty()) {
-                     dod.func_70106_y();
-                  } else {
-                     this.field_145850_b.func_72838_d(dod);
-                     dod.particleStatus((byte)7);
-                     if (SRPConfigSystems.rsSounds) {
+               if (SRPConfigSystems.useEvolution) {
+                  SRPSaveData data = SRPSaveData.get(this.field_145850_b, 47);
+                  if (ParasiteEventEntity.getRSchance(this.field_145850_b) == (double)0.0F) {
+                     data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), this.killC * SRPConfig.reinforcerNidusMult, true, this.field_145850_b, true, 46);
+                     this.field_145850_b.func_175656_a(this.func_174877_v(), Blocks.field_150350_a.func_176223_P());
+                     this.killSelfTile();
+                     return;
+                  }
+               }
+
+               EntityDod dod = new EntityDod(this.field_145850_b);
+               dod.func_70107_b((double)this.field_174879_c.func_177958_n() + (double)0.5F, (double)(this.field_174879_c.func_177956_o() + 1), (double)this.field_174879_c.func_177952_p() + (double)0.5F);
+               if (!dod.field_70170_p.func_184144_a(dod, dod.func_174813_aQ()).isEmpty()) {
+                  dod.func_70106_y();
+               } else {
+                  this.field_145850_b.func_72838_d(dod);
+                  dod.particleStatus((byte)7);
+                  if (SRPConfigSystems.rsSounds) {
+                     if (SRPConfigSystems.disloGrowlNoise) {
+                        if (SRPSaveData.get(this.field_145850_b, 48).getCurrentCode(this.field_145850_b.field_73011_w.getDimension(), 15) == 0) {
+                           dod.func_184185_a(SRPSounds.DODSI, 4.0F, 1.0F);
+                        }
+                     } else {
                         dod.func_184185_a(SRPSounds.DODSI, 4.0F, 1.0F);
                      }
                   }
-               } else if (SRPConfigSystems.useEvolution) {
-                  SRPSaveData data = SRPSaveData.get(this.field_145850_b);
-                  data.setTotalKills(this.field_145850_b.field_73011_w.getDimension(), this.killC * SRPConfig.reinforcerNidusMult, true, this.field_145850_b, true);
                }
             }
 
             this.field_145850_b.func_175656_a(this.func_174877_v(), Blocks.field_150350_a.func_176223_P());
+            this.killSelfTile();
+            return;
          }
       }
 
    }
 
-   public double getRSChance(byte in) {
-      switch (in) {
-         case 1:
-            return SRPConfigSystems.reinforcementSystemChanceOne;
-         case 2:
-            return SRPConfigSystems.reinforcementSystemChanceTwo;
-         case 3:
-            return SRPConfigSystems.reinforcementSystemChanceThree;
-         case 4:
-            return SRPConfigSystems.reinforcementSystemChanceFour;
-         case 5:
-            return SRPConfigSystems.reinforcementSystemChanceFive;
-         case 6:
-            return SRPConfigSystems.reinforcementSystemChanceSix;
-         case 7:
-            return SRPConfigSystems.reinforcementSystemChanceSeven;
-         case 8:
-            return SRPConfigSystems.reinforcementSystemChanceEight;
-         default:
-            return (double)0.0F;
+   private void killSelfTile() {
+      if (this.field_145850_b != null) {
+         this.func_145843_s();
+         this.field_145850_b.func_175713_t(this.field_174879_c);
       }
+   }
+
+   public double getDistanceSq(Entity entityIn) {
+      double d0 = (double)this.field_174879_c.func_177958_n() - entityIn.field_70165_t;
+      double d1 = (double)this.field_174879_c.func_177956_o() - entityIn.field_70163_u;
+      double d2 = (double)this.field_174879_c.func_177952_p() - entityIn.field_70161_v;
+      return d0 * d0 + d1 * d1 + d2 * d2;
    }
 }

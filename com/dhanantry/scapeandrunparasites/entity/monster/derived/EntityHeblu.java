@@ -1,21 +1,31 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.derived;
 
+import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
 import com.dhanantry.scapeandrunparasites.entity.EntityBody;
+import com.dhanantry.scapeandrunparasites.entity.EntityToxicCloud;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeRangeSwitch;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatusAOE;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackRangedStatus;
+import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAISwimmingDiving;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityBodyParts;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPCosmical;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPDerived;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileAlafhaBall;
+import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileHebluLight;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
+import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -29,10 +39,11 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -41,17 +52,22 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, EntityBodyParts {
+public class EntityHeblu extends EntityPDerived implements EntityCutomAttack, EntityBodyParts, IRangedAttackMob, EntityCanFly {
    protected static final DataParameter<Boolean> FLYING;
    private int flying;
    private float aaa;
    private float sss;
+   private int hebluLightBarrageSoundTimer = 0;
    private EntityBody leftTendril;
    private EntityBody rightTendril;
    private EntityBody head;
    private float leftTendrilHealth;
    private float rightTendrilHealth;
    private float headlHealth;
+   public int vomit;
+   private BlockPos vomitPos;
+   public boolean raining;
+   private int rainingOrbs = 0;
    protected static final DataParameter<Byte> VEX_FLAGS;
    private static final DataParameter<Boolean> ATTACKING;
    private int limit;
@@ -79,6 +95,7 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
       this.rightTendrilHealth = (float)((double)this.func_110138_aP() * SRPConfig.tendrilHealth);
       this.headlHealth = (float)((double)this.func_110138_aP() * SRPConfig.tendrilHealth);
       this.field_70158_ak = true;
+      this.field_70765_h = new AIMoveControl(this);
    }
 
    public int getParasiteIDRegister() {
@@ -88,9 +105,12 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
    protected void func_184651_r() {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.08));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatusAOE(this, 1.3, false, (double)8.0F, (double)6.0F));
-      this.field_70714_bg.func_75776_a(6, new AIMoveRandom());
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatusAOE(this, 1.3, false, (double)8.0F, (double)9.0F));
+      this.field_70714_bg.func_75776_a(5, new AIMoveRandom());
       this.field_70714_bg.func_75776_a(6, new AIFireballAttack(this));
+      this.field_70714_bg.func_75776_a(3, new EntityAIFlightAttack(this, SRPConfig.derivedFollow, true, 3));
+      this.field_70714_bg.func_75776_a(6, new EntityAIAttackMeleeRangeSwitch(this, 12.0F));
+      this.field_70714_bg.func_75776_a(4, new EntityAIAttackRangedStatus(this, 1.3, 100, 40.0F, false));
    }
 
    protected void func_110147_ax() {
@@ -100,13 +120,20 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
       this.func_110148_a(SharedMonsterAttributes.field_111263_d).func_111128_a(0.27);
       this.func_110148_a(SharedMonsterAttributes.field_111266_c).func_111128_a(SRPAttributes.HEBLU_KD_RESISTANCE);
       this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(SRPAttributes.HEBLU_ATTACK_DAMAGE);
-      this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a((double)64.0F);
+      this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(SRPConfig.derivedFollow);
    }
 
    public void func_70636_d() {
       if (!this.func_175446_cd()) {
          super.func_70636_d();
          this.killcount = (double)-10.0F;
+         if (!this.field_70170_p.field_72995_K && this.hebluLightBarrageSoundTimer > 0) {
+            --this.hebluLightBarrageSoundTimer;
+            if (this.hebluLightBarrageSoundTimer == 0) {
+               this.field_70170_p.func_184148_a((EntityPlayer)null, this.field_70165_t, this.field_70163_u + (double)this.field_70131_O * 0.6, this.field_70161_v, SRPSounds.HEBLU_LIGHT_IMPACT, SoundCategory.HOSTILE, 1.2F, 1.45F + this.field_70146_Z.nextFloat() * 0.18F);
+            }
+         }
+
          if (this.headlHealth > 0.0F) {
             this.head.func_70071_h_();
          }
@@ -120,14 +147,85 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
          }
 
          if (!this.field_70170_p.field_72995_K && this.srpTicks == 10) {
-            if ((this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(1)).func_177230_c() != Blocks.field_150350_a || this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(2)).func_177230_c() != Blocks.field_150350_a) && this.getFlyingState() && this.func_70638_az() != null) {
-               this.field_70181_x += (double)2.5F;
+            if ((this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(1)).func_177230_c() != Blocks.field_150350_a || this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(2)).func_177230_c() != Blocks.field_150350_a) && this.getFlyingState() && this.field_70146_Z.nextInt(3) == 0) {
+               this.field_70181_x = (double)0.5F;
             }
 
-            if (this.field_70146_Z.nextInt(9) == 0 && !this.getFlyingState()) {
+            if (this.rainingOrbs > 0) {
+               --this.rainingOrbs;
+               if (this.rainingOrbs <= 15) {
+                  double radius = (double)10.0F;
+                  double x = this.field_70165_t + (this.field_70146_Z.nextDouble() * (double)2.0F - (double)1.0F) * radius;
+                  double y = this.field_70163_u + (double)20.0F;
+                  double z = this.field_70161_v + (this.field_70146_Z.nextDouble() * (double)2.0F - (double)1.0F) * radius;
+                  if (this.func_70638_az() != null && this.field_70146_Z.nextBoolean()) {
+                     x = this.func_70638_az().field_70165_t + (this.field_70146_Z.nextDouble() * (double)2.0F - (double)1.0F) * radius;
+                     z = this.func_70638_az().field_70161_v + (this.field_70146_Z.nextDouble() * (double)2.0F - (double)1.0F) * radius;
+                  }
+
+                  new BlockPos(x, y, z);
+                  EntityProjectileAlafhaBall entitylargefireball = new EntityProjectileAlafhaBall(this.field_70170_p, this, (double)0.0F, (double)-10.0F, (double)0.0F);
+                  entitylargefireball.field_70165_t = x;
+                  entitylargefireball.field_70163_u = y;
+                  entitylargefireball.field_70161_v = z;
+                  this.field_70170_p.func_72838_d(entitylargefireball);
+               }
+            }
+
+            if (this.field_70146_Z.nextInt(25) == 0 && !this.getFlyingState() && this.vomit <= 0) {
                this.changeStateTo(true);
                return;
             }
+         }
+
+         if (this.vomit > 0) {
+            if (!this.field_70170_p.field_72995_K) {
+               this.lookAt((double)this.vomitPos.func_177958_n(), (double)this.vomitPos.func_177956_o(), (double)this.vomitPos.func_177952_p());
+            }
+
+            --this.vomit;
+            if (this.field_70170_p.field_72995_K) {
+               for(int i = 0; i < 19; ++i) {
+                  Vec3d vec3d = this.func_70676_i(1.0F);
+                  double bon = 8.2;
+                  double offsetX = this.field_70165_t + vec3d.field_72450_a * bon;
+                  double offsetY = this.field_70163_u + (double)this.func_70047_e() + 2.2;
+                  double offsetZ = this.field_70161_v + vec3d.field_72449_c * bon;
+                  if (this.raining) {
+                     if (this.getFlyingState()) {
+                        bon = 4.3;
+                        offsetX = this.field_70165_t + vec3d.field_72450_a * bon;
+                        offsetY = this.field_70163_u + (double)this.func_70047_e() + (double)7.5F;
+                        offsetZ = this.field_70161_v + vec3d.field_72449_c * bon;
+                     } else {
+                        bon = 6.1;
+                        offsetX = this.field_70165_t + vec3d.field_72450_a * bon;
+                        offsetY = this.field_70163_u + (double)this.func_70047_e() + 7.2;
+                        offsetZ = this.field_70161_v + vec3d.field_72449_c * bon;
+                     }
+                  }
+
+                  double motionX = (double)(-MathHelper.func_76126_a(this.field_70177_z * (float)Math.PI / 180.0F)) * 1.4;
+                  double motionZ = (double)MathHelper.func_76134_b(this.field_70177_z * (float)Math.PI / 180.0F) * 1.4;
+                  double motionY = -0.55 + this.field_70146_Z.nextDouble() * (double)0.5F;
+                  double spreadFactor = 0.55;
+                  motionX += (this.field_70146_Z.nextDouble() - (double)0.5F) * spreadFactor;
+                  motionZ += (this.field_70146_Z.nextDouble() - (double)0.5F) * spreadFactor;
+                  double rain = (double)1.0F;
+                  if (this.raining) {
+                     motionY = (double)4.5F + this.field_70146_Z.nextDouble() * 0.3;
+                     spreadFactor = 0.2;
+                     motionX += (this.field_70146_Z.nextDouble() - (double)0.5F) * spreadFactor;
+                     motionZ += (this.field_70146_Z.nextDouble() - (double)0.5F) * spreadFactor;
+                     rain = 0.2;
+                  }
+
+                  this.spawnParticles(EnumParticleTypes.FLAME, offsetX, offsetY, offsetZ, motionX * rain, motionY * rain, motionZ * rain);
+                  this.spawnParticles(SRPEnumParticle.GCLOUD, -255, 0, 0, offsetX, offsetY, offsetZ, motionX * rain, motionY * rain, motionZ * rain);
+               }
+            }
+         } else {
+            this.raining = false;
          }
 
          if (this.flying >= 1) {
@@ -163,11 +261,103 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
 
    }
 
+   public void func_82196_d(EntityLivingBase target, float distanceFactor) {
+      this.field_70708_bq = 0;
+      this.vomitPos = target.func_180425_c();
+      if (!(target.field_70163_u > this.field_70163_u + (double)5.0F) && !(target.field_70163_u < this.field_70163_u)) {
+         this.vomit = 40;
+         if (this.field_70146_Z.nextBoolean()) {
+            this.raining = true;
+            this.rainingOrbs = 19;
+            this.field_70170_p.func_72960_a(this, (byte)100);
+            this.func_184185_a(SRPSounds.HEBLU_SHOOT, this.func_70599_aP() * 2.0F, (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.2F + 1.0F);
+         } else {
+            this.field_70170_p.func_72960_a(this, (byte)101);
+         }
+
+         if (!this.raining) {
+            Vec3d vec3d = this.func_70676_i(1.0F);
+            double bon = (double)12.5F;
+            float rad = 2.0F;
+
+            for(int i = 0; i < 3; ++i) {
+               EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t + vec3d.field_72450_a * bon, Math.max(this.field_70163_u, target.field_70163_u), this.field_70161_v + vec3d.field_72449_c * bon);
+               entityareaeffectcloud.setRadius(rad + 1.0F, 0.9F);
+               entityareaeffectcloud.setDuration(100);
+               entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());
+               entityareaeffectcloud.setOwner(this);
+               this.field_70170_p.func_72960_a(entityareaeffectcloud, (byte)77);
+               entityareaeffectcloud.addEffect(new PotionEffect(SRPPotions.COTH_E, 300, 0, false, true));
+               this.field_70170_p.func_72838_d(entityareaeffectcloud);
+               if (i == 1) {
+                  bon += (double)4.0F;
+               }
+
+               bon += (double)7.5F + (double)i;
+               rad += 2.0F;
+            }
+
+            this.vomitPos = new BlockPos(this.field_70165_t + vec3d.field_72450_a * bon, this.field_70163_u, this.field_70161_v + vec3d.field_72449_c * bon);
+         }
+
+         this.setWait(80);
+      } else {
+         double d1 = (double)4.0F;
+         Vec3d vec3d = this.func_70676_i(1.0F);
+         double d2 = target.field_70165_t - (this.field_70165_t + vec3d.field_72450_a * (double)4.0F);
+         double d3 = target.func_174813_aQ().field_72338_b + (double)(target.field_70131_O / 2.0F) - ((double)0.5F + this.field_70163_u + (double)(this.field_70131_O / 2.0F));
+         double d4 = target.field_70161_v - (this.field_70161_v + vec3d.field_72449_c * (double)4.0F);
+         this.field_70170_p.func_180498_a((EntityPlayer)null, 1016, this.func_180425_c(), 0);
+         EntityProjectileAlafhaBall entitylargefireball = new EntityProjectileAlafhaBall(this.field_70170_p, this, d2, d3, d4);
+         entitylargefireball.field_70165_t = this.field_70165_t + vec3d.field_72450_a * (double)4.0F;
+         entitylargefireball.field_70163_u = this.field_70163_u + (double)(this.field_70131_O / 2.0F) + (double)0.5F;
+         entitylargefireball.field_70161_v = this.field_70161_v + vec3d.field_72449_c * (double)4.0F;
+         this.field_70170_p.func_72838_d(entitylargefireball);
+
+         for(int i = 0; i <= 2; ++i) {
+            this.field_70170_p.func_175688_a(EnumParticleTypes.FLAME, this.field_70165_t + vec3d.field_72450_a * (double)4.0F, this.field_70163_u + (double)(this.field_70131_O / 2.0F) + (double)0.5F, this.field_70161_v + vec3d.field_72449_c * (double)4.0F, (double)0.0F, (double)-1.0F, (double)0.0F, new int[0]);
+         }
+
+      }
+   }
+
+   public void spawnLightBarrage(EntityLivingBase target) {
+      this.spawnLightBarrage(target, false);
+   }
+
+   public void spawnLightBarrage(EntityLivingBase target, boolean forceTarget) {
+      if (!this.field_70170_p.field_72995_K) {
+         if (forceTarget || target != null) {
+            if (forceTarget || !isInvalidLightBarrageTarget(target)) {
+               Vec3d look = this.func_70676_i(1.0F);
+               double startX = this.field_70165_t + look.field_72450_a * (double)2.5F;
+               double startY = this.field_70163_u + (double)this.field_70131_O * 0.7 + 1.2;
+               double startZ = this.field_70161_v + look.field_72449_c * (double)2.5F;
+               this.field_70170_p.func_184148_a((EntityPlayer)null, this.field_70165_t, this.field_70163_u + (double)this.field_70131_O * 0.6, this.field_70161_v, SRPSounds.HEBLU_BELL_CHARGEUP, SoundCategory.HOSTILE, 5.0F, 0.75F + this.field_70146_Z.nextFloat() * 0.08F);
+               this.hebluLightBarrageSoundTimer = 10;
+               int count = Math.max(1, SRPConfigMobs.hebluLightBarrageCount);
+
+               for(int i = 0; i < count; ++i) {
+                  double x = startX + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)3.5F;
+                  double y = startY + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)2.5F;
+                  double z = startZ + (this.field_70146_Z.nextDouble() - (double)0.5F) * (double)3.5F;
+                  EntityProjectileHebluLight shard = new EntityProjectileHebluLight(this.field_70170_p, this, target, x, y, z, forceTarget);
+                  this.field_70170_p.func_72838_d(shard);
+               }
+
+            }
+         }
+      }
+   }
+
+   public void func_184724_a(boolean swingingArms) {
+   }
+
    public float getaaa() {
       return this.aaa;
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag && this.field_70146_Z.nextInt(12) == 0 && !this.getFlyingState()) {
          this.changeStateTo(true);
@@ -212,7 +402,26 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
       super.func_70106_y();
    }
 
-   public void func_180430_e(float distance, float damageMultiplier) {
+   protected void spawnCloneCosmical(EntityPCosmical entityout) {
+      entityout.func_70012_b(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70177_z, this.field_70125_A);
+      entityout.func_180482_a(this.field_70170_p.func_175649_E(new BlockPos(entityout)), (IEntityLivingData)null);
+      if (this.func_145818_k_()) {
+         entityout.func_96094_a("--" + this.func_95999_t() + "--");
+         entityout.func_174805_g(this.func_174833_aM());
+      }
+
+      this.field_70170_p.func_72838_d(entityout);
+      entityout.particleStatus((byte)7);
+      this.limitClones = entityout.func_145782_y();
+      entityout.limitClones = this.func_145782_y();
+      this.setShadowStatus(false);
+      entityout.setCloneC();
+      entityout.func_110148_a(SharedMonsterAttributes.field_111263_d).func_111128_a(entityout.func_110148_a(SharedMonsterAttributes.field_111263_d).func_111125_b() * 1.33);
+      entityout.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111128_a(entityout.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111125_b() * (double)0.5F);
+      if (this.getFlyingState()) {
+         ((EntityHeblu)entityout).changeStateTo(true);
+      }
+
    }
 
    public void changeStateTo(boolean fly) {
@@ -226,7 +435,7 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
                this.field_70765_h = new AIMoveControl(this);
                this.setParasiteStatus(3);
                this.field_70180_af.func_187227_b(FLYING, true);
-               ++this.field_70181_x;
+               this.field_70181_x = (double)0.5F;
                this.aaa += 0.08F;
                this.flying = 1;
                this.sss = 19.85F;
@@ -247,11 +456,7 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
       return 1.75F;
    }
 
-   public static void registerFixesDorpa(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityHeblu.class);
-   }
-
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       return super.func_70652_k(entityIn);
    }
 
@@ -266,11 +471,11 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
    }
 
    protected SoundEvent func_184639_G() {
-      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.MOBSILENCE;
+      return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.HEBLU_GROWL;
    }
 
    protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
-      return SoundEvents.field_187526_aP;
+      return SRPSounds.HEBLU_HURT;
    }
 
    protected float func_70599_aP() {
@@ -278,11 +483,11 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
    }
 
    protected SoundEvent func_184615_bR() {
-      return SRPSounds.MOBSILENCE;
+      return SRPSounds.HEBLU_DEATH;
    }
 
    protected SoundEvent getStepSound() {
-      return SoundEvents.field_187823_fN;
+      return SRPSounds.HEAVY_STEPS;
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {
@@ -345,10 +550,19 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
          this.rightTendrilHealth = 0.0F;
       } else if (id == 33) {
          this.headlHealth = 0.0F;
+      } else if (id == 100) {
+         this.vomit = 40;
+         this.raining = true;
+      } else if (id == 101) {
+         this.vomit = 40;
       } else {
          super.func_70103_a(id);
       }
 
+   }
+
+   protected EntityPCosmical getThis() {
+      return new EntityHeblu(this.field_70170_p);
    }
 
    public void func_70091_d(MoverType type, double x, double y, double z) {
@@ -359,12 +573,8 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-      this.field_70180_af.func_187214_a(FLYING, false);
+      this.field_70180_af.func_187214_a(FLYING, true);
       this.field_70180_af.func_187214_a(ATTACKING, false);
-   }
-
-   public static void registerFixesEmana(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityHeblu.class);
    }
 
    private boolean getVexFlag(int mask) {
@@ -390,6 +600,15 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
 
    public void setAttacking(boolean attacking) {
       this.field_70180_af.func_187227_b(ATTACKING, attacking);
+   }
+
+   private static boolean isInvalidLightBarrageTarget(EntityLivingBase target) {
+      if (!(target instanceof EntityPlayer)) {
+         return false;
+      } else {
+         EntityPlayer player = (EntityPlayer)target;
+         return player.func_184812_l_() || player.func_175149_v();
+      }
    }
 
    public boolean getFinished(byte attID) {
@@ -521,7 +740,7 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
       }
 
       public boolean func_75250_a() {
-         return EntityHeblu.this.field_70146_Z.nextInt(7) == 0 && EntityHeblu.this.getFlyingState();
+         return !EntityHeblu.this.func_70605_aq().func_75640_a() && EntityHeblu.this.field_70146_Z.nextInt(5) == 0 && EntityHeblu.this.getFlyingState();
       }
 
       public boolean func_75253_b() {
@@ -536,6 +755,7 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
             if (EntityHeblu.this.func_70068_e(EntityHeblu.this.func_70638_az()) > (double)100.0F) {
                blockpos = new BlockPos(EntityHeblu.this.func_70638_az());
                flag = 2;
+               speed += (double)0.25F;
             } else if (EntityHeblu.this.func_70068_e(EntityHeblu.this.func_70638_az()) < (double)36.0F) {
                blockpos = new BlockPos(EntityHeblu.this.func_70638_az());
                flag = 3;
@@ -599,6 +819,24 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
                }
 
                if (this.attackTimer == 20) {
+                  int specialAttack = this.parentEntity.field_70170_p.field_73012_v.nextInt(2);
+                  if (specialAttack == 0 && entitylivingbase.field_70122_E) {
+                     this.parentEntity.vomitPos = entitylivingbase.func_180425_c();
+                     this.parentEntity.vomit = 40;
+                     this.parentEntity.raining = true;
+                     this.parentEntity.rainingOrbs = 19;
+                     world.func_72960_a(this.parentEntity, (byte)100);
+                     this.parentEntity.func_184185_a(SRPSounds.HEBLU_SHOOT, this.parentEntity.func_70599_aP() * 2.0F, (this.parentEntity.field_70170_p.field_73012_v.nextFloat() - this.parentEntity.field_70170_p.field_73012_v.nextFloat()) * 0.2F + 1.0F);
+                     this.attackTimer = -60;
+                     return;
+                  }
+
+                  if (specialAttack == 1 && !EntityHeblu.isInvalidLightBarrageTarget(entitylivingbase)) {
+                     this.parentEntity.spawnLightBarrage(entitylivingbase);
+                     this.attackTimer = -85;
+                     return;
+                  }
+
                   double d1 = (double)4.0F;
                   Vec3d vec3d = this.parentEntity.func_70676_i(1.0F);
                   double d2 = entitylivingbase.field_70165_t - (this.parentEntity.field_70165_t + vec3d.field_72450_a * (double)4.0F);
@@ -611,7 +849,7 @@ public class EntityHeblu extends EntityPCosmical implements EntityCutomAttack, E
                   entitylargefireball.field_70161_v = this.parentEntity.field_70161_v + vec3d.field_72449_c * (double)4.0F;
                   world.func_72838_d(entitylargefireball);
                   this.parentEntity.field_70708_bq = 0;
-                  this.attackTimer = -5;
+                  this.attackTimer = -45;
 
                   for(int i = 0; i <= 2; ++i) {
                      this.parentEntity.field_70170_p.func_175688_a(EnumParticleTypes.FLAME, this.parentEntity.field_70165_t + vec3d.field_72450_a * (double)4.0F, this.parentEntity.field_70163_u + (double)(this.parentEntity.field_70131_O / 2.0F) + (double)0.5F, this.parentEntity.field_70161_v + vec3d.field_72449_c * (double)4.0F, (double)0.0F, (double)-1.0F, (double)0.0F, new int[0]);

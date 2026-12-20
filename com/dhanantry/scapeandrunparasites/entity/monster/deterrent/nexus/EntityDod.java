@@ -4,13 +4,16 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIDodAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAINexusGrow;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPDispatcher;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
-import net.minecraft.entity.EntityLiving;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import java.util.Arrays;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
-import net.minecraft.util.datafix.DataFixer;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public class EntityDod extends EntityPDispatcher {
@@ -30,12 +33,7 @@ public class EntityDod extends EntityPDispatcher {
       this.mobID = new int[3];
       this.mobPT = new int[3];
       this.stage = 1;
-      this.field_70728_aV = SRPAttributes.XP_INFECTED * 2;
-
-      for(int i = 0; i < this.mobID.length; ++i) {
-         this.mobID[i] = -777;
-      }
-
+      Arrays.fill(this.mobID, -777);
       this.neededTime = this.setGT(SRPConfig.nexusMinGrowTime, SRPConfig.nexusMaxGrowTime);
       this.valueEvDeath = SRPConfig.nexussiLoosingEPValue;
    }
@@ -68,10 +66,6 @@ public class EntityDod extends EntityPDispatcher {
       return 2.3F;
    }
 
-   public static void registerFixesUnvo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityDod.class);
-   }
-
    public float getBombDamage() {
       return (float)SRPAttributes.DOD_ATTACK_DAMAGE;
    }
@@ -93,5 +87,10 @@ public class EntityDod extends EntityPDispatcher {
          this.storeAll(in);
          return false;
       }
+   }
+
+   protected boolean onDeathDislo(DamageSource cause) {
+      ParasiteEventWorld.setDisloWorldPhase(this.field_70170_p, SRPAttributes.EVENTPARANEXUSID, SRPConfigSystems.chanceEventParaNexusID, 0, (BlockPos)null);
+      return super.onDeathDislo(cause);
    }
 }

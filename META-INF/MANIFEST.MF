@@ -1,2 +1,7 @@
 Manifest-Version: 1.0
+FMLCorePlugin: com.dhanantry.scapeandrunparasites.SRPCoreMod
+FMLCorePluginContainsFMLMod: true
+ForceLoadAsMod: true
+TweakClass: org.spongepowered.asm.launch.MixinTweaker
+Class-Path: mixin-0.8.7.jar mixinextras-common-0.5.4.jar
 

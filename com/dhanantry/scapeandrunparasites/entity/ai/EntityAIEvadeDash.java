@@ -57,7 +57,7 @@ public class EntityAIEvadeDash extends EntityAIBase {
                this.inC = false;
             }
          } else {
-            if (this.parent.func_70068_e(target) > (double)this.blockDistance && this.parent.func_70685_l(target) && this.parent.func_70068_e(target) < (double)this.maxDis) {
+            if (this.parent.func_70068_e(target) > (double)this.blockDistance && this.parent.func_70685_l(target) && this.parent.func_70068_e(target) < (double)this.maxDis && this.cooldown < this.eCooldown) {
                ++this.cooldown;
             }
 

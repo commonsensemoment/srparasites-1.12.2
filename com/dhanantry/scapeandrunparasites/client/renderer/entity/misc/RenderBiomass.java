@@ -2,17 +2,17 @@ package com.dhanantry.scapeandrunparasites.client.renderer.entity.misc;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.misc.ModelBiomassPod;
 import com.dhanantry.scapeandrunparasites.client.model.entity.misc.ModelBiomassVenkrol;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityBiomass;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.GlStateManager.Profile;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderBiomass extends RenderLiving<EntityBiomass> {
+public class RenderBiomass extends RenderSRP<EntityBiomass> {
    protected static ModelBase modelV = new ModelBiomassVenkrol();
    protected static ModelBase modelP = new ModelBiomassPod();
    public static final ResourceLocation TEXTUREV = new ResourceLocation("srparasites:textures/entity/monster/biomassvenkrol.png");

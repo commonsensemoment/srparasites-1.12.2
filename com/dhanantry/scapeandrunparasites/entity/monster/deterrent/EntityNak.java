@@ -4,16 +4,19 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPDispatcher;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationary;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntitySRPProjectile;
 import com.dhanantry.scapeandrunparasites.init.SRPItems;
+import com.dhanantry.scapeandrunparasites.network.MsgQlipShake;
+import com.dhanantry.scapeandrunparasites.network.SRPNetwork;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityAILookIdle;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.MobEffects;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
@@ -23,7 +26,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumHand;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -81,12 +83,12 @@ public class EntityNak extends EntityPStationary {
       super.func_70636_d();
       if (!this.func_175446_cd()) {
          if (this.up2) {
-            this.attackTimer = (float)((double)this.attackTimer + 0.15);
+            this.attackTimer += 0.15F;
             if (this.attackTimer > 1.0F) {
                this.up = false;
             }
          } else {
-            this.attackTimer = (float)((double)this.attackTimer - 0.2);
+            this.attackTimer -= 0.2F;
          }
 
          if (!this.up && !this.buried()) {
@@ -113,6 +115,10 @@ public class EntityNak extends EntityPStationary {
                         this.func_70638_az().func_70690_d(new PotionEffect(MobEffects.field_76421_d, 80, 2, false, false));
                         this.setTargetedEntity(this.func_70638_az().func_145782_y());
                         this.func_70661_as().func_75497_a(this.func_70638_az(), (double)0.0F);
+                        this.lookAt(this.func_70638_az());
+                        if (this.srpTicks == 10 && this.func_70638_az() instanceof EntityPlayerMP) {
+                           SRPNetwork.CHANNEL.sendTo(new MsgQlipShake(250, 0, true, false, 4.0F), (EntityPlayerMP)this.func_70638_az());
+                        }
                      } else {
                         this.setParasiteStatus(2);
                         this.setTargetedEntity(0);
@@ -138,7 +144,9 @@ public class EntityNak extends EntityPStationary {
                   double str = (double)0.5F;
                   target.field_70159_w += (Math.signum(this.field_70165_t - target.field_70165_t) * str - target.field_70159_w) * str;
                   target.field_70179_y += (Math.signum(this.field_70161_v - target.field_70161_v) * str - target.field_70179_y) * str;
-                  target.func_70690_d(new PotionEffect(MobEffects.field_76421_d, 20, 2, false, false));
+                  if (!this.field_70170_p.field_72995_K) {
+                     target.func_70690_d(new PotionEffect(MobEffects.field_76421_d, 20, 2, false, false));
+                  }
                }
             }
 
@@ -146,7 +154,7 @@ public class EntityNak extends EntityPStationary {
       }
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       if (source.func_76364_f() instanceof EntitySRPProjectile) {
          EntityLivingBase target = this.getTargetedEntity();
          if (target != null) {
@@ -222,10 +230,6 @@ public class EntityNak extends EntityPStationary {
 
    public float func_70047_e() {
       return 1.8F;
-   }
-
-   public static void registerFixesTonro(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityNak.class);
    }
 
    @SideOnly(Side.CLIENT)

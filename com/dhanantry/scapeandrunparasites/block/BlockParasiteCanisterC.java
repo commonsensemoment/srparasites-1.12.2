@@ -93,17 +93,15 @@ public class BlockParasiteCanisterC extends BlockContainer {
    }
 
    public boolean func_180639_a(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-      if (worldIn.field_72995_K) {
-         return true;
-      } else {
+      if (!worldIn.field_72995_K) {
          ILockableContainer ilockablecontainer = this.getLockableContainer(worldIn, pos);
          if (ilockablecontainer != null) {
             playerIn.func_71007_a(ilockablecontainer);
             playerIn.func_71029_a(StatList.field_188063_ac);
          }
-
-         return true;
       }
+
+      return true;
    }
 
    @Nullable
@@ -114,12 +112,7 @@ public class BlockParasiteCanisterC extends BlockContainer {
    @Nullable
    public ILockableContainer getContainer(World worldIn, BlockPos pos, boolean allowBlocking) {
       TileEntity tileentity = worldIn.func_175625_s(pos);
-      if (!(tileentity instanceof TileEntityCanister)) {
-         return null;
-      } else {
-         ILockableContainer ilockablecontainer = (TileEntityCanister)tileentity;
-         return ilockablecontainer;
-      }
+      return !(tileentity instanceof TileEntityCanister) ? null : (ILockableContainer)tileentity;
    }
 
    public TileEntity func_149915_a(World worldIn, int meta) {

@@ -656,7 +656,45 @@ public class ModelFerVillager extends ModelSRP {
          this.jointLAC2.field_78808_h = -1.0F * f1;
          this.jointRAC1.field_78808_h = f1;
          this.jointRAC2.field_78808_h = -1.0F * f1;
-      } else if (i != 1 && i == 2) {
+      } else if (i == 1) {
+         if (!parasite.getStillAni()) {
+            float GS = 2.1F;
+            float GD = 1.0F;
+            this.swingX(this.jointLL, 0.3F * GS, 1.0F * GD, 1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.swingX(this.jointRL, 0.3F * GS, 1.0F * GD, -1, 1.0F, 0.2F, limbSwing, limbSwingAmount);
+            this.moveY(this.mainbody, 0.6F * GS, 1, limbSwing, limbSwingAmount, 0.05F);
+            this.swingZ(this.jointLAC1, 0.6F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointLAC2, 0.6F * GS, 1.0F * GD, -1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRAC1, 0.5F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRAC2, 0.5F * GS, 1.0F * GD, 1, limbSwing, limbSwingAmount);
+            this.swingY(this.jointLA, 0.2F * GS, 1.5F * GD, 1, 1.0F, -0.8F, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointLA, 0.1F * GS, 1.0F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointLA1, 0.1F * GS, 1.0F * GD, 1, 0.0F, 0.2F, limbSwing, limbSwingAmount);
+            ModelRenderer var10000 = this.jointLA;
+            var10000.field_78795_f += -1.7F;
+            this.swingY(this.jointRA, 0.2F * GS, 1.5F * GD, 1, 1.0F, 0.8F, limbSwing, limbSwingAmount);
+            this.swingZ(this.jointRA, 0.2F * GS, 1.5F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
+            this.swingY(this.jointRA1, 0.1F * GS, 1.0F * GD, 1, 0.0F, -0.2F, limbSwing, limbSwingAmount);
+            var10000 = this.jointRA;
+            var10000.field_78795_f += -1.7F;
+            this.jointRA.field_78808_h = 0.0F;
+         } else {
+            float f5 = MathHelper.func_76134_b(ageInTicks * 0.1411F) * 0.352F;
+            float f6 = MathHelper.func_76134_b(ageInTicks * 0.21721F) * 0.1505F;
+            this.jointLA.field_78795_f = -1.0F * f5;
+            this.jointRA.field_78795_f = f5;
+            this.jointLA.field_78808_h = -1.0F * f6;
+            this.jointRA.field_78808_h = f6;
+         }
+
+         float f1 = MathHelper.func_76134_b(ageInTicks * 0.2F) * 0.1F;
+         float f2 = MathHelper.func_76134_b(ageInTicks * 0.5F) * 0.2F;
+         this.jointM.field_78795_f = 0.2F + f2;
+         this.jointLAC1.field_78808_h = f1;
+         this.jointLAC2.field_78808_h = -1.0F * f1;
+         this.jointRAC1.field_78808_h = f1;
+         this.jointRAC2.field_78808_h = -1.0F * f1;
+      } else if (i == 2) {
          if (!parasite.getStillAni()) {
             float GS = 0.9F;
             float GD = 0.5F;
@@ -672,13 +710,13 @@ public class ModelFerVillager extends ModelSRP {
             this.swingY(this.jointLA, 0.8F * GS, 1.5F * GD, 1, 1.0F, -0.8F, limbSwing, limbSwingAmount);
             this.swingZ(this.jointLA, 0.4F * GS, 1.0F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
             this.swingY(this.jointLA1, 0.4F * GS, 1.0F * GD, 1, 0.0F, 0.2F, limbSwing, limbSwingAmount);
-            ModelRenderer var10000 = this.jointLA;
-            var10000.field_78795_f += -1.7F;
+            ModelRenderer var35 = this.jointLA;
+            var35.field_78795_f += -1.7F;
             this.swingY(this.jointRA, 0.8F * GS, 1.5F * GD, 1, 1.0F, 0.8F, limbSwing, limbSwingAmount);
             this.swingZ(this.jointRA, 0.8F * GS, 1.5F * GD, 1, 1.0F, 0.4F, limbSwing, limbSwingAmount);
             this.swingY(this.jointRA1, 0.4F * GS, 1.0F * GD, 1, 0.0F, -0.2F, limbSwing, limbSwingAmount);
-            var10000 = this.jointRA;
-            var10000.field_78795_f += -1.7F;
+            var35 = this.jointRA;
+            var35.field_78795_f += -1.7F;
             this.jointRA.field_78808_h = 0.0F;
             this.swingZ(this.mainbody, 0.4F * GS, 0.1F * GD, 1, limbSwing, limbSwingAmount);
          } else {
@@ -722,9 +760,9 @@ public class ModelFerVillager extends ModelSRP {
       this.jointM.field_78795_f = f4;
       this.jointM.field_78808_h = f3;
       this.underground(parasite, ageInTicks, this.mainbody);
-      ModelRenderer var29 = this.jointRA;
-      var29.field_78808_h += 0.3F;
-      var29 = this.jointLA;
-      var29.field_78808_h += -0.3F;
+      ModelRenderer var37 = this.jointRA;
+      var37.field_78808_h += 0.3F;
+      var37 = this.jointLA;
+      var37.field_78808_h += -0.3F;
    }
 }

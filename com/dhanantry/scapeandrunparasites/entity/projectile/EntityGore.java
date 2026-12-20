@@ -3,12 +3,15 @@ package com.dhanantry.scapeandrunparasites.entity.projectile;
 import com.dhanantry.scapeandrunparasites.block.BlockGore;
 import com.dhanantry.scapeandrunparasites.client.particle.ParticleSpawner;
 import com.dhanantry.scapeandrunparasites.client.particle.SRPEnumParticle;
+import com.dhanantry.scapeandrunparasites.entity.EntityRemain;
 import com.dhanantry.scapeandrunparasites.entity.tile.TileEntityCanister;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -32,6 +35,7 @@ public class EntityGore extends Entity {
    private byte type;
    public ArrayList<String> inbBlockName;
    public ArrayList<Integer> inbBlockNumber;
+   public String entityName;
 
    public EntityGore(World worldIn) {
       super(worldIn);
@@ -66,163 +70,178 @@ public class EntityGore extends Entity {
    }
 
    public void func_70071_h_() {
-      this.field_70169_q = this.field_70165_t;
-      this.field_70167_r = this.field_70163_u;
-      this.field_70166_s = this.field_70161_v;
-      if (!this.func_189652_ae()) {
-         this.field_70181_x -= (double)0.04F;
-      }
-
-      this.func_70091_d(MoverType.SELF, this.field_70159_w, this.field_70181_x, this.field_70179_y);
-      this.field_70159_w *= (double)0.98F;
-      this.field_70181_x *= (double)0.98F;
-      this.field_70179_y *= (double)0.98F;
-      if (this.field_70122_E) {
-         this.field_70159_w *= (double)0.7F;
-         this.field_70179_y *= (double)0.7F;
-      }
-
-      this.func_70072_I();
-      if (this.field_70170_p.field_72995_K && this.field_70173_aa % 5 == 0 && !this.field_70122_E) {
-         switch (this.getSkin()) {
-            case 1:
-               for(int i = 0; i <= 0; ++i) {
-                  this.spawnParticles(SRPEnumParticle.GSPLASH, 0, 0, 0);
-                  this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 0, 0);
-               }
-               break;
-            case 2:
-               for(int i = 0; i <= 0; ++i) {
-                  this.spawnParticles(SRPEnumParticle.GCLOUD, 150, 0, 0);
-                  this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 0, 0);
-               }
-               break;
-            case 3:
-               for(int i = 0; i <= 0; ++i) {
-                  this.spawnParticles(SRPEnumParticle.GCLOUD, 200, 200, 0);
-                  this.spawnParticles(SRPEnumParticle.GSPLASH, 3, -1, -1);
-               }
-               break;
-            case 4:
-               for(int i = 0; i <= 0; ++i) {
-                  this.spawnParticles(SRPEnumParticle.GSPLASH, 0, 0, 0);
-               }
-         }
-      }
-
-      if (this.field_70122_E) {
-         ++this.groun;
-      }
-
-      if (this.field_70173_aa >= 200) {
+      if (this.field_70173_aa % 20 == 0 && this.field_70170_p.func_180495_p(this.func_180425_c()).func_185904_a() == Material.field_151586_h) {
          this.func_70106_y();
-      }
+      } else {
+         this.field_70169_q = this.field_70165_t;
+         this.field_70167_r = this.field_70163_u;
+         this.field_70166_s = this.field_70161_v;
+         if (!this.func_189652_ae()) {
+            this.field_70181_x -= (double)0.04F;
+         }
 
-      if (this.groun >= 1) {
-         if (!this.field_70170_p.field_72995_K) {
-            switch (this.type) {
+         this.func_70091_d(MoverType.SELF, this.field_70159_w, this.field_70181_x, this.field_70179_y);
+         this.field_70159_w *= (double)0.98F;
+         this.field_70181_x *= (double)0.98F;
+         this.field_70179_y *= (double)0.98F;
+         if (this.field_70122_E) {
+            this.field_70159_w *= (double)0.7F;
+            this.field_70179_y *= (double)0.7F;
+         }
+
+         this.func_70072_I();
+         if (this.field_70170_p.field_72995_K && this.field_70173_aa % 5 == 0 && !this.field_70122_E) {
+            switch (this.getSkin()) {
                case 1:
-                  this.placeBlood(SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SIM_SMALL));
+                  for(int i = 0; i <= 0; ++i) {
+                     this.spawnParticles(SRPEnumParticle.GSPLASH, 0, 0, 0);
+                     this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 0, 0);
+                  }
                   break;
                case 2:
-                  this.placeBlood(SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.PRI_SMALL));
+                  for(int i = 0; i <= 0; ++i) {
+                     this.spawnParticles(SRPEnumParticle.GCLOUD, 150, 0, 0);
+                     this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 0, 0);
+                  }
                   break;
                case 3:
-                  this.placeBlood(SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.ADA_SMALL));
+                  for(int i = 0; i <= 0; ++i) {
+                     this.spawnParticles(SRPEnumParticle.GCLOUD, 200, 200, 0);
+                     this.spawnParticles(SRPEnumParticle.GSPLASH, 3, -1, -1);
+                  }
                   break;
                case 4:
-                  this.placeBlood(SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.PURE_SMALL));
-               case 5:
-               case 6:
-               case 7:
-               case 8:
-               case 9:
-               default:
-                  break;
-               case 10:
-                  Block block = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
-                  if (block != Blocks.field_150350_a && block != Blocks.field_150349_c) {
-                     BlockPos helper = this.func_180425_c();
-                     int i = 4;
-
-                     for(int rand = this.field_70146_Z.nextInt(4); i >= 0; rand = (rand + 1) % 4) {
-                        --i;
-                        helper = directionToSpread(this.func_180425_c(), rand);
-                        block = this.field_70170_p.func_180495_p(helper).func_177230_c();
-                        if (block == Blocks.field_150350_a || block == Blocks.field_150349_c) {
-                           this.field_70170_p.func_180501_a(helper, SRPBlocks.ParasiteCanisterActive.func_176223_P(), 3);
-                           this.addCystItems(helper);
-                           this.func_70106_y();
-                           return;
-                        }
-                     }
-
-                     this.field_70170_p.func_180501_a(this.func_180425_c(), SRPBlocks.ParasiteCanisterActive.func_176223_P(), 3);
-                     this.addCystItems(this.func_180425_c());
-                  } else {
-                     this.field_70170_p.func_180501_a(this.func_180425_c(), SRPBlocks.ParasiteCanisterActive.func_176223_P(), 3);
-                     this.addCystItems(this.func_180425_c());
+                  for(int i = 0; i <= 0; ++i) {
+                     this.spawnParticles(SRPEnumParticle.GSPLASH, 0, 0, 0);
                   }
-                  break;
-               case 11:
-                  Block block = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
-                  if (block != Blocks.field_150350_a && block != Blocks.field_150349_c) {
-                     BlockPos helper = this.func_180425_c();
-                     int i = 4;
+            }
+         }
 
-                     for(int rand = this.field_70146_Z.nextInt(4); i >= 0; rand = (rand + 1) % 4) {
-                        --i;
-                        helper = directionToSpread(this.func_180425_c(), rand);
-                        block = this.field_70170_p.func_180495_p(helper).func_177230_c();
-                        if (block == Blocks.field_150350_a || block == Blocks.field_150349_c) {
-                           this.field_70170_p.func_180501_a(helper, SRPBlocks.dodN.func_176223_P(), 3);
-                           this.func_70106_y();
-                           return;
-                        }
-                     }
-                  } else {
-                     this.field_70170_p.func_180501_a(this.func_180425_c(), SRPBlocks.dodN.func_176223_P(), 3);
-                  }
-                  break;
-               case 12:
-                  IBlockState state = SRPBlocks.InfestRemain.func_176203_a(1);
-                  Block block22 = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
-                  if ((block22 == Blocks.field_150350_a || block22 instanceof BlockBush) && block22 != SRPBlocks.Gore) {
-                     this.field_70170_p.func_175656_a(this.func_180425_c(), state);
-                  } else {
-                     BlockPos helper = this.func_180425_c();
-                     int i = 4;
-                     int rand = this.field_70146_Z.nextInt(4);
-                     int ccc = 0;
+         if (this.field_70122_E) {
+            ++this.groun;
+         }
 
-                     while(i >= 0) {
-                        --i;
-                        helper = directionToSpread(this.func_180425_c(), rand);
-                        block22 = this.field_70170_p.func_180495_p(helper).func_177230_c();
-                        if ((block22 == Blocks.field_150350_a || block22 instanceof BlockBush) && block22 != SRPBlocks.Gore) {
-                           this.field_70170_p.func_175656_a(helper, state);
-                           ++ccc;
-                           if (ccc > 2) {
+         if (this.field_70173_aa >= 200) {
+            this.func_70106_y();
+         }
+
+         if (this.groun >= 1) {
+            if (!this.field_70170_p.field_72995_K) {
+               switch (this.type) {
+                  case 1:
+                     this.placeBlood(SRPBlocks.goreSim.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SMALL));
+                     break;
+                  case 2:
+                     this.placeBlood(SRPBlocks.gorePri.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SMALL));
+                     break;
+                  case 3:
+                     this.placeBlood(SRPBlocks.goreAda.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SMALL));
+                     break;
+                  case 4:
+                     this.placeBlood(SRPBlocks.gorePur.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SMALL));
+                     break;
+                  case 5:
+                     this.placeBlood(SRPBlocks.goreFer.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SMALL));
+                     break;
+                  case 6:
+                     this.placeBlood(SRPBlocks.goreMar.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.SMALL));
+                     break;
+                  case 10:
+                     Block block = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
+                     if (block != Blocks.field_150350_a && block != Blocks.field_150349_c) {
+                        BlockPos helper = this.func_180425_c();
+                        int i = 4;
+
+                        for(int rand = this.field_70146_Z.nextInt(4); i >= 0; rand = (rand + 1) % 4) {
+                           --i;
+                           helper = directionToSpread(this.func_180425_c(), rand);
+                           block = this.field_70170_p.func_180495_p(helper).func_177230_c();
+                           if (block == Blocks.field_150350_a || block == Blocks.field_150349_c) {
+                              this.field_70170_p.func_180501_a(helper, SRPBlocks.ParasiteCanisterActive.func_176223_P(), 3);
+                              this.addCystItems(helper);
+                              this.func_70106_y();
                               return;
                            }
+                        }
 
-                           rand = (rand + 1) % 4;
-                        } else {
-                           rand = (rand + 1) % 4;
+                        this.field_70170_p.func_180501_a(this.func_180425_c(), SRPBlocks.ParasiteCanisterActive.func_176223_P(), 3);
+                        this.addCystItems(this.func_180425_c());
+                     } else {
+                        this.field_70170_p.func_180501_a(this.func_180425_c(), SRPBlocks.ParasiteCanisterActive.func_176223_P(), 3);
+                        this.addCystItems(this.func_180425_c());
+                     }
+                     break;
+                  case 11:
+                     Block block = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
+                     if (block != Blocks.field_150350_a && block != Blocks.field_150349_c) {
+                        BlockPos helper = this.func_180425_c();
+                        int i = 4;
+
+                        for(int rand = this.field_70146_Z.nextInt(4); i >= 0; rand = (rand + 1) % 4) {
+                           --i;
+                           helper = directionToSpread(this.func_180425_c(), rand);
+                           block = this.field_70170_p.func_180495_p(helper).func_177230_c();
+                           if (block == Blocks.field_150350_a || block == Blocks.field_150349_c) {
+                              this.field_70170_p.func_180501_a(helper, SRPBlocks.dodN.func_176223_P(), 3);
+                              this.func_70106_y();
+                              return;
+                           }
+                        }
+                     } else {
+                        this.field_70170_p.func_180501_a(this.func_180425_c(), SRPBlocks.dodN.func_176223_P(), 3);
+                     }
+                     break;
+                  case 12:
+                     IBlockState state = SRPBlocks.InfestRemain.func_176203_a(1);
+                     Block block22 = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
+                     if ((block22 == Blocks.field_150350_a || block22 instanceof BlockBush) && block22 != SRPBlocks.goreSim) {
+                        this.field_70170_p.func_175656_a(this.func_180425_c(), state);
+                     } else {
+                        BlockPos helper = this.func_180425_c();
+                        int i = 4;
+                        int rand = this.field_70146_Z.nextInt(4);
+                        int ccc = 0;
+
+                        while(i >= 0) {
+                           --i;
+                           helper = directionToSpread(this.func_180425_c(), rand);
+                           block22 = this.field_70170_p.func_180495_p(helper).func_177230_c();
+                           if ((block22 == Blocks.field_150350_a || block22 instanceof BlockBush) && block22 != SRPBlocks.goreSim) {
+                              this.field_70170_p.func_175656_a(helper, state);
+                              ++ccc;
+                              if (ccc > 2) {
+                                 return;
+                              }
+
+                              rand = (rand + 1) % 4;
+                           } else {
+                              rand = (rand + 1) % 4;
+                           }
                         }
                      }
-                  }
+                     break;
+                  case 111:
+                     if (this.entityName != null && this.field_70170_p.func_180495_p(this.func_180425_c().func_177977_b()).func_185913_b() && (this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() instanceof BlockBush || this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() == Blocks.field_150350_a)) {
+                        this.field_70170_p.func_175656_a(this.func_180425_c(), SRPBlocks.goreSim.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.BIG));
+                        EntityRemain nnn = new EntityRemain(this.field_70170_p);
+                        nnn.func_70012_b((double)this.func_180425_c().func_177958_n() + (double)0.5F, (double)this.func_180425_c().func_177956_o(), (double)this.func_180425_c().func_177952_p() + (double)0.5F, 0.0F, 0.0F);
+                        nnn.setParasite(this.entityName);
+                        nnn.setSkin((byte)this.getSkin());
+                        nnn.setGoal(20 * SRPConfig.feralRemainValue);
+                        this.field_70170_p.func_72838_d(nnn);
+                     }
+               }
+            }
+
+            this.func_70106_y();
+            if (this.field_70170_p.field_72995_K) {
+               for(int k = 0; k < 10; ++k) {
+                  this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 0, 0);
+               }
             }
          }
 
-         this.func_70106_y();
-         if (this.field_70170_p.field_72995_K) {
-            for(int k = 0; k < 10; ++k) {
-               this.spawnParticles(SRPEnumParticle.GCLOUD, 127, 0, 0);
-            }
-         }
       }
-
    }
 
    private void addCystItems(BlockPos pos) {
@@ -271,7 +290,7 @@ public class EntityGore extends Entity {
 
    private void placeBlood(IBlockState state) {
       Block block = this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c();
-      if ((block == Blocks.field_150350_a || block instanceof BlockBush) && block != SRPBlocks.Gore) {
+      if ((block == Blocks.field_150350_a || block instanceof BlockBush) && !(block instanceof BlockGore)) {
          this.field_70170_p.func_175656_a(this.func_180425_c(), state);
       } else {
          BlockPos helper = this.func_180425_c();
@@ -281,7 +300,7 @@ public class EntityGore extends Entity {
             --i;
             helper = directionToSpread(this.func_180425_c(), rand);
             block = this.field_70170_p.func_180495_p(helper).func_177230_c();
-            if ((block == Blocks.field_150350_a || block instanceof BlockBush) && block != SRPBlocks.Gore) {
+            if ((block == Blocks.field_150350_a || block instanceof BlockBush) && !(block instanceof BlockGore)) {
                this.field_70170_p.func_175656_a(helper, state);
                return;
             }
@@ -312,6 +331,10 @@ public class EntityGore extends Entity {
       this.type = in;
       if (this.type == 12) {
          in = 4;
+      }
+
+      if (this.type == 111) {
+         in = 1;
       }
 
       this.setSkin(in);

@@ -2,7 +2,8 @@ package com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPure;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPreeminent;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityKol;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
@@ -13,7 +14,6 @@ import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -26,7 +26,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -34,7 +33,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
-public class EntityTenn extends EntityPPure {
+public class EntityTenn extends EntityPPreeminent implements EntityCanFly {
    protected static final DataParameter<Byte> VEX_FLAGS;
 
    public EntityTenn(World worldIn) {
@@ -141,11 +140,15 @@ public class EntityTenn extends EntityPPure {
 
    public boolean func_70601_bi() {
       IBlockState iblockstate = this.field_70170_p.func_180495_p((new BlockPos(this)).func_177977_b());
-      return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_72820_D();
+      return iblockstate.func_189884_a(this) && this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && this.isValidLightLevelTwo() && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
    }
 
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
       return super.func_180482_a(difficulty, livingdata);
+   }
+
+   public boolean onlySpawnInside() {
+      return true;
    }
 
    public void func_70091_d(MoverType type, double x, double y, double z) {
@@ -156,10 +159,6 @@ public class EntityTenn extends EntityPPure {
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesAlafha(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityTenn.class);
    }
 
    private boolean getVexFlag(int mask) {

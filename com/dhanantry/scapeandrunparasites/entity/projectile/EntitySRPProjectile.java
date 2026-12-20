@@ -35,7 +35,7 @@ public abstract class EntitySRPProjectile extends EntityFireball {
          if (!attacker.func_70089_S()) {
             return false;
          } else {
-            return entityIn instanceof EntityLivingBase && !(entityIn instanceof EntityParasiteBase) ? attacker.attackEntityAsMobMinimum((EntityLivingBase)entityIn) : false;
+            return entityIn instanceof EntityLivingBase && !(entityIn instanceof EntityParasiteBase) ? attacker.attackEntityAsMobMinimum((EntityLivingBase)entityIn, attacker.getMiniDamage()) : false;
          }
       } else {
          return false;

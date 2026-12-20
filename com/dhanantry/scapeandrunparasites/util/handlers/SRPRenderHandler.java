@@ -1,29 +1,39 @@
 package com.dhanantry.scapeandrunparasites.util.handlers;
 
 import com.dhanantry.scapeandrunparasites.client.SRPProjectile;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.HitboxNoRender;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.RenderDamage;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.RenderProjectileHomming;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.RenderScent;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.RenderSource;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.RenderTCloud;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.abomination.RenderAboFaces;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderBanoAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderCanraAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderEmanaAdapted;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderGimAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderHullAdapted;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderIkiAdapted;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderLumAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderNoglaAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderRanracAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderShycoAdapted;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderWymoAdapted;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.adapted.RenderZaaAdapted;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.ancient.RenderAncientPod;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.ancient.RenderOronco;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.ancient.RenderOroncoTen;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.ancient.RenderTerla;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.awakened.RenderOroncoAW;
-import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderCrux;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderCruxA;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderCruxB;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderDone;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderHeed;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderHost;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderHostII;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderInhooM;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderInhooS;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderLeer;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.crude.RenderMes;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.derived.RenderHeblu;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.derived.RenderKirin;
@@ -53,7 +63,10 @@ import com.dhanantry.scapeandrunparasites.client.renderer.entity.feral.RenderFer
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.feral.RenderFerPig;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.feral.RenderFerSheep;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.feral.RenderFerVillager;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.feral.RenderFerWolf;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.hijacked.RenderHiBlaze;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.hijacked.RenderHiGolem;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.hijacked.RenderHiSkeleton;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderAta;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderButhol;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderGothol;
@@ -63,6 +76,7 @@ import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderLo
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderMudo;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderNuuh;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderRathol;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.inborn.RenderViin;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.RenderDorpa;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.RenderInfBear;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.RenderInfCow;
@@ -86,20 +100,30 @@ import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head.R
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head.RenderInfSheepHead;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head.RenderInfVillagerHead;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head.RenderInfWolfHead;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.special.RenderSpeBear;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.special.RenderSpeCow;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.special.RenderSpeEnderman;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.special.RenderSpeHuman;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.special.RenderSpeSheep;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.special.RenderSpeVillager;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderBiomass;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderBomb;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderEntityBody;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderEntityBodyModel;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderGore;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderMeteor;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderNade;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderOrbBoom;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderOrbScary;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderOrbVoid;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderRemain;
-import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderScaryOrb;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderTendril;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderWave;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.misc.RenderWaveShock;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderBano;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderCanra;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderEmana;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderGim;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderHull;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderIki;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderLum;
@@ -107,6 +131,9 @@ import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.Rende
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderRanrac;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderShyco;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderWymo;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.primitive.RenderZaa;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.projectile.RenderHebluLight;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.projectile.RenderKirinSlash;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderAlafha;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderAnged;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderEsor;
@@ -114,41 +141,55 @@ import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderFlog
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderGanro;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderOmboo;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderOrch;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.RenderRond;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderElvia;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderFlam;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderJinjo;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderLencia;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderPheon;
+import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderTenn;
 import com.dhanantry.scapeandrunparasites.client.renderer.entity.pure.preeminent.RenderVesta;
 import com.dhanantry.scapeandrunparasites.entity.EntityBody;
 import com.dhanantry.scapeandrunparasites.entity.EntityBodyModel;
 import com.dhanantry.scapeandrunparasites.entity.EntityDamage;
+import com.dhanantry.scapeandrunparasites.entity.EntityHitbox;
+import com.dhanantry.scapeandrunparasites.entity.EntityOrbBoom;
+import com.dhanantry.scapeandrunparasites.entity.EntityOrbScary;
+import com.dhanantry.scapeandrunparasites.entity.EntityOrbVoid;
 import com.dhanantry.scapeandrunparasites.entity.EntityParasiticScent;
 import com.dhanantry.scapeandrunparasites.entity.EntityRemain;
-import com.dhanantry.scapeandrunparasites.entity.EntityScaryOrb;
 import com.dhanantry.scapeandrunparasites.entity.EntitySource;
 import com.dhanantry.scapeandrunparasites.entity.EntityToxicCloud;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityBiomass;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityTendril;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityWave;
 import com.dhanantry.scapeandrunparasites.entity.monster.EntityWaveShock;
+import com.dhanantry.scapeandrunparasites.entity.monster.abomination.EntityAboBodies;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityBanoAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityCanraAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityEmanaAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityGimAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityHullAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityIkiAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityLumAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityNoglaAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityRanracAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityShycoAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityWymoAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityZaaAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityOronco;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityOroncoTen;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityTerla;
 import com.dhanantry.scapeandrunparasites.entity.monster.awakened.EntityOroncoAW;
-import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCrux;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxA;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxB;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityDone;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHeed;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHost;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityInhooM;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityInhooS;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLeer;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLesh;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityMes;
 import com.dhanantry.scapeandrunparasites.entity.monster.derived.EntityHeblu;
@@ -179,7 +220,10 @@ import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerHuman;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerPig;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerSheep;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerVillager;
+import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerWolf;
+import com.dhanantry.scapeandrunparasites.entity.monster.hijacked.EntityHiBlaze;
 import com.dhanantry.scapeandrunparasites.entity.monster.hijacked.EntityHiGolem;
+import com.dhanantry.scapeandrunparasites.entity.monster.hijacked.EntityHiSkeleton;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityAta;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityButhol;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityGothol;
@@ -188,6 +232,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityLodo;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityMudo;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityNuuh;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityRathol;
+import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityViin;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityDorpa;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfBear;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfCow;
@@ -211,9 +256,16 @@ import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInf
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfSheepHead;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfVillagerHead;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfWolfHead;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeBear;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeCow;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeEnderman;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeHuman;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeSheep;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeVillager;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityBano;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityCanra;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityEmana;
+import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityGim;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityHull;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityIki;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityLum;
@@ -221,6 +273,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityNogla;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityRanrac;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityShyco;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityWymo;
+import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityZaa;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityAlafha;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityAnged;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityEsor;
@@ -228,23 +281,29 @@ import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityFlog;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityGanro;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityOmboo;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityOrch;
+import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityRond;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityElvia;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityFlam;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityJinjo;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityLencia;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityPheon;
+import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityTenn;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityVesta;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityBomb;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityDropPod;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityGore;
+import com.dhanantry.scapeandrunparasites.entity.projectile.EntityMeteor;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityNade;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileAlafhaBall;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileAncientball;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileAngedball;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileBiomass;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileDragonE;
+import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileEffects;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileElviaBall;
+import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileHebluLight;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileHomming;
+import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileKirinSlash;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileLenciaBall;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileNade;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectilePullball;
@@ -325,6 +384,14 @@ public class SRPRenderHandler {
             RenderingRegistry.registerEntityRenderingHandler(EntityAta.class, new IRenderFactory<EntityAta>() {
                public Render<? super EntityAta> createRenderFor(RenderManager manager) {
                   return new RenderAta(manager);
+               }
+            });
+         }
+
+         if (SRPConfigMobs.ataEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityViin.class, new IRenderFactory<EntityViin>() {
+               public Render<? super EntityViin> createRenderFor(RenderManager manager) {
+                  return new RenderViin(manager);
                }
             });
          }
@@ -475,6 +542,27 @@ public class SRPRenderHandler {
                return new RenderAncientPod(manager);
             }
          });
+         RenderingRegistry.registerEntityRenderingHandler(EntityAboBodies.class, new IRenderFactory<EntityAboBodies>() {
+            public Render<? super EntityAboBodies> createRenderFor(RenderManager manager) {
+               return new RenderAboFaces(manager);
+            }
+         });
+         if (SRPConfigMobs.leerEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityLeer.class, new IRenderFactory<EntityLeer>() {
+               public Render<? super EntityLeer> createRenderFor(RenderManager manager) {
+                  return new RenderLeer(manager);
+               }
+            });
+         }
+
+         if (SRPConfigMobs.doneEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityDone.class, new IRenderFactory<EntityDone>() {
+               public Render<? super EntityDone> createRenderFor(RenderManager manager) {
+                  return new RenderDone(manager);
+               }
+            });
+         }
+
          if (SRPConfigMobs.hostEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityHost.class, new IRenderFactory<EntityHost>() {
                public Render<? super EntityHost> createRenderFor(RenderManager manager) {
@@ -757,6 +845,44 @@ public class SRPRenderHandler {
             });
          }
 
+         if (SRPConfigMobs.ferwolfEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityFerWolf.class, new IRenderFactory<EntityFerWolf>() {
+               public Render<? super EntityFerWolf> createRenderFor(RenderManager manager) {
+                  return new RenderFerWolf(manager);
+               }
+            });
+         }
+
+         RenderingRegistry.registerEntityRenderingHandler(EntitySpeVillager.class, new IRenderFactory<EntitySpeVillager>() {
+            public Render<? super EntitySpeVillager> createRenderFor(RenderManager manager) {
+               return new RenderSpeVillager(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntitySpeHuman.class, new IRenderFactory<EntitySpeHuman>() {
+            public Render<? super EntitySpeHuman> createRenderFor(RenderManager manager) {
+               return new RenderSpeHuman(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntitySpeCow.class, new IRenderFactory<EntitySpeCow>() {
+            public Render<? super EntitySpeCow> createRenderFor(RenderManager manager) {
+               return new RenderSpeCow(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntitySpeEnderman.class, new IRenderFactory<EntitySpeEnderman>() {
+            public Render<? super EntitySpeEnderman> createRenderFor(RenderManager manager) {
+               return new RenderSpeEnderman(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntitySpeSheep.class, new IRenderFactory<EntitySpeSheep>() {
+            public Render<? super EntitySpeSheep> createRenderFor(RenderManager manager) {
+               return new RenderSpeSheep(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntitySpeBear.class, new IRenderFactory<EntitySpeBear>() {
+            public Render<? super EntitySpeBear> createRenderFor(RenderManager manager) {
+               return new RenderSpeBear(manager);
+            }
+         });
          if (SRPConfigMobs.higolemEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityHiGolem.class, new IRenderFactory<EntityHiGolem>() {
                public Render<? super EntityHiGolem> createRenderFor(RenderManager manager) {
@@ -765,15 +891,22 @@ public class SRPRenderHandler {
             });
          }
 
+         RenderingRegistry.registerEntityRenderingHandler(EntityHiSkeleton.class, new IRenderFactory<EntityHiSkeleton>() {
+            public Render<? super EntityHiSkeleton> createRenderFor(RenderManager manager) {
+               return new RenderHiSkeleton(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntityHiBlaze.class, new IRenderFactory<EntityHiBlaze>() {
+            public Render<? super EntityHiBlaze> createRenderFor(RenderManager manager) {
+               return new RenderHiBlaze(manager);
+            }
+         });
          if (SRPConfigMobs.emanaEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityEmana.class, new IRenderFactory<EntityEmana>() {
                public Render<? super EntityEmana> createRenderFor(RenderManager manager) {
                   return new RenderEmana(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.emanaEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityEmanaAdapted.class, new IRenderFactory<EntityEmanaAdapted>() {
                public Render<? super EntityEmanaAdapted> createRenderFor(RenderManager manager) {
                   return new RenderEmanaAdapted(manager);
@@ -787,6 +920,11 @@ public class SRPRenderHandler {
                   return new RenderLum(manager);
                }
             });
+            RenderingRegistry.registerEntityRenderingHandler(EntityLumAdapted.class, new IRenderFactory<EntityLumAdapted>() {
+               public Render<? super EntityLumAdapted> createRenderFor(RenderManager manager) {
+                  return new RenderLumAdapted(manager);
+               }
+            });
          }
 
          if (SRPConfigMobs.hullEnabled) {
@@ -795,9 +933,6 @@ public class SRPRenderHandler {
                   return new RenderHull(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.hullEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityHullAdapted.class, new IRenderFactory<EntityHullAdapted>() {
                public Render<? super EntityHullAdapted> createRenderFor(RenderManager manager) {
                   return new RenderHullAdapted(manager);
@@ -811,9 +946,6 @@ public class SRPRenderHandler {
                   return new RenderCanra(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.canraEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityCanraAdapted.class, new IRenderFactory<EntityCanraAdapted>() {
                public Render<? super EntityCanraAdapted> createRenderFor(RenderManager manager) {
                   return new RenderCanraAdapted(manager);
@@ -827,9 +959,6 @@ public class SRPRenderHandler {
                   return new RenderNogla(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.noglaEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityNoglaAdapted.class, new IRenderFactory<EntityNoglaAdapted>() {
                public Render<? super EntityNoglaAdapted> createRenderFor(RenderManager manager) {
                   return new RenderNoglaAdapted(manager);
@@ -843,9 +972,6 @@ public class SRPRenderHandler {
                   return new RenderBano(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.zetmoEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityBanoAdapted.class, new IRenderFactory<EntityBanoAdapted>() {
                public Render<? super EntityBanoAdapted> createRenderFor(RenderManager manager) {
                   return new RenderBanoAdapted(manager);
@@ -859,9 +985,6 @@ public class SRPRenderHandler {
                   return new RenderShyco(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.shycoEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityShycoAdapted.class, new IRenderFactory<EntityShycoAdapted>() {
                public Render<? super EntityShycoAdapted> createRenderFor(RenderManager manager) {
                   return new RenderShycoAdapted(manager);
@@ -875,12 +998,22 @@ public class SRPRenderHandler {
                   return new RenderWymo(manager);
                }
             });
+            RenderingRegistry.registerEntityRenderingHandler(EntityWymoAdapted.class, new IRenderFactory<EntityWymoAdapted>() {
+               public Render<? super EntityWymoAdapted> createRenderFor(RenderManager manager) {
+                  return new RenderWymoAdapted(manager);
+               }
+            });
          }
 
          if (SRPConfigMobs.ikiEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityIki.class, new IRenderFactory<EntityIki>() {
                public Render<? super EntityIki> createRenderFor(RenderManager manager) {
                   return new RenderIki(manager);
+               }
+            });
+            RenderingRegistry.registerEntityRenderingHandler(EntityIkiAdapted.class, new IRenderFactory<EntityIkiAdapted>() {
+               public Render<? super EntityIkiAdapted> createRenderFor(RenderManager manager) {
+                  return new RenderIkiAdapted(manager);
                }
             });
          }
@@ -891,12 +1024,35 @@ public class SRPRenderHandler {
                   return new RenderRanrac(manager);
                }
             });
-         }
-
-         if (SRPConfigMobs.arachnidaEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityRanracAdapted.class, new IRenderFactory<EntityRanracAdapted>() {
                public Render<? super EntityRanracAdapted> createRenderFor(RenderManager manager) {
                   return new RenderRanracAdapted(manager);
+               }
+            });
+         }
+
+         if (SRPConfigMobs.zaaEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityZaa.class, new IRenderFactory<EntityZaa>() {
+               public Render<? super EntityZaa> createRenderFor(RenderManager manager) {
+                  return new RenderZaa(manager);
+               }
+            });
+            RenderingRegistry.registerEntityRenderingHandler(EntityZaaAdapted.class, new IRenderFactory<EntityZaaAdapted>() {
+               public Render<? super EntityZaaAdapted> createRenderFor(RenderManager manager) {
+                  return new RenderZaaAdapted(manager);
+               }
+            });
+         }
+
+         if (SRPConfigMobs.gimEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityGim.class, new IRenderFactory<EntityGim>() {
+               public Render<? super EntityGim> createRenderFor(RenderManager manager) {
+                  return new RenderGim(manager);
+               }
+            });
+            RenderingRegistry.registerEntityRenderingHandler(EntityGimAdapted.class, new IRenderFactory<EntityGimAdapted>() {
+               public Render<? super EntityGimAdapted> createRenderFor(RenderManager manager) {
+                  return new RenderGimAdapted(manager);
                }
             });
          }
@@ -933,6 +1089,14 @@ public class SRPRenderHandler {
             });
          }
 
+         if (SRPConfigMobs.rondEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityRond.class, new IRenderFactory<EntityRond>() {
+               public Render<? super EntityRond> createRenderFor(RenderManager manager) {
+                  return new RenderRond(manager);
+               }
+            });
+         }
+
          if (SRPConfigMobs.jinjoEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityJinjo.class, new IRenderFactory<EntityJinjo>() {
                public Render<? super EntityJinjo> createRenderFor(RenderManager manager) {
@@ -965,6 +1129,11 @@ public class SRPRenderHandler {
             });
          }
 
+         RenderingRegistry.registerEntityRenderingHandler(EntityTenn.class, new IRenderFactory<EntityTenn>() {
+            public Render<? super EntityTenn> createRenderFor(RenderManager manager) {
+               return new RenderTenn(manager);
+            }
+         });
          if (SRPConfigMobs.lenciaEnabled) {
             RenderingRegistry.registerEntityRenderingHandler(EntityLencia.class, new IRenderFactory<EntityLencia>() {
                public Render<? super EntityLencia> createRenderFor(RenderManager manager) {
@@ -1014,9 +1183,17 @@ public class SRPRenderHandler {
          }
 
          if (SRPConfigMobs.cruxaEnabled) {
-            RenderingRegistry.registerEntityRenderingHandler(EntityCrux.class, new IRenderFactory<EntityCrux>() {
-               public Render<? super EntityCrux> createRenderFor(RenderManager manager) {
-                  return new RenderCrux(manager);
+            RenderingRegistry.registerEntityRenderingHandler(EntityCruxA.class, new IRenderFactory<EntityCruxA>() {
+               public Render<? super EntityCruxA> createRenderFor(RenderManager manager) {
+                  return new RenderCruxA(manager);
+               }
+            });
+         }
+
+         if (SRPConfigMobs.cruxaEnabled) {
+            RenderingRegistry.registerEntityRenderingHandler(EntityCruxB.class, new IRenderFactory<EntityCruxB>() {
+               public Render<? super EntityCruxB> createRenderFor(RenderManager manager) {
+                  return new RenderCruxB(manager);
                }
             });
          }
@@ -1039,6 +1216,11 @@ public class SRPRenderHandler {
          RenderingRegistry.registerEntityRenderingHandler(EntityProjectileAlafhaBall.class, new IRenderFactory<EntityProjectileAlafhaBall>() {
             public Render<EntityProjectileAlafhaBall> createRenderFor(RenderManager manager) {
                return new SRPProjectile(manager, 0.5F, new ResourceLocation("srparasites", "textures/entity/projectile/alafha.png"));
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntityProjectileHebluLight.class, new IRenderFactory<EntityProjectileHebluLight>() {
+            public Render<? super EntityProjectileHebluLight> createRenderFor(RenderManager manager) {
+               return new RenderHebluLight(manager);
             }
          });
          RenderingRegistry.registerEntityRenderingHandler(EntityProjectileAngedball.class, new IRenderFactory<EntityProjectileAngedball>() {
@@ -1081,6 +1263,11 @@ public class SRPRenderHandler {
                return new SRPProjectile(manager, 0.5F, new ResourceLocation("srparasites", "textures/entity/projectile/elvia.png"));
             }
          });
+         RenderingRegistry.registerEntityRenderingHandler(EntityProjectileEffects.class, new IRenderFactory<EntityProjectileEffects>() {
+            public Render<EntityProjectileEffects> createRenderFor(RenderManager manager) {
+               return new SRPProjectile(manager, 0.5F, new ResourceLocation("srparasites", "textures/entity/projectile/elvia.png"));
+            }
+         });
          RenderingRegistry.registerEntityRenderingHandler(EntityTendril.class, new IRenderFactory<EntityTendril>() {
             public Render<? super EntityTendril> createRenderFor(RenderManager manager) {
                return new RenderTendril(manager);
@@ -1111,6 +1298,11 @@ public class SRPRenderHandler {
                return new RenderProjectileHomming(manager);
             }
          });
+         RenderingRegistry.registerEntityRenderingHandler(EntityProjectileKirinSlash.class, new IRenderFactory<EntityProjectileKirinSlash>() {
+            public Render<EntityProjectileKirinSlash> createRenderFor(RenderManager manager) {
+               return new RenderKirinSlash(manager);
+            }
+         });
          RenderingRegistry.registerEntityRenderingHandler(EntityBody.class, new IRenderFactory<EntityBody>() {
             public Render<? super EntityBody> createRenderFor(RenderManager manager) {
                return new RenderEntityBody(manager);
@@ -1139,9 +1331,19 @@ public class SRPRenderHandler {
                return new RenderSource(manager);
             }
          });
-         RenderingRegistry.registerEntityRenderingHandler(EntityScaryOrb.class, new IRenderFactory<EntityScaryOrb>() {
-            public Render<? super EntityScaryOrb> createRenderFor(RenderManager manager) {
-               return new RenderScaryOrb(manager);
+         RenderingRegistry.registerEntityRenderingHandler(EntityOrbScary.class, new IRenderFactory<EntityOrbScary>() {
+            public Render<? super EntityOrbScary> createRenderFor(RenderManager manager) {
+               return new RenderOrbScary(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntityOrbVoid.class, new IRenderFactory<EntityOrbVoid>() {
+            public Render<? super EntityOrbVoid> createRenderFor(RenderManager manager) {
+               return new RenderOrbVoid(manager);
+            }
+         });
+         RenderingRegistry.registerEntityRenderingHandler(EntityOrbBoom.class, new IRenderFactory<EntityOrbBoom>() {
+            public Render<? super EntityOrbBoom> createRenderFor(RenderManager manager) {
+               return new RenderOrbBoom(manager);
             }
          });
          RenderingRegistry.registerEntityRenderingHandler(EntityNade.class, new IRenderFactory<EntityNade>() {
@@ -1149,21 +1351,19 @@ public class SRPRenderHandler {
                return new RenderNade(manager);
             }
          });
+         RenderingRegistry.registerEntityRenderingHandler(EntityMeteor.class, new IRenderFactory<EntityMeteor>() {
+            public Render<? super EntityMeteor> createRenderFor(RenderManager manager) {
+               return new RenderMeteor(manager);
+            }
+         });
          RenderingRegistry.registerEntityRenderingHandler(EntityWave.class, new IRenderFactory<EntityWave>() {
             public Render<? super EntityWave> createRenderFor(RenderManager manager) {
                return new RenderWave(manager);
             }
          });
-         RenderingRegistry.registerEntityRenderingHandler(EntityWaveShock.class, new IRenderFactory<EntityWaveShock>() {
-            public Render<? super EntityWaveShock> createRenderFor(RenderManager manager) {
-               return new RenderWaveShock(manager);
-            }
-         });
-         RenderingRegistry.registerEntityRenderingHandler(EntityRemain.class, new IRenderFactory<EntityRemain>() {
-            public Render<? super EntityRemain> createRenderFor(RenderManager manager) {
-               return new RenderRemain(manager);
-            }
-         });
+         RenderingRegistry.registerEntityRenderingHandler(EntityWaveShock.class, RenderWaveShock::new);
+         RenderingRegistry.registerEntityRenderingHandler(EntityRemain.class, RenderRemain::new);
+         RenderingRegistry.registerEntityRenderingHandler(EntityHitbox.class, HitboxNoRender::new);
       }
    }
 }

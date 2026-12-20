@@ -110,6 +110,9 @@ public class SRPPacketParticle implements IMessage {
                      this.spawnParticles(SRPEnumParticle.GCLOUD, rand, message, 127, 0, 0);
                   }
                }
+               break;
+            case 12:
+               this.spawnParticles(SRPEnumParticle.RAGE, rand, message, 0, 0, 0);
          }
 
       }

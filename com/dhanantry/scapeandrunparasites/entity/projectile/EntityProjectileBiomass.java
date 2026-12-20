@@ -51,7 +51,7 @@ public class EntityProjectileBiomass extends EntityFireball {
 
    protected void func_70227_a(RayTraceResult result) {
       if (!this.field_70170_p.field_72995_K) {
-         if (this.field_70235_a != null && this.field_70235_a.func_70089_S()) {
+         if (this.field_70235_a != null && this.field_70235_a.func_70089_S() && this.field_70235_a instanceof EntityParasiteBase) {
             EntityBiomass entityout = new EntityBiomass(this.field_70170_p, (EntityParasiteBase)this.field_70235_a, this.target);
             entityout.func_70012_b(this.field_70165_t, this.field_70163_u, this.field_70161_v, this.field_70177_z, this.field_70125_A);
             entityout.setFuse(80);

@@ -1,12 +1,12 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected.head;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.head.ModelInfSheepHead;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfSheepHead;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 
-public class RenderInfSheepHead extends RenderLiving<EntityInfSheepHead> {
+public class RenderInfSheepHead extends RenderSRP<EntityInfSheepHead> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/sheeph.png");
 
    public RenderInfSheepHead(RenderManager manager) {

@@ -21,10 +21,10 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -38,7 +38,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
@@ -145,7 +144,7 @@ public class EntityOrch extends EntityPPure implements EntityCutomAttack, Entity
       return new PathNavigateClimberStatus(this, worldIn);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag) {
          entityIn.field_70181_x += 0.5000000059604645;
@@ -159,10 +158,6 @@ public class EntityOrch extends EntityPPure implements EntityCutomAttack, Entity
 
    public float func_70047_e() {
       return 3.5F;
-   }
-
-   public static void registerFixesLodo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityOrch.class);
    }
 
    protected SoundEvent func_184639_G() {
@@ -187,7 +182,7 @@ public class EntityOrch extends EntityPPure implements EntityCutomAttack, Entity
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {
-      this.func_184185_a(SRPSounds.MOBSILENCE, 0.15F, 1.0F);
+      this.func_184185_a(SRPSounds.HEAVY_STEPS_MULTIPLE, 0.15F, 1.0F);
    }
 
    public boolean attackEntityAsMobAOE(Entity entityIn) {
@@ -326,7 +321,7 @@ public class EntityOrch extends EntityPPure implements EntityCutomAttack, Entity
                   IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
                   Block block = iblockstate.func_177230_c();
                   float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
-                  if (bHard <= this.getBlockH() && bHard > 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive) {
+                  if (bHard <= this.getBlockH() && bHard >= 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive) {
                      String name = block.getRegistryName().toString();
                      if (!this.blockException(name) && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this, blockpos, iblockstate)) {
                         if (!SRPConfig.cystActive) {

@@ -1,22 +1,35 @@
 package com.dhanantry.scapeandrunparasites.item;
 
+import com.dhanantry.scapeandrunparasites.SRPMain;
+import com.dhanantry.scapeandrunparasites.client.IModelSRP;
+import com.dhanantry.scapeandrunparasites.entity.monster.abomination.EntityAboBodies;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityBanoAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityCanraAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityEmanaAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityGimAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityHullAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityIkiAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityLumAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityNoglaAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityRanracAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityShycoAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityWymoAdapted;
+import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityZaaAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityOronco;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityTerla;
-import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCrux;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxA;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxB;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityDone;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHeed;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHost;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityInhooM;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityInhooS;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLeer;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityLesh;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityMes;
+import com.dhanantry.scapeandrunparasites.entity.monster.derived.EntityHeblu;
+import com.dhanantry.scapeandrunparasites.entity.monster.derived.EntityKirin;
 import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.EntityNak;
 import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.EntityTonro;
 import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.EntityUnvo;
@@ -41,7 +54,10 @@ import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerHuman;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerPig;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerSheep;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerVillager;
+import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerWolf;
+import com.dhanantry.scapeandrunparasites.entity.monster.hijacked.EntityHiBlaze;
 import com.dhanantry.scapeandrunparasites.entity.monster.hijacked.EntityHiGolem;
+import com.dhanantry.scapeandrunparasites.entity.monster.hijacked.EntityHiSkeleton;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityAta;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityButhol;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityGothol;
@@ -49,6 +65,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityLodo;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityMudo;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityNuuh;
 import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityRathol;
+import com.dhanantry.scapeandrunparasites.entity.monster.inborn.EntityViin;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityDorpa;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfBear;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfCow;
@@ -72,9 +89,16 @@ import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInf
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfSheepHead;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfVillagerHead;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.head.EntityInfWolfHead;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeBear;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeCow;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeEnderman;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeHuman;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeSheep;
+import com.dhanantry.scapeandrunparasites.entity.monster.infected.special.EntitySpeVillager;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityBano;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityCanra;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityEmana;
+import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityGim;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityHull;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityIki;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityLum;
@@ -82,6 +106,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityNogla;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityRanrac;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityShyco;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityWymo;
+import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityZaa;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityAlafha;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityAnged;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.EntityEsor;
@@ -95,6 +120,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityL
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityPheon;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityVesta;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityDropPod;
+import com.dhanantry.scapeandrunparasites.init.SRPItems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
@@ -131,12 +157,13 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
-public class ItemMobSpawner extends ItemBase {
+public class ItemMobSpawner extends ItemBase implements IModelSRP {
    private String name;
 
    public ItemMobSpawner(String name) {
       super("itemmobspawner_" + name, 64, (byte)0);
       this.name = name;
+      SRPItems.SRP_ITEMS.add(this);
    }
 
    public EnumActionResult func_180614_a(EntityPlayer player, World worldIn, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
@@ -246,7 +273,7 @@ public class ItemMobSpawner extends ItemBase {
       if (!SRPConfig.allowMobs) {
          return entity;
       } else {
-         if (this.name.equals("pod") && SRPConfigMobs.cruxaEnabled) {
+         if (this.name.equals("pod")) {
             entity = new EntityDropPod(worldIn);
             y += (double)25.0F;
          } else {
@@ -255,9 +282,13 @@ public class ItemMobSpawner extends ItemBase {
             }
 
             if (this.name.equals("cruxa") && SRPConfigMobs.cruxaEnabled) {
-               entity = new EntityCrux(worldIn);
+               entity = new EntityCruxA(worldIn);
+            } else if (this.name.equals("cruxb") && SRPConfigMobs.cruxaEnabled) {
+               entity = new EntityCruxB(worldIn);
             } else if (this.name.equals("heed") && SRPConfigMobs.heedEnabled) {
                entity = new EntityHeed(worldIn);
+            } else if (this.name.equals("done") && SRPConfigMobs.heedEnabled) {
+               entity = new EntityDone(worldIn);
             } else if (this.name.equals("jinjo") && SRPConfigMobs.jinjoEnabled) {
                entity = new EntityJinjo(worldIn);
             } else if (this.name.equals("elvia") && SRPConfigMobs.jinjoEnabled) {
@@ -268,24 +299,10 @@ public class ItemMobSpawner extends ItemBase {
                entity = new EntityLencia(worldIn);
             } else if (this.name.equals("vesta") && SRPConfigMobs.jinjoEnabled) {
                entity = new EntityVesta(worldIn);
-            } else if (this.name.equals("shyco") && SRPConfigMobs.shycoEnabled) {
-               entity = new EntityShyco(worldIn);
-            } else if (this.name.equals("shycoadapted") && SRPConfigMobs.shycoEnabled) {
-               entity = new EntityShycoAdapted(worldIn);
-            } else if (this.name.equals("dorpa") && SRPConfigMobs.dorpaEnabled) {
-               entity = new EntityDorpa(worldIn);
             } else if (this.name.equals("rathol") && SRPConfigMobs.ratholEnabled) {
                entity = new EntityRathol(worldIn);
             } else if (this.name.equals("gothol") && SRPConfigMobs.ratholEnabled) {
                entity = new EntityGothol(worldIn);
-            } else if (this.name.equals("emana") && SRPConfigMobs.emanaEnabled) {
-               entity = new EntityEmana(worldIn);
-            } else if (this.name.equals("emanaadapted") && SRPConfigMobs.emanaEnabled) {
-               entity = new EntityEmanaAdapted(worldIn);
-            } else if (this.name.equals("iki")) {
-               entity = new EntityIki(worldIn);
-            } else if (this.name.equals("wymo")) {
-               entity = new EntityWymo(worldIn);
             } else if (this.name.equals("lodo") && SRPConfigMobs.lodoEnabled) {
                entity = new EntityLodo(worldIn);
             } else if (this.name.equals("mudo") && SRPConfigMobs.mudoEnabled) {
@@ -294,6 +311,8 @@ public class ItemMobSpawner extends ItemBase {
                entity = new EntityNuuh(worldIn);
             } else if (this.name.equals("ata")) {
                entity = new EntityAta(worldIn);
+            } else if (this.name.equals("viin")) {
+               entity = new EntityViin(worldIn);
             } else if (this.name.equals("venkrol") && SRPConfigSystems.rsEnabled) {
                entity = new EntityVenkrol(worldIn);
             } else if (this.name.equals("venkrolsii") && SRPConfigSystems.rsEnabled) {
@@ -322,6 +341,8 @@ public class ItemMobSpawner extends ItemBase {
                entity = new EntityDodSIII(worldIn);
             } else if (this.name.equals("dodsiv") && SRPConfigSystems.rsEnabled) {
                entity = new EntityDodSIV(worldIn);
+            } else if (this.name.equals("dorpa") && SRPConfigMobs.dorpaEnabled) {
+               entity = new EntityDorpa(worldIn);
             } else if (this.name.equals("infhuman") && SRPConfigMobs.infhumanEnabled) {
                entity = new EntityInfHuman(worldIn);
             } else if (this.name.equals("infhumanhead") && SRPConfigMobs.infhumanEnabled) {
@@ -387,18 +408,50 @@ public class ItemMobSpawner extends ItemBase {
                   entity = new EntityCanra(worldIn);
                } else if (this.name.equals("canraadapted") && SRPConfigMobs.canraEnabled) {
                   entity = new EntityCanraAdapted(worldIn);
-               } else if (this.name.equals("buthol") && SRPConfigMobs.butholEnabled) {
-                  entity = new EntityButhol(worldIn);
-               } else if (this.name.equals("alafha") && SRPConfigMobs.alafhaEnabled) {
-                  entity = new EntityAlafha(worldIn);
                } else if (this.name.equals("nogla") && SRPConfigMobs.noglaEnabled) {
                   entity = new EntityNogla(worldIn);
                } else if (this.name.equals("noglaadapted") && SRPConfigMobs.noglaEnabled) {
                   entity = new EntityNoglaAdapted(worldIn);
+               } else if (this.name.equals("gim") && SRPConfigMobs.gimEnabled) {
+                  entity = new EntityGim(worldIn);
+               } else if (this.name.equals("gimadapted") && SRPConfigMobs.gimEnabled) {
+                  entity = new EntityGimAdapted(worldIn);
+               } else if (this.name.equals("zaa") && SRPConfigMobs.zaaEnabled) {
+                  entity = new EntityZaa(worldIn);
+               } else if (this.name.equals("zaaadapted") && SRPConfigMobs.zaaEnabled) {
+                  entity = new EntityZaaAdapted(worldIn);
                } else if (this.name.equals("bano") && SRPConfigMobs.zetmoEnabled) {
                   entity = new EntityBano(worldIn);
                } else if (this.name.equals("banoadapted") && SRPConfigMobs.zetmoEnabled) {
                   entity = new EntityBanoAdapted(worldIn);
+               } else if (this.name.equals("ranrac") && SRPConfigMobs.arachnidaEnabled) {
+                  entity = new EntityRanrac(worldIn);
+               } else if (this.name.equals("ranracadapted") && SRPConfigMobs.arachnidaEnabled) {
+                  entity = new EntityRanracAdapted(worldIn);
+               } else if (this.name.equals("lum") && SRPConfigMobs.lumEnabled) {
+                  entity = new EntityLum(worldIn);
+               } else if (this.name.equals("lumadapted") && SRPConfigMobs.lumEnabled) {
+                  entity = new EntityLumAdapted(worldIn);
+               } else if (this.name.equals("shyco") && SRPConfigMobs.shycoEnabled) {
+                  entity = new EntityShyco(worldIn);
+               } else if (this.name.equals("shycoadapted") && SRPConfigMobs.shycoEnabled) {
+                  entity = new EntityShycoAdapted(worldIn);
+               } else if (this.name.equals("emana") && SRPConfigMobs.emanaEnabled) {
+                  entity = new EntityEmana(worldIn);
+               } else if (this.name.equals("emanaadapted") && SRPConfigMobs.emanaEnabled) {
+                  entity = new EntityEmanaAdapted(worldIn);
+               } else if (this.name.equals("iki")) {
+                  entity = new EntityIki(worldIn);
+               } else if (this.name.equals("ikiadapted")) {
+                  entity = new EntityIkiAdapted(worldIn);
+               } else if (this.name.equals("wymo")) {
+                  entity = new EntityWymo(worldIn);
+               } else if (this.name.equals("wymoadapted")) {
+                  entity = new EntityWymoAdapted(worldIn);
+               } else if (this.name.equals("buthol") && SRPConfigMobs.butholEnabled) {
+                  entity = new EntityButhol(worldIn);
+               } else if (this.name.equals("alafha") && SRPConfigMobs.alafhaEnabled) {
+                  entity = new EntityAlafha(worldIn);
                } else if (this.name.equals("oronco") && SRPConfigMobs.oroncoEnabled) {
                   entity = new EntityOronco(worldIn);
                } else if (this.name.equals("terla") && SRPConfigMobs.terlaEnabled) {
@@ -407,6 +460,8 @@ public class ItemMobSpawner extends ItemBase {
                   entity = new EntityAnged(worldIn);
                } else if (this.name.equals("lesh")) {
                   entity = new EntityLesh(worldIn);
+               } else if (this.name.equals("leer")) {
+                  entity = new EntityLeer(worldIn);
                } else if (this.name.equals("tonro") && SRPConfigMobs.tonroEnabled) {
                   entity = new EntityTonro(worldIn);
                } else if (this.name.equals("unvo") && SRPConfigMobs.unvoEnabled) {
@@ -421,35 +476,48 @@ public class ItemMobSpawner extends ItemBase {
                   entity = new EntityOrch(worldIn);
                } else if (this.name.equals("flog") && SRPConfigMobs.flogEnabled) {
                   entity = new EntityFlog(worldIn);
-               } else if (this.name.equals("wymoadapted") && SRPConfigMobs.canraEnabled) {
-                  entity = new EntityCanraAdapted(worldIn);
-               } else if (this.name.equals("ranrac") && SRPConfigMobs.arachnidaEnabled) {
-                  entity = new EntityRanrac(worldIn);
-               } else if (this.name.equals("ranracadapted") && SRPConfigMobs.arachnidaEnabled) {
-                  entity = new EntityRanracAdapted(worldIn);
-               } else if (this.name.equals("lum") && SRPConfigMobs.arachnidaEnabled) {
-                  entity = new EntityLum(worldIn);
-               } else if ((!this.name.equals("soo") || !SRPConfigMobs.arachnidaEnabled) && (!this.name.equals("tenn") || !SRPConfigMobs.arachnidaEnabled)) {
-                  if (this.name.equals("ferbear") && SRPConfigMobs.ferbearEnabled) {
-                     entity = new EntityFerBear(worldIn);
-                  } else if (this.name.equals("fercow") && SRPConfigMobs.fercowEnabled) {
-                     entity = new EntityFerCow(worldIn);
-                  } else if (this.name.equals("ferenderman") && SRPConfigMobs.ferendermanEnabled) {
-                     entity = new EntityFerEnderman(worldIn);
-                  } else if (this.name.equals("ferhuman") && SRPConfigMobs.ferhumanEnabled) {
-                     entity = new EntityFerHuman(worldIn);
-                  } else if (this.name.equals("ferhorse") && SRPConfigMobs.ferhorseEnabled) {
-                     entity = new EntityFerHorse(worldIn);
-                  } else if (this.name.equals("fersheep") && SRPConfigMobs.fersheepEnabled) {
-                     entity = new EntityFerSheep(worldIn);
-                  } else if (this.name.equals("ferpig") && SRPConfigMobs.ferpigEnabled) {
-                     entity = new EntityFerPig(worldIn);
-                  } else if (this.name.equals("higolem") && SRPConfigMobs.higolemEnabled) {
-                     entity = new EntityHiGolem(worldIn);
-                  } else if (this.name.equals("fervillager") && SRPConfigMobs.fersheepEnabled) {
-                     entity = new EntityFerVillager(worldIn);
-                  } else if (this.name.equals("heblu") && SRPConfigMobs.hebluEnabled) {
-                  }
+               } else if (this.name.equals("ferbear") && SRPConfigMobs.ferbearEnabled) {
+                  entity = new EntityFerBear(worldIn);
+               } else if (this.name.equals("fercow") && SRPConfigMobs.fercowEnabled) {
+                  entity = new EntityFerCow(worldIn);
+               } else if (this.name.equals("ferenderman") && SRPConfigMobs.ferendermanEnabled) {
+                  entity = new EntityFerEnderman(worldIn);
+               } else if (this.name.equals("ferhuman") && SRPConfigMobs.ferhumanEnabled) {
+                  entity = new EntityFerHuman(worldIn);
+               } else if (this.name.equals("ferhorse") && SRPConfigMobs.ferhorseEnabled) {
+                  entity = new EntityFerHorse(worldIn);
+               } else if (this.name.equals("fersheep") && SRPConfigMobs.fersheepEnabled) {
+                  entity = new EntityFerSheep(worldIn);
+               } else if (this.name.equals("ferpig") && SRPConfigMobs.ferpigEnabled) {
+                  entity = new EntityFerPig(worldIn);
+               } else if (this.name.equals("ferwolf")) {
+                  entity = new EntityFerWolf(worldIn);
+               } else if (this.name.equals("fervillager") && SRPConfigMobs.fervillagerEnabled) {
+                  entity = new EntityFerVillager(worldIn);
+               } else if (this.name.equals("marcow")) {
+                  entity = new EntitySpeCow(worldIn);
+               } else if (this.name.equals("marenderman")) {
+                  entity = new EntitySpeEnderman(worldIn);
+               } else if (this.name.equals("marvillager")) {
+                  entity = new EntitySpeVillager(worldIn);
+               } else if (this.name.equals("marhuman")) {
+                  entity = new EntitySpeHuman(worldIn);
+               } else if (this.name.equals("marsheep")) {
+                  entity = new EntitySpeSheep(worldIn);
+               } else if (this.name.equals("marbear")) {
+                  entity = new EntitySpeBear(worldIn);
+               } else if (this.name.equals("abobodies")) {
+                  entity = new EntityAboBodies(worldIn);
+               } else if (this.name.equals("higolem") && SRPConfigMobs.higolemEnabled) {
+                  entity = new EntityHiGolem(worldIn);
+               } else if (this.name.equals("hiblaze")) {
+                  entity = new EntityHiBlaze(worldIn);
+               } else if (this.name.equals("hiskeleton")) {
+                  entity = new EntityHiSkeleton(worldIn);
+               } else if (this.name.equals("kirin")) {
+                  entity = new EntityKirin(worldIn);
+               } else if (this.name.equals("heblu") && SRPConfigMobs.hebluEnabled) {
+                  entity = new EntityHeblu(worldIn);
                }
             }
          }
@@ -511,5 +579,9 @@ public class ItemMobSpawner extends ItemBase {
 
    @SideOnly(Side.CLIENT)
    public void func_77624_a(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
+   }
+
+   public void registerModels() {
+      SRPMain.proxy.modelReg(this, 0, "inventory");
    }
 }

@@ -28,7 +28,10 @@ public class ItemBase extends Item {
 
    @SideOnly(Side.CLIENT)
    public void func_77624_a(ItemStack stack, World worldIn, List<String> tooltip, ITooltipFlag flagIn) {
-      tooltip.add(TextFormatting.WHITE + I18n.func_135052_a("tootip.srparasites.item." + this.version, new Object[0]));
+      if (this.version != -1) {
+         tooltip.add(TextFormatting.WHITE + I18n.func_135052_a("tootip.srparasites.item." + this.version, new Object[0]));
+      }
+
    }
 
    public boolean func_77644_a(ItemStack stack, EntityLivingBase target, EntityLivingBase attacker) {

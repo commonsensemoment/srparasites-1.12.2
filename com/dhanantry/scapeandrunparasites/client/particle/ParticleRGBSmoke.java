@@ -20,9 +20,9 @@ public class ParticleRGBSmoke extends Particle {
       this.field_187129_i += p_i1221_8_;
       this.field_187130_j += p_i1221_10_;
       this.field_187131_k += p_i1221_12_;
-      this.field_70552_h = (float)r;
-      this.field_70553_i = (float)g;
-      this.field_70551_j = (float)b;
+      this.field_70552_h = (float)r / 255.0F;
+      this.field_70553_i = (float)g / 255.0F;
+      this.field_70551_j = (float)b / 255.0F;
       this.field_70544_f *= 0.75F;
       this.field_70544_f *= 2.5F;
       this.oSize = this.field_70544_f * 0.5F;

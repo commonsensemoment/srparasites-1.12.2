@@ -18,9 +18,9 @@ import com.dhanantry.scapeandrunparasites.network.SRPPacketEntityBodyDead;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
@@ -40,7 +40,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
@@ -92,6 +91,7 @@ public class EntityInfDragonE extends EntityPInfected implements EntityCutomAtta
       this.rightTendrilHealth = (float)((double)this.func_110138_aP() * SRPConfig.tendrilHealth);
       this.headlHealth = (float)((double)this.func_110138_aP() * SRPConfig.tendrilHealth);
       this.field_70158_ak = true;
+      this.field_70765_h = new AIMoveControl(this);
    }
 
    public int getParasiteIDRegister() {
@@ -139,8 +139,8 @@ public class EntityInfDragonE extends EntityPInfected implements EntityCutomAtta
          }
 
          if (!this.field_70170_p.field_72995_K && this.srpTicks == 10) {
-            if ((this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(1)).func_177230_c() != Blocks.field_150350_a || this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(2)).func_177230_c() != Blocks.field_150350_a) && this.getFlyingState() && this.func_70638_az() != null) {
-               this.field_70181_x += (double)2.5F;
+            if ((this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(1)).func_177230_c() != Blocks.field_150350_a || this.field_70170_p.func_180495_p(this.func_180425_c().func_177979_c(2)).func_177230_c() != Blocks.field_150350_a) && this.getFlyingState() && this.field_70146_Z.nextInt(3) == 0) {
+               this.field_70181_x = (double)0.5F;
             }
 
             if (this.field_70146_Z.nextInt(9) == 0 && !this.getFlyingState()) {
@@ -204,7 +204,7 @@ public class EntityInfDragonE extends EntityPInfected implements EntityCutomAtta
       return this.aaa;
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       boolean flag = super.func_70097_a(source, amount);
       if (flag) {
          if (source.func_76346_g() != null && source.func_76346_g() instanceof EntityPlayerMP) {
@@ -310,7 +310,7 @@ public class EntityInfDragonE extends EntityPInfected implements EntityCutomAtta
                this.field_70765_h = new AIMoveControl(this);
                this.setParasiteStatus(3);
                this.field_70180_af.func_187227_b(FLYING, true);
-               ++this.field_70181_x;
+               this.field_70181_x = (double)0.5F;
                this.aaa += 0.08F;
                this.flying = 1;
                this.sss = 19.85F;
@@ -331,11 +331,7 @@ public class EntityInfDragonE extends EntityPInfected implements EntityCutomAtta
       return 1.75F;
    }
 
-   public static void registerFixesDorpa(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfDragonE.class);
-   }
-
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       return super.func_70652_k(entityIn);
    }
 
@@ -443,12 +439,8 @@ public class EntityInfDragonE extends EntityPInfected implements EntityCutomAtta
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-      this.field_70180_af.func_187214_a(FLYING, false);
+      this.field_70180_af.func_187214_a(FLYING, true);
       this.field_70180_af.func_187214_a(ATTACKING, false);
-   }
-
-   public static void registerFixesEmana(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfDragonE.class);
    }
 
    private boolean getVexFlag(int mask) {

@@ -10,6 +10,7 @@ public abstract class EntityPCrude extends EntityParasiteBase {
    public EntityPCrude(World worldIn) {
       super(worldIn);
       this.field_70715_bh.func_75776_a(4, new EntityAINearestAttackableTargetStatus(this, EntityPlayer.class, 0, false, false, (Predicate)null, (double)1.0F, 1.0F));
+      this.setScentHPMultiplier(1.5F);
    }
 
    public void func_70636_d() {

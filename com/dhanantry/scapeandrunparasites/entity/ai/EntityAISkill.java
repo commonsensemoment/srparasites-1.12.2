@@ -41,8 +41,10 @@ public class EntityAISkill extends EntityAIBase {
    public boolean func_75250_a() {
       if (this.ignoreStatus) {
          return true;
+      } else if (this.attID != 13 && this.attID != 31) {
+         return (this.parentEntity.getParasiteStatus() > 0 && this.parentEntity.getParasiteStatus() < 3 || this.attacking >= 1) && this.parentEntity.getGeneMod(5);
       } else {
-         return this.parentEntity.getParasiteStatus() > 0 && this.parentEntity.getParasiteStatus() < 3 || this.attacking >= 1;
+         return true;
       }
    }
 

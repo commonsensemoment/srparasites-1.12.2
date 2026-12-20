@@ -2,7 +2,7 @@ package com.dhanantry.scapeandrunparasites.entity.ai;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
 
@@ -44,7 +44,7 @@ public class EntityAIAncientSummon extends EntityAIBase {
             this.parentEntity.func_184185_a(SRPSounds.ANCIENT_POD, 5.0F, 1.0F);
          }
 
-         if (this.attacking % 20 == 0 && this.attacking >= 40 && ParasiteEventEntity.SummonM(this.parentEntity, this.sMobs, 10, this.targetX, this.targetY, this.targetZ, this.parentEntity.func_70638_az(), true)) {
+         if (this.attacking % 20 == 0 && this.attacking >= 40 && ParasiteSummon.SummonM(this.parentEntity, this.sMobs, 10, this.targetX, this.targetY, this.targetZ, this.parentEntity.func_70638_az(), true)) {
             ++this.limit;
          }
 

@@ -5,6 +5,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.command.CommandBase;
 import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommand;
 import net.minecraft.command.ICommandSender;
@@ -12,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.Biome.TempCategory;
 
 public class SRPCommandNode implements ICommand {
    private final List aliases = new ArrayList();
@@ -55,15 +57,17 @@ public class SRPCommandNode implements ICommand {
          }
 
          if (argString[0].equals("viewall")) {
+            ParasiteEventWorld.checkNodeStatus(world);
             SRPWorldData data = SRPWorldData.get(world);
             ArrayList<Integer> nodesX = data.getNodes("x");
             ArrayList<Integer> nodesY = data.getNodes("y");
             ArrayList<Integer> nodesZ = data.getNodes("z");
             ArrayList<Integer> nodesA = data.getNodes("a");
-            String out = "Current nodes in the world (x, y, z, age): ";
+            ArrayList<Integer> nodesT = data.getNodes("t");
+            String out = "Current nodes in the world (x, y, z, age, type): \n";
 
             for(int i = 0; i < nodesX.size(); ++i) {
-               out = out + "[" + nodesX.get(i) + ", " + nodesY.get(i) + ", " + nodesZ.get(i) + ", " + nodesA.get(i) + "] ";
+               out = out + "-> [" + nodesX.get(i) + ", " + nodesY.get(i) + ", " + nodesZ.get(i) + ", " + nodesA.get(i) + ", " + nodesT.get(i) + "] \n";
             }
 
             sender.func_145747_a(new TextComponentString(out));
@@ -77,7 +81,7 @@ public class SRPCommandNode implements ICommand {
             return;
          }
 
-         if (argString.length != 4) {
+         if (argString.length != 5) {
             sender.func_145747_a(new TextComponentString("Invalid argument"));
             return;
          }
@@ -85,17 +89,34 @@ public class SRPCommandNode implements ICommand {
          int x;
          int y;
          int z;
+         int t;
          try {
             x = Integer.parseInt(argString[1]);
             y = Integer.parseInt(argString[2]);
             z = Integer.parseInt(argString[3]);
-         } catch (NumberFormatException var12) {
+            t = Integer.parseInt(argString[4]);
+         } catch (NumberFormatException var13) {
             sender.func_145747_a(new TextComponentString("Invalid argument"));
             return;
          }
 
          if (argString[0].equals("setnode")) {
-            switch (ParasiteEventWorld.placeHeartInWorld(world, new BlockPos(x, y, z))) {
+            int typeB = 1;
+            BlockPos posss = new BlockPos(x, y, z);
+            if (world.func_180494_b(posss).func_76736_e()) {
+               if (world.func_180494_b(posss).func_150561_m() == TempCategory.WARM) {
+                  typeB = 1;
+               } else {
+                  typeB = 3;
+               }
+            } else if (world.func_180494_b(posss).func_150561_m() == TempCategory.COLD) {
+               typeB = 4;
+            } else if (world.func_180494_b(posss).func_150561_m() == TempCategory.WARM && !world.func_180494_b(posss).func_76738_d()) {
+               typeB = 2;
+            }
+
+            int key = ParasiteEventWorld.placeHeartInWorld(world, posss, t != -1 && t <= 4 ? t : typeB);
+            switch (key) {
                case 1:
                   sender.func_145747_a(new TextComponentString("Node placed at " + x + " " + y + " " + z));
                   break;
@@ -112,7 +133,7 @@ public class SRPCommandNode implements ICommand {
                   sender.func_145747_a(new TextComponentString("Node is too close to spawn point"));
                   break;
                case 6:
-                  sender.func_145747_a(new TextComponentString("Evolution Phase is not high enough to place a Node "));
+                  sender.func_145747_a(new TextComponentString("Evolution Phase or UD level is not high enough to place a Node "));
                   break;
                case 7:
                   sender.func_145747_a(new TextComponentString("Unable to find a place for the Node"));
@@ -124,7 +145,7 @@ public class SRPCommandNode implements ICommand {
                   sender.func_145747_a(new TextComponentString("Maximum number of Nodes reached"));
                   break;
                default:
-                  sender.func_145747_a(new TextComponentString("Unknown - Nodes "));
+                  sender.func_145747_a(new TextComponentString("Unknown - Nodes " + key));
             }
 
             return;
@@ -168,7 +189,7 @@ public class SRPCommandNode implements ICommand {
          atm.add("" + sender.func_180425_c().func_177952_p());
       }
 
-      return atm;
+      return args.length == 1 ? CommandBase.func_175762_a(args, atm) : atm;
    }
 
    public boolean func_82358_a(String[] args, int index) {

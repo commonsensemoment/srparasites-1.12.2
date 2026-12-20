@@ -8,13 +8,13 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPInfected;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityProjectileWebball;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
-import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.util.spawn.ParasiteSummon;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -26,7 +26,6 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
@@ -77,11 +76,7 @@ public class EntityDorpa extends EntityPInfected implements EntityCanShoot {
       return 1.75F;
    }
 
-   public static void registerFixesDorpa(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityDorpa.class);
-   }
-
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       if (this.getSkin() == 1) {
          boolean flag = super.func_70652_k(entityIn);
          if (flag && entityIn instanceof EntityLivingBase) {
@@ -96,7 +91,7 @@ public class EntityDorpa extends EntityPInfected implements EntityCanShoot {
 
    protected void selfExplode() {
       super.selfExplode();
-      ParasiteEventEntity.spawnM(this, new String[]{SRPConfigMobs.dorpamob}, 0, false, this.func_95999_t());
+      ParasiteSummon.spawnM(this, new String[]{SRPConfigMobs.dorpamob}, 0, false, this.func_95999_t());
    }
 
    protected void spawnGore() {

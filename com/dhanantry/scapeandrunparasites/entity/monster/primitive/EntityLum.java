@@ -1,16 +1,25 @@
 package com.dhanantry.scapeandrunparasites.entity.monster.primitive;
 
+import com.dhanantry.scapeandrunparasites.block.IMetaName;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeNotGround;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanSwim;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPPrimitive;
+import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
 import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockEndGateway;
+import net.minecraft.block.BlockEndPortalFrame;
+import net.minecraft.block.BlockLiquid;
+import net.minecraft.block.BlockPortal;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
@@ -20,6 +29,7 @@ import net.minecraft.entity.ai.EntityAIHurtByTarget;
 import net.minecraft.entity.ai.EntityMoveHelper;
 import net.minecraft.entity.ai.EntityMoveHelper.Action;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
@@ -27,13 +37,14 @@ import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateSwimmer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
+import net.minecraftforge.event.ForgeEventFactory;
 
-public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityCutomAttack {
+public class EntityLum extends EntityPPrimitive implements EntityCanSwim, EntityCutomAttack {
    protected static final DataParameter<Byte> VEX_FLAGS;
 
    public EntityLum(World worldIn) {
@@ -52,7 +63,7 @@ public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityC
 
    protected void func_184651_r() {
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, true, new Class[0]));
-      this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeNotGround(this, (double)4.0F, SRPConfig.primitiveFollow, 0.08, false, 0));
+      this.field_70714_bg.func_75776_a(2, new EntityAIAttackMeleeNotGround(this, (double)4.0F, SRPConfig.primitiveFollow, 0.08, false, 0, 3));
       this.field_70714_bg.func_75776_a(6, new AIMoveRandom());
    }
 
@@ -93,13 +104,14 @@ public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityC
       }
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       return super.func_70097_a(source, amount);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag) {
+         entityIn.field_70181_x += -0.5645;
       }
 
       return flag;
@@ -111,10 +123,6 @@ public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityC
 
    public float func_70047_e() {
       return 1.0F;
-   }
-
-   public static void registerFixesHull(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityLum.class);
    }
 
    public void func_70074_a(EntityLivingBase entityLivingIn) {
@@ -146,7 +154,7 @@ public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityC
    }
 
    public boolean func_70601_bi() {
-      return true;
+      return this.field_70170_p.func_175659_aa() != EnumDifficulty.PEACEFUL && SRPConfig.spawnDays <= (int)this.field_70170_p.func_82737_E();
    }
 
    public boolean func_70058_J() {
@@ -199,6 +207,73 @@ public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityC
       return floo;
    }
 
+   public void skillBreakBlocks() {
+      if (!this.field_70128_L) {
+         if (this.getBlockH() != 0.0F) {
+            int blocksbroke = 0;
+            if (ForgeEventFactory.getMobGriefingEvent(this.field_70170_p, this)) {
+               int i1 = MathHelper.func_76128_c(this.field_70163_u + 0.1);
+               double l1 = this.field_70165_t;
+               double i2 = this.field_70161_v;
+               boolean flag = false;
+               int Brangeatm = this.BGrange;
+               int offsetT = -2;
+               if (this.func_70638_az() != null) {
+                  EntityLivingBase target = this.func_70638_az();
+                  if (target.func_70092_e(this.field_70165_t, target.field_70163_u, this.field_70161_v) < (double)9.0F) {
+                     if (target.field_70163_u - this.field_70163_u < (double)-1.0F) {
+                        offsetT -= 2;
+                        if (!this.field_70122_E) {
+                           --offsetT;
+                        }
+                     } else if (target.field_70163_u - this.field_70163_u > (double)2.0F) {
+                        ++offsetT;
+                        this.BGrange = 0;
+                     }
+                  }
+               }
+
+               for(int k2 = -1 * this.BGrange; k2 <= 1 * this.BGrange; ++k2) {
+                  for(int l2 = -1 * this.BGrange; l2 <= 1 * this.BGrange; ++l2) {
+                     for(int j = 1 + offsetT; j <= this.BGheight; ++j) {
+                        double i3 = l1 + (double)k2;
+                        double k = (double)(i1 + j);
+                        double l = i2 + (double)l2;
+                        BlockPos blockpos = new BlockPos(i3, k, l);
+                        IBlockState iblockstate = this.field_70170_p.func_180495_p(blockpos);
+                        Block block = iblockstate.func_177230_c();
+                        float bHard = iblockstate.func_185887_b(this.field_70170_p, blockpos);
+                        if (bHard <= this.getBlockH() && bHard >= 0.0F && (!(block instanceof IMetaName) || block == SRPBlocks.ParasiteCanister) && block != SRPBlocks.BiomeHeart && block != SRPBlocks.ColonyHeart && block != SRPBlocks.ParasiteRubbleDense && block != SRPBlocks.ParasiteCanisterActive && block != SRPBlocks.dodN && !(block instanceof BlockLiquid) && !(block instanceof BlockPortal) && !(block instanceof BlockEndGateway) && !(block instanceof BlockEndPortalFrame) && iblockstate.func_185904_a() != Material.field_151567_E) {
+                           String name = block.getRegistryName().toString();
+                           if (!this.blockException(name) && block != Blocks.field_150350_a && block.canEntityDestroy(iblockstate, this.field_70170_p, blockpos, this) && ForgeEventFactory.onEntityDestroyBlock(this, blockpos, iblockstate)) {
+                              if (!SRPConfig.cystActive) {
+                                 this.destroyBlockPos(blockpos, SRPConfig.doTileDrops);
+                              } else {
+                                 int meta = block.func_176201_c(iblockstate);
+                                 flag = this.destroyBlockPos(blockpos, false) || flag;
+                                 if (SRPConfig.doTileDrops) {
+                                    this.addToBlockInv(name + ";" + meta);
+                                 }
+                              }
+
+                              if (SRPConfigMobs.lumWaterPlacement) {
+                                 this.field_70170_p.func_180501_a(blockpos, Blocks.field_150355_j.func_176223_P(), 3);
+                              }
+
+                              ++blocksbroke;
+                           }
+                        }
+                     }
+                  }
+               }
+
+               this.BGrange = Brangeatm;
+               this.SkillBGflag = true;
+            }
+         }
+      }
+   }
+
    public void func_70091_d(MoverType type, double x, double y, double z) {
       super.func_70091_d(type, x, y, z);
       this.func_145775_I();
@@ -207,10 +282,6 @@ public class EntityLum extends EntityPPrimitive implements EntityCanFly, EntityC
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesLum(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityLum.class);
    }
 
    private boolean getVexFlag(int mask) {

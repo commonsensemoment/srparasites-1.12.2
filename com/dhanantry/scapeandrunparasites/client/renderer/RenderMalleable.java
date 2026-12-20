@@ -4,12 +4,11 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPMalleable;
 import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.OpenGlHelper;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.util.ResourceLocation;
 
-public abstract class RenderMalleable<T extends EntityPMalleable> extends RenderLiving<T> {
+public abstract class RenderMalleable<T extends EntityPMalleable> extends RenderSRP<T> {
    private static final DynamicTexture TEXTURE_BRIGHTNESS = new DynamicTexture(16, 16);
 
    public RenderMalleable(RenderManager rendermanagerIn, ModelBase modelbaseIn, float shadowsizeIn) {
@@ -70,6 +69,12 @@ public abstract class RenderMalleable<T extends EntityPMalleable> extends Render
                   this.field_177095_g.put(0.0F);
                   this.field_177095_g.put(1.0F);
                   this.field_177095_g.put(0.3F);
+                  break;
+               case 3:
+                  this.field_177095_g.put(0.1F);
+                  this.field_177095_g.put(0.2F);
+                  this.field_177095_g.put(0.2F);
+                  this.field_177095_g.put(1.0F);
             }
          } else {
             float f1 = (float)(i >> 24 & 255) / 255.0F;

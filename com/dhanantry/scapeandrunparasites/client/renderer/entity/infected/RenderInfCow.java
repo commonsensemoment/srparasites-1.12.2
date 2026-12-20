@@ -1,14 +1,14 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfCow;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfCow;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderInfCow extends RenderLiving<EntityInfCow> {
+public class RenderInfCow extends RenderSRP<EntityInfCow> {
    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/cow.png");
 
    public RenderInfCow(RenderManager manager) {

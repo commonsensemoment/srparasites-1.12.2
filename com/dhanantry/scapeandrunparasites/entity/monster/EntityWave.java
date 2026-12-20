@@ -1,6 +1,8 @@
 package com.dhanantry.scapeandrunparasites.entity.monster;
 
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.state.IBlockState;
@@ -32,6 +34,9 @@ public class EntityWave extends EntityParasiteBase {
 
    protected void func_184651_r() {
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMelee(this, (double)1.0F, false));
+   }
+
+   public void applyBonuses(SRPSaveData saveData, World world) {
    }
 
    protected void func_110147_ax() {
@@ -92,7 +97,7 @@ public class EntityWave extends EntityParasiteBase {
 
          for(EntityLivingBase mob : this.field_70170_p.func_72872_a(EntityLivingBase.class, axisalignedbb)) {
             if (!(mob instanceof EntityParasiteBase)) {
-               this.attackEntityAsMobMinimum(mob);
+               this.attackEntityAsMobMinimum(mob, this.MiniDamage);
             }
          }
       }
@@ -103,7 +108,7 @@ public class EntityWave extends EntityParasiteBase {
       this.func_70106_y();
    }
 
-   public boolean func_70097_a(DamageSource source, float amount) {
+   public boolean func_70097_a(@Nonnull DamageSource source, float amount) {
       return false;
    }
 
@@ -111,7 +116,7 @@ public class EntityWave extends EntityParasiteBase {
       return false;
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       return false;
    }
 

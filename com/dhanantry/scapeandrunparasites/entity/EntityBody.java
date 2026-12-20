@@ -82,9 +82,11 @@ public class EntityBody extends Entity {
       if (this.field_70170_p.field_72995_K && source.func_76364_f() instanceof EntityPlayer) {
          SRPMain.network.sendToServer(new SRPPacketEntityBodyHit(this.parent.func_145782_y(), this.partId));
          return false;
-      } else {
+      } else if (this.parent instanceof EntityBodyParts) {
          EntityBodyParts rTarget = (EntityBodyParts)this.parent;
          return rTarget.attackEntityBodyFrom(source, amount, this.partId, false);
+      } else {
+         return this.parent != null ? this.parent.func_70097_a(source, amount) : super.func_70097_a(source, amount);
       }
    }
 
@@ -132,6 +134,10 @@ public class EntityBody extends Entity {
    }
 
    protected void func_70088_a() {
+   }
+
+   public void setBodySize(float w, float h) {
+      this.func_70105_a(w, h);
    }
 
    public boolean func_70028_i(Entity entityIn) {

@@ -138,9 +138,7 @@ public class WeaponMeleeScythe extends WeaponToolMeleeBase {
                double d0 = (double)(attacker.field_70140_Q - attacker.field_70141_P);
                if (flag && !flag2 && !flag1 && attacker.field_70122_E && d0 < (double)attacker.func_70689_ay()) {
                   ItemStack itemstack = attacker.func_184586_b(EnumHand.MAIN_HAND);
-                  if (itemstack.func_77973_b() instanceof ItemSword) {
-                     flag3 = true;
-                  }
+                  flag3 = itemstack.func_77973_b() instanceof ItemSword;
                }
 
                float f4 = 0.0F;

@@ -1,15 +1,15 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfPlayer;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.client.renderer.SRPLayerBipedArmor;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfPlayer;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderInfPlayer extends RenderLiving<EntityInfPlayer> {
+public class RenderInfPlayer extends RenderSRP<EntityInfPlayer> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/infplayer.png");
 
    public RenderInfPlayer(RenderManager manager) {

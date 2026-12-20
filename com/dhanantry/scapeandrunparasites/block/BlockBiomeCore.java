@@ -1,5 +1,6 @@
 package com.dhanantry.scapeandrunparasites.block;
 
+import com.dhanantry.scapeandrunparasites.init.SRPSoundTypes;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteNodeCore;
 import java.util.Random;
@@ -21,7 +22,9 @@ public class BlockBiomeCore extends BlockBase {
 
    public BlockBiomeCore(Material material, String name, float hardness, boolean creative, boolean tickRandom, float resistance) {
       super(material, name, hardness, creative, tickRandom, resistance);
+      this.func_149752_b(1.0F);
       this.func_180632_j(this.field_176227_L.func_177621_b().func_177226_a(ACTIVE, 0));
+      this.func_149672_a(SRPSoundTypes.HEART);
    }
 
    public EnumPushReaction func_149656_h(IBlockState state) {
@@ -30,12 +33,7 @@ public class BlockBiomeCore extends BlockBase {
 
    public boolean func_180639_a(World worldIn, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
       boolean flag = super.func_180639_a(worldIn, pos, state, playerIn, hand, facing, hitX, hitY, hitZ);
-      if (worldIn.field_72995_K) {
-         return flag;
-      } else {
-         this.func_176201_c(state);
-         return flag;
-      }
+      return worldIn.field_72995_K ? flag : flag;
    }
 
    public boolean removedByPlayer(IBlockState state, World world, BlockPos pos, EntityPlayer player, boolean willHarvest) {
@@ -55,6 +53,7 @@ public class BlockBiomeCore extends BlockBase {
       if (!worldIn.field_72995_K) {
          ParasiteEventWorld.removeHeartInWorld(worldIn, pos);
          super.onBlockExploded(worldIn, pos, explosionIn);
+         ParasiteEventWorld.checkNodeStatus(worldIn);
       }
    }
 
@@ -66,13 +65,14 @@ public class BlockBiomeCore extends BlockBase {
                int age = ParasiteEventWorld.getHeartAgePostion(worldIn, pos);
                if (age > meta) {
                   worldIn.func_175656_a(pos, this.func_176203_a(age));
+                  int type = ParasiteEventWorld.canBiomeStillExistType(worldIn, pos, true);
                   switch (age) {
                      case 2:
-                        WorldGenParasiteNodeCore tree2 = new WorldGenParasiteNodeCore(false, 2);
+                        WorldGenParasiteNodeCore tree2 = new WorldGenParasiteNodeCore(false, 2, type);
                         tree2.func_180709_b(worldIn, new Random(), pos.func_177984_a());
                         break;
                      case 3:
-                        WorldGenParasiteNodeCore tree3 = new WorldGenParasiteNodeCore(false, 3);
+                        WorldGenParasiteNodeCore tree3 = new WorldGenParasiteNodeCore(false, 3, type);
                         tree3.func_180709_b(worldIn, new Random(), pos.func_177984_a());
                   }
                }

@@ -1,15 +1,17 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.infected;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.infected.ModelInfSheep;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfSheep;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderInfSheep extends RenderLiving<EntityInfSheep> {
-   public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/sheep.png");
+public class RenderInfSheep extends RenderSRP<EntityInfSheep> {
+   private static final ResourceLocation TEX_WHITE = new ResourceLocation("srparasites", "textures/entity/monster/sheep.png");
+   private static final ResourceLocation TEX_GREY = new ResourceLocation("srparasites", "textures/entity/monster/sheep_grey.png");
+   private static final ResourceLocation TEX_BLACK = new ResourceLocation("srparasites", "textures/entity/monster/sheep_black.png");
 
    public RenderInfSheep(RenderManager manager) {
       super(manager, new ModelInfSheep(), 0.5F);
@@ -28,7 +30,14 @@ public class RenderInfSheep extends RenderLiving<EntityInfSheep> {
    }
 
    protected ResourceLocation getEntityTexture(EntityInfSheep entity) {
-      return TEXTURES;
+      switch (entity.getTextureVariant()) {
+         case 1:
+            return TEX_GREY;
+         case 2:
+            return TEX_BLACK;
+         default:
+            return TEX_WHITE;
+      }
    }
 
    protected void applyRotations(EntityInfSheep entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {

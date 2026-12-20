@@ -6,6 +6,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.EntityNak;
 import com.dhanantry.scapeandrunparasites.entity.monster.primitive.EntityEmana;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
+import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import java.util.ArrayList;
 import java.util.Collections;
 import net.minecraft.entity.EntityLivingBase;
@@ -101,7 +102,9 @@ public class EntityProjectileSpineball extends EntitySRPProjectile {
 
          if (!off.isEmpty()) {
             for(ItemStack part : off) {
-               part.func_77972_a((int)((double)part.func_77958_k() * percen), target);
+               if ((double)part.func_77958_k() * SRPConfigSystems.corrNot < (double)(part.func_77958_k() - part.func_77952_i())) {
+                  part.func_77972_a((int)((double)part.func_77958_k() * percen), target);
+               }
             }
          }
       }

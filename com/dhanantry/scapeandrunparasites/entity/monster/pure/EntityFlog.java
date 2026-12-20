@@ -14,9 +14,9 @@ import com.dhanantry.scapeandrunparasites.util.PathNavigateClimberStatus;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -27,7 +27,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
@@ -46,7 +45,7 @@ public class EntityFlog extends EntityPPure implements EntityCutomAttack {
       this.borderOrb = -1;
       this.totalP = 0;
       this.adaptationCap = 0.95F;
-      this.foodSteal = (float)((double)this.foodSteal * 0.3);
+      this.foodSteal *= 0.3F;
    }
 
    public int getParasiteIDRegister() {
@@ -76,12 +75,12 @@ public class EntityFlog extends EntityPPure implements EntityCutomAttack {
    public void func_70636_d() {
       super.func_70636_d();
       if (this.up) {
-         this.attackTimer = (float)((double)this.attackTimer + 0.2);
+         this.attackTimer += 0.2F;
          if ((double)this.attackTimer > (double)1.5F) {
             this.up = false;
          }
       } else {
-         this.attackTimer = (float)((double)this.attackTimer - 0.1);
+         this.attackTimer -= 0.1F;
       }
 
       if (!this.field_70170_p.field_72995_K) {
@@ -122,7 +121,7 @@ public class EntityFlog extends EntityPPure implements EntityCutomAttack {
       return flag;
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && entityIn instanceof EntityLivingBase) {
          switch (this.getSkin()) {
@@ -148,12 +147,7 @@ public class EntityFlog extends EntityPPure implements EntityCutomAttack {
 
    public void setBesideClimbableBlock(boolean climbing) {
       byte b0 = (Byte)this.field_70180_af.func_187225_a(CLIMBING);
-      if (climbing) {
-         b0 = (byte)(b0 | 1);
-      } else {
-         b0 = (byte)(b0 & -2);
-      }
-
+      b0 = climbing ? (byte)(b0 | 1) : (byte)(b0 & -2);
       this.field_70180_af.func_187227_b(CLIMBING, b0);
    }
 
@@ -161,7 +155,8 @@ public class EntityFlog extends EntityPPure implements EntityCutomAttack {
       return this.isBesideClimbableBlock();
    }
 
-   protected PathNavigate func_175447_b(World worldIn) {
+   @Nonnull
+   protected PathNavigate func_175447_b(@Nonnull World worldIn) {
       return new PathNavigateClimberStatus(this, worldIn);
    }
 
@@ -169,15 +164,11 @@ public class EntityFlog extends EntityPPure implements EntityCutomAttack {
       return 1.73F;
    }
 
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityFlog.class);
-   }
-
    protected SoundEvent getStepSound() {
       return SoundEvents.field_187939_hm;
    }
 
-   protected void func_180429_a(BlockPos pos, Block blockIn) {
+   protected void func_180429_a(@Nonnull BlockPos pos, @Nonnull Block blockIn) {
       this.func_184185_a(this.getStepSound(), 0.15F, 1.0F);
    }
 

@@ -1,15 +1,16 @@
 package com.dhanantry.scapeandrunparasites.client.renderer.entity.feral;
 
 import com.dhanantry.scapeandrunparasites.client.model.entity.feral.ModelFerBear;
+import com.dhanantry.scapeandrunparasites.client.renderer.RenderSRP;
 import com.dhanantry.scapeandrunparasites.entity.monster.feral.EntityFerBear;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 
-public class RenderFerBear extends RenderLiving<EntityFerBear> {
+public class RenderFerBear extends RenderSRP<EntityFerBear> {
    public static final ResourceLocation TEXTURE = new ResourceLocation("srparasites:textures/entity/monster/ferbear.png");
+   public static final ResourceLocation TEXTURE_FROZEN = new ResourceLocation("srparasites:textures/entity/monster/snowvariants/test.png");
 
    public RenderFerBear(RenderManager manager) {
       super(manager, new ModelFerBear(), 0.5F);
@@ -27,7 +28,12 @@ public class RenderFerBear extends RenderLiving<EntityFerBear> {
    }
 
    protected ResourceLocation getEntityTexture(EntityFerBear entity) {
-      return TEXTURE;
+      switch (entity.getSkin()) {
+         case 120:
+            return TEXTURE_FROZEN;
+         default:
+            return TEXTURE;
+      }
    }
 
    protected void applyRotations(EntityFerBear entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {

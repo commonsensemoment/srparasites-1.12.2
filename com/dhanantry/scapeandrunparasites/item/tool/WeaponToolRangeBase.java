@@ -2,8 +2,8 @@ package com.dhanantry.scapeandrunparasites.item.tool;
 
 import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.client.resources.I18n;
@@ -13,6 +13,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.entity.projectile.EntityTippedArrow;
 import net.minecraft.entity.projectile.EntityArrow.PickupStatus;
 import net.minecraft.init.Enchantments;
 import net.minecraft.init.Items;
@@ -69,7 +70,7 @@ public class WeaponToolRangeBase extends ItemBow {
       this.func_185043_a(new ResourceLocation("vinni"), new IItemPropertyGetter() {
          @SideOnly(Side.CLIENT)
          public float func_185085_a(ItemStack stack, @Nullable World worldIn, @Nullable EntityLivingBase entityIn) {
-            return SRPConfig.useVinniT ? 1.0F : 0.0F;
+            return 0.0F;
          }
       });
    }
@@ -119,6 +120,12 @@ public class WeaponToolRangeBase extends ItemBow {
                if (!worldIn.field_72995_K) {
                   ItemArrow itemarrow = (ItemArrow)(itemstack.func_77973_b() instanceof ItemArrow ? itemstack.func_77973_b() : Items.field_151032_g);
                   EntityArrow entityarrow = itemarrow.func_185052_a(worldIn, itemstack, entityplayer);
+                  if (entityarrow instanceof EntityTippedArrow) {
+                     EntityTippedArrow tipped = (EntityTippedArrow)entityarrow;
+                     tipped.func_184558_a(new PotionEffect(SRPPotions.BLEED_E, 200, 0, false, true));
+                     tipped.func_184558_a(new PotionEffect(SRPPotions.DOD_SMOKE_TRAIL_E, 200, 0, false, true));
+                  }
+
                   entityarrow.func_184547_a(entityplayer, entityplayer.field_70125_A, entityplayer.field_70177_z, 0.0F, f * 4.4F, 0.0F);
                   if (f == 1.0F) {
                      entityarrow.func_70243_d(true);
@@ -173,7 +180,7 @@ public class WeaponToolRangeBase extends ItemBow {
 
    public void func_77663_a(ItemStack stack, World worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
       super.func_77663_a(stack, worldIn, entityIn, itemSlot, isSelected);
-      if (!worldIn.field_72995_K && this.calling && SRPConfigSystems.useScent && worldIn.field_73012_v.nextInt(10) == 0 && entityIn.field_70173_aa % 40 == 0) {
+      if (!worldIn.field_72995_K && this.calling && SRPConfigSystems.useScent && worldIn.field_73012_v.nextInt(10) == 0 && entityIn.field_70173_aa % 40 == 0 && SRPSaveData.get(worldIn, 222).getDeveLevel() >= SRPConfigSystems.deveScentUse) {
          ((EntityLivingBase)entityIn).func_70690_d(new PotionEffect(SRPPotions.PREY_E, 1200, 0, false, false));
       }
 

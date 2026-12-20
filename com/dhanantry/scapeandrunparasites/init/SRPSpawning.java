@@ -1,6 +1,10 @@
 package com.dhanantry.scapeandrunparasites.init;
 
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanColony;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanHaveBodies;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanSpawn;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanSwim;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityParasiteBase;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityBanoAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityCanraAdapted;
@@ -11,7 +15,7 @@ import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityRanracAda
 import com.dhanantry.scapeandrunparasites.entity.monster.adapted.EntityShycoAdapted;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityOronco;
 import com.dhanantry.scapeandrunparasites.entity.monster.ancient.EntityTerla;
-import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCrux;
+import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityCruxA;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHeed;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHost;
 import com.dhanantry.scapeandrunparasites.entity.monster.crude.EntityHostII;
@@ -66,7 +70,6 @@ import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityE
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityJinjo;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityLencia;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityPheon;
-import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityTenn;
 import com.dhanantry.scapeandrunparasites.entity.monster.pure.preeminent.EntityVesta;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
@@ -74,8 +77,9 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
+import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasiteBase;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
@@ -84,13 +88,17 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.eventhandler.Event.Result;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public class SRPSpawning {
+   private static List<Biome.SpawnListEntry> PHASEMINUSONE;
    private static List<Biome.SpawnListEntry> PHASEZERO;
    private static List<Biome.SpawnListEntry> PHASEONE;
    private static List<Biome.SpawnListEntry> PHASETWO;
@@ -102,6 +110,12 @@ public class SRPSpawning {
    private static List<Biome.SpawnListEntry> PHASEEIGHT;
    private static List<Biome.SpawnListEntry> PHASENINE;
    private static List<Biome.SpawnListEntry> PHASETEN;
+   private static List<Biome.SpawnListEntry> LEVELONE;
+   private static List<Biome.SpawnListEntry> LEVELTWO;
+   private static List<Biome.SpawnListEntry> LEVELTHREE;
+   private static List<Biome.SpawnListEntry> LEVELFOUR;
+   public static boolean totalParasites;
+   private static final Logger SRP_LOG = LogManager.getLogger("srparasites");
 
    public static void init() {
       if (SRPConfig.allowMobs) {
@@ -154,7 +168,7 @@ public class SRPSpawning {
                addSpawn(0, EntityHost.class, 1, 1, biome, SRPConfigMobs.hostSpawnRate, SRPConfigMobs.hostEnabled);
                addSpawn(0, EntityHostII.class, 1, 1, biome, SRPConfigMobs.herdSpawnRate, SRPConfigMobs.herdEnabled);
                addSpawn(0, EntityHeed.class, 1, 1, biome, SRPConfigMobs.heedSpawnRate, SRPConfigMobs.heedEnabled);
-               addSpawn(0, EntityCrux.class, 1, 1, biome, SRPConfigMobs.cruxaSpawnRate, SRPConfigMobs.cruxaEnabled);
+               addSpawn(0, EntityCruxA.class, 1, 1, biome, SRPConfigMobs.cruxaSpawnRate, SRPConfigMobs.cruxaEnabled);
                addSpawn(0, EntityInhooS.class, 2, 5, biome, SRPConfigMobs.inhooSSpawnRate, SRPConfigMobs.inhooSEnabled);
                addSpawn(0, EntityInhooM.class, 2, 5, biome, SRPConfigMobs.inhooMSpawnRate, SRPConfigMobs.inhooMEnabled);
                addSpawn(0, EntityAlafha.class, 1, 1, biome, SRPConfigMobs.alafhaSpawnRate, SRPConfigMobs.alafhaEnabled);
@@ -175,6 +189,7 @@ public class SRPSpawning {
             }
          } else {
             String[] here = new String[4];
+            PHASEMINUSONE = new ArrayList();
             PHASEZERO = new ArrayList();
             PHASEONE = new ArrayList();
             PHASETWO = new ArrayList();
@@ -186,140 +201,44 @@ public class SRPSpawning {
             PHASEEIGHT = new ArrayList();
             PHASENINE = new ArrayList();
             PHASETEN = new ArrayList();
-            String[] entry = SRPConfigSystems.phaseSpawnEntryZero;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASEZERO.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryOne;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASEONE.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryTwo;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASETWO.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryThree;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASETHREE.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryFour;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASEFOUR.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryFive;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASEFIVE.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntrySix;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASESIX.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntrySeven;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASESEVEN.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryEight;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASEEIGHT.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryNine;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASENINE.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
-
-            entry = SRPConfigSystems.phaseSpawnEntryTen;
-
-            for(int i = 0; i < entry.length; ++i) {
-               if (entry[i] != null) {
-                  here = entry[i].split(";");
-                  int min = Integer.parseInt(here[1]);
-                  int max = Integer.parseInt(here[2]);
-                  int weight = Integer.parseInt(here[3]);
-                  PHASETEN.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
-               }
-            }
+            listInit(SRPConfigSystems.phaseSpawnEntryMinusne, PHASEMINUSONE);
+            listInit(SRPConfigSystems.phaseSpawnEntryZero, PHASEZERO);
+            listInit(SRPConfigSystems.phaseSpawnEntryOne, PHASEONE);
+            listInit(SRPConfigSystems.phaseSpawnEntryTwo, PHASETWO);
+            listInit(SRPConfigSystems.phaseSpawnEntryThree, PHASETHREE);
+            listInit(SRPConfigSystems.phaseSpawnEntryFour, PHASEFOUR);
+            listInit(SRPConfigSystems.phaseSpawnEntryFive, PHASEFIVE);
+            listInit(SRPConfigSystems.phaseSpawnEntrySix, PHASESIX);
+            listInit(SRPConfigSystems.phaseSpawnEntrySeven, PHASESEVEN);
+            listInit(SRPConfigSystems.phaseSpawnEntryEight, PHASEEIGHT);
+            listInit(SRPConfigSystems.phaseSpawnEntryNine, PHASENINE);
+            listInit(SRPConfigSystems.phaseSpawnEntryTen, PHASETEN);
+            LEVELONE = new ArrayList();
+            LEVELTWO = new ArrayList();
+            LEVELTHREE = new ArrayList();
+            LEVELFOUR = new ArrayList();
+            listInit(SRPConfigSystems.deveSpawnEntryUDOne, LEVELONE);
+            listInit(SRPConfigSystems.deveSpawnEntryUDTwo, LEVELTWO);
+            listInit(SRPConfigSystems.deveSpawnEntryUDThree, LEVELTHREE);
+            listInit(SRPConfigSystems.deveSpawnEntryUDFour, LEVELFOUR);
          }
 
       }
+   }
+
+   private static void listInit(String[] list, List<Biome.SpawnListEntry> in) {
+      String[] here = new String[4];
+
+      for(int i = 0; i < list.length; ++i) {
+         if (list[i] != null) {
+            here = list[i].split(";");
+            int min = Integer.parseInt(here[1]);
+            int max = Integer.parseInt(here[2]);
+            int weight = Integer.parseInt(here[3]);
+            in.add(new Biome.SpawnListEntry(EntityList.getClass(new ResourceLocation(here[0])), weight, min, max));
+         }
+      }
+
    }
 
    public static void removeInit() {
@@ -352,95 +271,214 @@ public class SRPSpawning {
       }
    }
 
-   public static List<Biome.SpawnListEntry> getSpawns(byte phase) {
-      switch (phase) {
-         case 0:
-            return PHASEZERO;
-         case 1:
-            return PHASEONE;
-         case 2:
-            return PHASETWO;
-         case 3:
-            return PHASETHREE;
-         case 4:
-            return PHASEFOUR;
-         case 5:
-            return PHASEFIVE;
-         case 6:
-            return PHASESIX;
-         case 7:
-            return PHASESEVEN;
-         case 8:
-            return PHASEEIGHT;
-         case 9:
-            return PHASENINE;
-         case 10:
-            return PHASETEN;
-         default:
+   public static List<Biome.SpawnListEntry> getSpawns(World world, int id, int phase, SRPSaveData data) {
+      if (phase == -2) {
+         return null;
+      } else if (data != null) {
+         if (world.field_73012_v.nextDouble() < SRPConfigSystems.deveMobChance && data.getDeveLevel() > 0) {
+            List<Biome.SpawnListEntry> spawnList = LEVELONE;
+            switch (data.getDeveLevel()) {
+               case 1:
+                  spawnList = LEVELONE;
+                  break;
+               case 2:
+                  spawnList = LEVELTWO;
+                  break;
+               case 3:
+                  spawnList = LEVELTHREE;
+                  break;
+               case 4:
+                  spawnList = LEVELFOUR;
+            }
+
+            if (!spawnList.isEmpty()) {
+               return spawnList;
+            }
+         }
+
+         int[] vaal = data.getDisloValues(id);
+         if (vaal[5] > 0) {
             return null;
+         } else {
+            if (vaal[14] > 0) {
+               phase += vaal[14];
+            }
+
+            switch (phase) {
+               case -1:
+                  return data.getEIVArea(id) > 0 ? PHASEMINUSONE : null;
+               case 0:
+                  return PHASEZERO;
+               case 1:
+                  return PHASEONE;
+               case 2:
+                  return PHASETWO;
+               case 3:
+                  return PHASETHREE;
+               case 4:
+                  return PHASEFOUR;
+               case 5:
+                  return PHASEFIVE;
+               case 6:
+                  return PHASESIX;
+               case 7:
+                  return PHASESEVEN;
+               case 8:
+                  return PHASEEIGHT;
+               case 9:
+                  return PHASENINE;
+               case 10:
+                  return PHASETEN;
+               default:
+                  return null;
+            }
+         }
+      } else {
+         return null;
       }
    }
 
    public static void initBiome() {
-      Biome biome = SRPBiomes.biomeInfested;
+      setBiomeSpawn(SRPConfigWorld.biomeOneSpawnEntry, SRPBiomes.biomeShrouded);
+      setBiomeSpawn(SRPConfigWorld.biomeThreeSpawnEntry, SRPBiomes.biomeHarlequin);
+   }
+
+   private static void setBiomeSpawn(String[] list, Biome biome) {
       String[] here = new String[5];
 
-      for(int i = 0; i < SRPConfigWorld.biomeSpawnEntry.length; ++i) {
-         if (SRPConfigWorld.biomeSpawnEntry[i] != null) {
-            here = SRPConfigWorld.biomeSpawnEntry[i].split(";");
+      for(int i = 0; i < list.length; ++i) {
+         if (list[i] != null) {
+            here = list[i].split(";");
             int min = Integer.parseInt(here[1]);
             int max = Integer.parseInt(here[2]);
             int weight = Integer.parseInt(here[3]);
             int type = Integer.parseInt(here[4]);
-            addSpawn(type, EntityList.getClass(new ResourceLocation(here[0])), min, max, biome, weight, true);
+            Class mob = EntityList.getClass(new ResourceLocation(here[0]));
+            addSpawn(type, mob, min, max, biome, weight, true);
          }
       }
 
    }
 
    public static void addSpawn(int type, Class<? extends EntityLiving> entity, int groupMin, int groupMax, Biome biome, int weight, boolean addSpawn) {
-      if (weight > 0 && addSpawn && type == 0) {
-         biome.func_76747_a(EnumCreatureType.MONSTER).add(new Biome.SpawnListEntry(entity, weight, groupMin, groupMax));
-      } else if (weight > 0 && addSpawn && type == 1) {
-         biome.func_76747_a(EnumCreatureType.CREATURE).add(new Biome.SpawnListEntry(entity, weight, groupMin, groupMax));
+      if (addSpawn && weight > 0) {
+         switch (type) {
+            case 0:
+               biome.func_76747_a(EnumCreatureType.MONSTER).add(new Biome.SpawnListEntry(entity, weight, groupMin, groupMax));
+               return;
+            case 1:
+               biome.func_76747_a(EnumCreatureType.CREATURE).add(new Biome.SpawnListEntry(entity, weight, groupMin, groupMax));
+               return;
+            case 2:
+               biome.func_76747_a(EnumCreatureType.WATER_CREATURE).add(new Biome.SpawnListEntry(entity, weight, groupMin, groupMax));
+               return;
+            default:
+         }
       }
-
    }
 
    @EventBusSubscriber(
       modid = "srparasites"
    )
    public static class DimensionHandler {
+      private static int mobClearCooldown = 0;
+
       @SubscribeEvent
       public static void onSpawn(LivingSpawnEvent.CheckSpawn event) {
          if (!(event.getEntity() instanceof EntityParasiteBase)) {
-            if (event.getEntity() instanceof EntityLivingBase && SRPConfigSystems.useEvolution && SRPSaveData.get(event.getWorld()).getEvolutionPhase(event.getWorld().field_73011_w.getDimension()) >= SRPConfigSystems.evolutionNoParasiteSpawnDenied) {
-               event.setResult(Result.DENY);
-               return;
+            if (event.getEntity() instanceof EntityLivingBase) {
+               if (SRPConfigSystems.useEvolution && SRPSaveData.get(event.getWorld(), 52).getEvolutionPhase(event.getWorld().field_73011_w.getDimension()) >= SRPConfigSystems.evolutionNoParasiteSpawnDenied) {
+                  event.setResult(Result.DENY);
+               }
+
+               if (SRPConfigWorld.coloniesActivated && SRPWorldData.get(event.getWorld()).nearestColonyPosition(event.getEntity().func_180425_c(), false) != null) {
+                  event.setResult(Result.DENY);
+               }
             }
          } else {
+            --mobClearCooldown;
             List<Entity> serverList = event.getEntity().field_70170_p.field_72996_f;
             int count = 0;
             int gnatCount = 0;
+            int worker = 0;
+            int waterParasites = 0;
+            int airParasites = 0;
 
-            for(int x = 0; x < serverList.size(); ++x) {
-               if (serverList.get(x) instanceof EntityParasiteBase) {
-                  ++count;
-               }
+            for(Entity entity : serverList) {
+               if (entity instanceof EntityParasiteBase) {
+                  if (entity instanceof EntityCanHaveBodies) {
+                     EntityCanHaveBodies bodies = (EntityCanHaveBodies)entity;
+                     if (bodies.getBodyNumber() == 0) {
+                        ++count;
+                     }
+                  } else {
+                     ++count;
+                     if (entity instanceof EntityAta) {
+                        ++gnatCount;
+                     }
 
-               if (serverList.get(x) instanceof EntityAta) {
-                  ++gnatCount;
+                     if (entity instanceof EntityCanSwim) {
+                        ++waterParasites;
+                     }
+
+                     if (entity instanceof EntityCanFly) {
+                        ++airParasites;
+                     }
+
+                     if (entity instanceof EntityKol) {
+                        ++worker;
+                     }
+                  }
                }
             }
 
-            int players = event.getEntity().field_70170_p.field_73010_i.size();
-            players *= SRPConfig.worldMobCapPlusPlayer;
+            int players = event.getEntity().field_70170_p.field_73010_i.size() * SRPConfig.worldMobCapPlusPlayer;
+            if (count > SRPConfig.worldSpawningMobCap + players) {
+               SRPSpawning.totalParasites = false;
+               event.setResult(Result.DENY);
+               if (count > (SRPConfig.worldSpawningMobCap + players) * 6 && mobClearCooldown <= 0 && SRPConfig.mobCleanerEnabled) {
+                  SRPSpawning.SRP_LOG.warn("SOO MANY PARASITES!!! If you see this logging message, it means an unusual amount of parasites have spawned in the world. This is likely due to a bug or an issue with the mod or an addon you have installed. Excess parasites will be removed as a result, THIS IS INTENDED.");
+                  mobClearCooldown = 50;
+                  List<EntityParasiteBase> list = new ArrayList();
+
+                  for(Entity entity : serverList) {
+                     if (entity instanceof EntityParasiteBase) {
+                        list.add((EntityParasiteBase)entity);
+                     }
+                  }
+
+                  list.sort(Comparator.comparingDouble((e) -> (double)(e.field_70130_N + e.field_70131_O)).thenComparingInt((e) -> e.field_70173_aa));
+
+                  for(Entity entity : serverList) {
+                     if (entity instanceof EntityParasiteBase) {
+                        entity.func_70106_y();
+                        --count;
+                        if (count < (SRPConfig.worldSpawningMobCap + players) * 3) {
+                           return;
+                        }
+                     }
+                  }
+               }
+
+               return;
+            }
+
             if (event.getEntity() instanceof EntityAta && gnatCount > SRPConfig.worldGnatCap) {
                event.setResult(Result.DENY);
                return;
             }
 
-            if (count > SRPConfig.worldMobCap + players) {
+            if (event.getEntity() instanceof EntityKol && worker > 10) {
+               event.setResult(Result.DENY);
+               return;
+            }
+
+            if (waterParasites > SRPConfig.worldWaterCap && event.getEntity() instanceof EntityCanSwim) {
+               event.setResult(Result.DENY);
+               return;
+            }
+
+            if (airParasites > SRPConfig.worldAirCap && event.getEntity() instanceof EntityCanFly) {
                event.setResult(Result.DENY);
                return;
             }
@@ -452,37 +490,21 @@ public class SRPSpawning {
                   inv = true;
                }
 
-               int[] var7 = SRPConfig.blackListedDimensions;
-               int var8 = var7.length;
-               int var9 = 0;
-
-               while(true) {
-                  label108: {
-                     if (var9 < var8) {
-                        int i = var7[var9];
-                        if (!SRPConfig.blackListedDimensionsWhite) {
-                           if (i == event.getWorld().field_73011_w.getDimension()) {
-                              event.setResult(Result.DENY);
-                              return;
-                           }
-                           break label108;
-                        }
-
-                        if (i != event.getWorld().field_73011_w.getDimension()) {
-                           break label108;
-                        }
-
+               for(int i : SRPConfig.blackListedDimensions) {
+                  if (SRPConfig.blackListedDimensionsWhite) {
+                     if (i == event.getWorld().field_73011_w.getDimension()) {
                         flagI = true;
+                        break;
                      }
-
-                     if (inv && !flagI) {
-                        event.setResult(Result.DENY);
-                        return;
-                     }
-                     break;
+                  } else if (i == event.getWorld().field_73011_w.getDimension()) {
+                     event.setResult(Result.DENY);
+                     return;
                   }
+               }
 
-                  ++var9;
+               if (inv && !flagI) {
+                  event.setResult(Result.DENY);
+                  return;
                }
             }
 
@@ -494,40 +516,28 @@ public class SRPSpawning {
                }
 
                SRPWorldData data = SRPWorldData.get(parasite.field_70170_p);
-               parasite.setCreatedPhase(SRPSaveData.get(parasite.field_70170_p).getEvolutionPhase(parasite.field_70170_p.field_73011_w.getDimension()));
-               if (SRPSaveData.get(parasite.field_70170_p).getEvolutionPhase(parasite.field_70170_p.field_73011_w.getDimension()) <= -1) {
-                  event.setResult(Result.DENY);
-                  return;
-               }
-
-               if (parasite.getParasiteIDRegister() == 90) {
-                  if (!SRPConfigWorld.coloniesActivated) {
+               SRPSaveData sopa = SRPSaveData.get(parasite.field_70170_p, 51);
+               parasite.setCreatedPhase(sopa.getEvolutionPhase(parasite.field_70170_p.field_73011_w.getDimension()), sopa.getDeveLevel());
+               if (SRPConfigSystems.useEvolution && !SRPConfigSystems.phaseCustomSpawner) {
+                  if (sopa.getEvolutionPhase(parasite.field_70170_p.field_73011_w.getDimension()) <= -1) {
                      event.setResult(Result.DENY);
-                  }
-
-                  BlockPos origin = data.nearestColonyPosition(parasite.func_180425_c(), false);
-                  if (origin != null) {
-                     EntityTenn kol = (EntityTenn)parasite;
                      return;
                   }
 
-                  event.setResult(Result.DENY);
-                  return;
+                  if (!canSpawninPhase(sopa.getEvolutionPhase(parasite.field_70170_p.field_73011_w.getDimension()), sopa.getDeveLevel(), parasite)) {
+                     event.setResult(Result.DENY);
+                     return;
+                  }
                }
 
-               if (SRPConfigSystems.useEvolution && !SRPConfigSystems.phaseCustomSpawner && !canSpawninPhase(SRPSaveData.get(parasite.field_70170_p).getEvolutionPhase(parasite.field_70170_p.field_73011_w.getDimension()), parasite)) {
-                  event.setResult(Result.DENY);
-                  return;
-               }
-
-               if (checkEvoLock(parasite.getParasiteIDRegister(), SRPSaveData.get(parasite.field_70170_p)) || checkColoLock(parasite.getParasiteIDRegister(), data, parasite)) {
+               if (checkEvoLock(parasite.getParasiteIDRegister(), sopa) || checkColoLock(parasite.getParasiteIDRegister(), data, parasite)) {
                   event.setResult(Result.DENY);
                   return;
                }
 
                if (parasite instanceof EntityCanSpawn) {
                   EntityCanSpawn parasiteSus = (EntityCanSpawn)parasite;
-                  if (SRPSaveData.get(parasite.field_70170_p).getNumberIDDataSpawn(parasiteSus.getIDSpawn()) < parasiteSus.canSpawnByIDData()) {
+                  if (sopa.getNumberIDDataSpawn(parasiteSus.getIDSpawn()) < parasiteSus.canSpawnByIDData()) {
                      event.setResult(Result.DENY);
                      return;
                   }
@@ -537,7 +547,7 @@ public class SRPSpawning {
 
       }
 
-      private static boolean canSpawninPhase(byte evPhase, EntityParasiteBase parasite) {
+      private static boolean canSpawninPhase(int evPhase, int levelUD, EntityParasiteBase parasite) {
          byte type = parasite.getParasiteType();
          switch (evPhase) {
             case -1:
@@ -598,7 +608,6 @@ public class SRPSpawning {
                }
          }
 
-         parasite.setCreatedPhase(evPhase);
          return true;
       }
 
@@ -606,7 +615,27 @@ public class SRPSpawning {
          return data.checkParasiteID(in);
       }
 
-      private static boolean checkColoLock(int in, SRPWorldData data, EntityParasiteBase para) {
+      private static boolean checkColoLock(int in, SRPWorldData data, EntityParasiteBase parasite) {
+         if (parasite instanceof EntityCanColony) {
+            if (!SRPConfigWorld.coloniesActivated) {
+               return true;
+            }
+
+            int points = data.totalColonyPoints(0);
+            if (points <= 0) {
+               return true;
+            }
+
+            BlockPos origin = data.nearestColonyPosition(parasite.func_180425_c(), false);
+            if (origin == null) {
+               if (((EntityCanColony)parasite).onlySpawnInside()) {
+                  return true;
+               }
+            } else if (!((EntityCanColony)parasite).onlySpawnInside()) {
+               return true;
+            }
+         }
+
          int points = data.totalColonyPoints(0);
          String[] here = new String[2];
          int id = 0;
@@ -616,16 +645,12 @@ public class SRPSpawning {
             here = SRPConfigWorld.preeValues[i].split(";");
             id = Integer.parseInt(here[0]);
             if (id == in) {
-               if (para.field_70170_p.func_180494_b(para.func_180425_c()) instanceof BiomeParasite) {
+               if (parasite.field_70170_p.func_180494_b(parasite.func_180425_c()) instanceof BiomeParasiteBase) {
                   return SRPConfigWorld.preeValuesBiome;
                }
 
                req = Integer.parseInt(here[1]);
-               if (points >= req) {
-                  return false;
-               }
-
-               return true;
+               return points < req;
             }
          }
 

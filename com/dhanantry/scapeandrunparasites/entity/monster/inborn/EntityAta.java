@@ -14,6 +14,7 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
@@ -32,7 +33,6 @@ import net.minecraft.pathfinding.PathNavigate;
 import net.minecraft.pathfinding.PathNavigateClimber;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
@@ -55,6 +55,7 @@ public class EntityAta extends EntityParasiteBase {
          }, SRPConfig.pureSneakPen, SRPConfig.pureInviPen));
       }
 
+      this.attackSpeedT = 6;
    }
 
    public int getParasiteIDRegister() {
@@ -66,7 +67,7 @@ public class EntityAta extends EntityParasiteBase {
       this.setskillLeapValues(0.4F, (double)1.0F, 0);
       this.field_70715_bh.func_75776_a(1, new EntityAIHurtByTarget(this, false, new Class[0]));
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.12));
-      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F, 6));
+      this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)-1.0F));
       this.field_70714_bg.func_75776_a(3, new EntityAILeapAtTarget(this, 0.4F));
       this.field_70714_bg.func_75776_a(8, new EntityAILookIdle(this));
    }
@@ -91,7 +92,7 @@ public class EntityAta extends EntityParasiteBase {
       this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a((double)32.0F);
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       return false;
    }
 
@@ -115,6 +116,7 @@ public class EntityAta extends EntityParasiteBase {
          SRPMain.network.sendToAll(new SRPPacketParticle(this.field_70165_t, this.field_70163_u, this.field_70161_v, 0.5F, 0.5F, (byte)10));
          SRPMain.network.sendToAll(new SRPPacketParticle(this.field_70165_t, this.field_70163_u, this.field_70161_v, 0.5F, 0.5F, (byte)10));
          SRPMain.network.sendToAll(new SRPPacketParticle(this.field_70165_t, this.field_70163_u, this.field_70161_v, 0.5F, 0.5F, (byte)10));
+         this.func_184185_a(SRPSounds.BUTHOL_BOOM, 0.3F, (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.2F + 1.0F);
          SRPPotions.applyStackPotion(SRPPotions.VIRA_E, (EntityLivingBase)entityIn, 120, 2);
          this.func_70106_y();
       }
@@ -194,8 +196,8 @@ public class EntityAta extends EntityParasiteBase {
       super.func_70645_a(cause);
    }
 
-   public static void registerFixesMudo(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityAta.class);
+   protected boolean onDeathDislo(DamageSource cause) {
+      return false;
    }
 
    protected SoundEvent func_184639_G() {

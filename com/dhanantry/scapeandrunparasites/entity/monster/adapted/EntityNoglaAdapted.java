@@ -3,6 +3,7 @@ package com.dhanantry.scapeandrunparasites.entity.monster.adapted;
 import com.dhanantry.scapeandrunparasites.SRPMain;
 import com.dhanantry.scapeandrunparasites.entity.EntityBody;
 import com.dhanantry.scapeandrunparasites.entity.EntityDamage;
+import com.dhanantry.scapeandrunparasites.entity.EntityHitbox;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackMeleeStatus;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIBlockResidue;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIEvade;
@@ -25,21 +26,19 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIHurtByTarget;
-import net.minecraft.entity.ai.EntityAIWanderAvoidWater;
 import net.minecraft.init.MobEffects;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
@@ -52,6 +51,7 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
    private EntityBody rightTendril;
    private float leftTendrilHealth;
    private float rightTendrilHealth;
+   private EntityHitbox head;
    private int attacking;
    private double targetX;
    private double targetY;
@@ -66,6 +66,8 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
       this.rightTendril = new EntityBody(this, 0.6F, 2.0F, 1.0F, 0.9F, 0.9F, -1, 2, true);
       this.leftTendrilHealth = (float)((double)this.func_110138_aP() * SRPConfig.tendrilHealth);
       this.rightTendrilHealth = (float)((double)this.func_110138_aP() * SRPConfig.tendrilHealth);
+      this.head = new EntityHitbox(this, 1.6F, 1.35F, 1.9F, 0.9F, 0.9F, 1.25F);
+      this.hitboxes = new EntityHitbox[]{this.head};
       this.skillCharge = false;
    }
 
@@ -78,14 +80,13 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
       this.field_70714_bg.func_75776_a(0, new EntityAISwimmingDiving(this, 0.11));
       this.field_70714_bg.func_75776_a(2, new EntityAIWaterLeapAtTargetStatus(this, 0.7F, (double)1.5F, 3, 20, 0));
       this.field_70714_bg.func_75776_a(3, new EntityAIAttackMeleeStatus(this, 1.3, false, (double)8.0F));
-      this.field_70714_bg.func_75776_a(7, new EntityAIWanderAvoidWater(this, (double)1.0F));
       this.field_70714_bg.func_75776_a(2, new EntityAISkill(this, 40, 32, 8, true, 1));
       if (SRPConfig.parasiteGenResidue) {
          this.field_70714_bg.func_75776_a(9, new EntityAIBlockResidue(this, 2));
       }
 
       this.field_70714_bg.func_75776_a(6, new EntityAIGetFollowers(this, 3, 32));
-      this.field_70714_bg.func_75776_a(2, new EntityAIEvade(this, 25, 10, 4));
+      this.field_70714_bg.func_75776_a(2, new EntityAIEvade(this, 25, 10, (double)4.0F));
    }
 
    protected void func_110147_ax() {
@@ -110,7 +111,7 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && entityIn instanceof EntityLivingBase) {
          ((EntityLivingBase)entityIn).func_70690_d(new PotionEffect(MobEffects.field_76436_u, 120, 1));
@@ -202,10 +203,6 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
 
    }
 
-   public static void registerFixesNogla(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityNoglaAdapted.class);
-   }
-
    protected SoundEvent func_184639_G() {
       return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.ANOGLA_GROWL;
    }
@@ -228,7 +225,7 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {
-      this.func_184185_a(SRPSounds.MONSTER_STEP, 0.15F, 1.0F);
+      this.func_184185_a(SRPSounds.HEAVY_STEPS_TWO, 0.15F, 1.0F);
    }
 
    public void func_70106_y() {
@@ -346,8 +343,8 @@ public class EntityNoglaAdapted extends EntityPAdapted implements EntityBodyPart
       if (this.attacking < 20) {
          this.field_70170_p.func_72960_a(this, (byte)100);
          if (this.attacking == 2) {
-            float v = (this.field_70146_Z.nextFloat() - this.field_70146_Z.nextFloat()) * 0.4F + 2.0F;
-            this.func_184185_a(this.func_184601_bQ(DamageSource.field_76377_j), 4.0F, v);
+            float v = this.field_70146_Z.nextFloat() * 0.4F + 1.0F;
+            this.func_184185_a(SRPSounds.ATTACKNOGLA, 4.0F, v);
          }
 
          EntityLivingBase entitylivingbase = this.func_70638_az();

@@ -7,7 +7,6 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.gen.feature.WorldGenerator;
@@ -37,7 +36,7 @@ public class WorldGenStructure extends WorldGenerator {
       if (template != null) {
          IBlockState state = world.func_180495_p(pos);
          world.func_184138_a(pos, state, state, 3);
-         PlacementSettings setting = (new PlacementSettings()).func_186218_a((ChunkPos)null).func_186222_a(false).func_186226_b(false).func_186214_a(Mirror.NONE).func_186220_a(Rotation.NONE);
+         PlacementSettings setting = (new PlacementSettings()).func_186214_a(Mirror.NONE).func_186220_a(Rotation.NONE);
          template.func_186260_a(world, pos, setting);
       }
 

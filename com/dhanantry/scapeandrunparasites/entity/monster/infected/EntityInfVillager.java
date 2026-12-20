@@ -18,9 +18,9 @@ import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
+import javax.annotation.Nonnull;
 import net.minecraft.block.Block;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -34,7 +34,6 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
@@ -133,7 +132,7 @@ public class EntityInfVillager extends EntityPInfected implements EntityCanMelt 
 
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
       if (flag && this.field_70146_Z.nextDouble() < (double)SRPConfig.infectedBleedingChance && entityIn instanceof EntityLivingBase) {
          SRPPotions.applyStackPotion(SRPPotions.BLEED_E, (EntityLivingBase)entityIn, 100, 0);
@@ -211,10 +210,6 @@ public class EntityInfVillager extends EntityPInfected implements EntityCanMelt 
       return 1.73F;
    }
 
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityInfVillager.class);
-   }
-
    protected SoundEvent func_184639_G() {
       return this.getParasiteStatus() != 0 ? SRPSounds.MOBSILENCE : SRPSounds.INFECTEDHUMAN_GROWL;
    }
@@ -231,8 +226,8 @@ public class EntityInfVillager extends EntityPInfected implements EntityCanMelt 
       return SoundEvents.field_187939_hm;
    }
 
-   public EntityPFeral getFeral() {
-      return new EntityFerVillager(this.field_70170_p);
+   public EntityPFeral getFeral(World in) {
+      return new EntityFerVillager(in);
    }
 
    protected void func_180429_a(BlockPos pos, Block blockIn) {

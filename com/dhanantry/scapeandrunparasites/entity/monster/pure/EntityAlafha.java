@@ -6,6 +6,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIAttackProjectile;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightAttack;
 import com.dhanantry.scapeandrunparasites.entity.ai.EntityAIFlightLimits;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityBodyParts;
+import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanFly;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanShoot;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCanSummon;
 import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityCutomAttack;
@@ -20,7 +21,6 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import java.util.Random;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.MoverType;
@@ -36,13 +36,12 @@ import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.World;
 
-public class EntityAlafha extends EntityPPure implements EntityBodyParts, EntityCutomAttack, EntityCanShoot {
+public class EntityAlafha extends EntityPPure implements EntityBodyParts, EntityCutomAttack, EntityCanShoot, EntityCanFly {
    private EntityBody head;
    protected static final DataParameter<Byte> VEX_FLAGS;
 
@@ -173,10 +172,6 @@ public class EntityAlafha extends EntityPPure implements EntityBodyParts, Entity
    protected void func_70088_a() {
       super.func_70088_a();
       this.field_70180_af.func_187214_a(VEX_FLAGS, (byte)0);
-   }
-
-   public static void registerFixesAlafha(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityAlafha.class);
    }
 
    private boolean getVexFlag(int mask) {

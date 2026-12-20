@@ -1,79 +1,38 @@
 package com.dhanantry.scapeandrunparasites.util;
 
 import com.dhanantry.scapeandrunparasites.SRPMain;
-import com.dhanantry.scapeandrunparasites.block.BlockBase;
-import com.dhanantry.scapeandrunparasites.block.BlockInfestedBush;
-import com.dhanantry.scapeandrunparasites.block.BlockInfestedRubble;
-import com.dhanantry.scapeandrunparasites.block.BlockInfestedStain;
-import com.dhanantry.scapeandrunparasites.block.BlockParasiteBush;
-import com.dhanantry.scapeandrunparasites.block.BlockParasiteRubble;
-import com.dhanantry.scapeandrunparasites.block.BlockParasiteSapling;
-import com.dhanantry.scapeandrunparasites.block.BlockParasiteStain;
-import com.dhanantry.scapeandrunparasites.block.IMetaName;
-import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPStationaryArchitect;
-import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.nexus.EntityVenkrol;
-import com.dhanantry.scapeandrunparasites.init.SRPBiomes;
-import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
+import com.dhanantry.scapeandrunparasites.block.BlockParasiteSpreading;
 import com.dhanantry.scapeandrunparasites.init.SRPPotions;
-import com.dhanantry.scapeandrunparasites.network.SRPPacketBiomeChange;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
-import com.dhanantry.scapeandrunparasites.util.config.SRPConfigMobs;
+import com.dhanantry.scapeandrunparasites.network.SRPCommandDislodgment;
+import com.dhanantry.scapeandrunparasites.network.SRPCommandEvolution;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.dhanantry.scapeandrunparasites.world.SRPSaveData;
 import com.dhanantry.scapeandrunparasites.world.SRPWorldData;
-import com.dhanantry.scapeandrunparasites.world.biome.BiomeParasite;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBall;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBigBall;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteBush;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteColonyCore;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteMouth;
 import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteNodeCore;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteSpine;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTallFlower;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTenFlower;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTree;
-import com.dhanantry.scapeandrunparasites.world.gen.feature.WorldGenParasiteTreeThin;
-import java.util.List;
+import java.util.ArrayList;
 import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBreakable;
-import net.minecraft.block.BlockBush;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.BlockHorizontal;
 import net.minecraft.block.BlockOre;
 import net.minecraft.block.BlockTNT;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
-import net.minecraft.init.Biomes;
-import net.minecraft.init.Blocks;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.EnumDifficulty;
-import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.Biome;
-import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraftforge.common.IPlantable;
 
 public class ParasiteEventWorld {
-   public static int blockInfestedCount;
-   public static int blockParasiteCount;
+   public static int disloCool;
 
-   public static int getTimer(int meta) {
-      int timer = 40;
-      if (meta == 1) {
-         timer = 20 * SRPConfigMobs.venkrolBlockTime;
-      } else if (meta == 2) {
-         timer = 20 * SRPConfigMobs.venkrolsiiBlockTime;
-      } else if (meta == 3) {
-         timer = 20 * SRPConfigMobs.venkrolsiiiBlockTime;
-      }
-
-      return timer;
-   }
-
-   private static boolean blockException(World worldIn, BlockPos pos, Block block, IBlockState state, String[] list, boolean invert, float maxHardness) {
+   public static boolean blockException(World worldIn, BlockPos pos, Block block, IBlockState state, String[] list, boolean invert, float maxHardness) {
       float bHard = state.func_185887_b(worldIn, pos);
       if (block instanceof BlockBreakable && state.func_185904_a() == Material.field_151588_w) {
          return false;
@@ -92,55 +51,12 @@ public class ParasiteEventWorld {
       return SRPConfigWorld.nodesActivated && SRPConfigWorld.biomeRegster ? SRPWorldData.get(worldIn).nearestHeartAge(pos, spread, 0) : -1;
    }
 
-   public static void SpreadBiome(World worldIn, BlockPos pos, int age) {
-      if (SRPConfigWorld.nodesActivated && SRPConfigWorld.biomeRegster) {
-         SRPWorldData data = SRPWorldData.get(worldIn);
-         int distance = data.getDistanceSpreadByAge(age, false);
-
-         for(int x = pos.func_177958_n() - 4; x <= pos.func_177958_n() + 4; ++x) {
-            for(int z = pos.func_177952_p() - 4; z <= pos.func_177952_p() + 4; ++z) {
-               BlockPos convert = new BlockPos(x, pos.func_177956_o(), z);
-               if (data.isInRangeOfHeart(convert, (double)distance) != -1 && !ParasiteEventEntity.checkName(worldIn.func_180494_b(convert).getRegistryName().toString(), SRPConfigWorld.biomeBlackList, SRPConfigWorld.biomeBlackListInverted)) {
-                  positionToParasiteBiome(worldIn, convert);
-                  SRPMain.network.sendToDimension(new SRPPacketBiomeChange(convert, true), worldIn.field_73011_w.getDimension());
-               }
-            }
-         }
-
-      }
+   public static int canBiomeStillExistType(World worldIn, BlockPos pos, boolean spread) {
+      return SRPConfigWorld.nodesActivated && SRPConfigWorld.biomeRegster ? SRPWorldData.get(worldIn).nearestHeartType(pos, spread, 0) : -1;
    }
 
-   public static void positionToParasiteBiome(World worldIn, BlockPos pos) {
-      int inChunkX = pos.func_177958_n() & 15;
-      int inChunkZ = pos.func_177952_p() & 15;
-      worldIn.func_175726_f(pos).func_76605_m()[inChunkZ << 4 | inChunkX] = (byte)Biome.func_185362_a(SRPBiomes.biomeInfested);
-   }
-
-   public static void killBiome(World worldIn, BlockPos pos, int range) {
-      SRPWorldData data = SRPWorldData.get(worldIn);
-      int worldTime = 0;
-
-      for(int x = pos.func_177958_n() - range; x <= pos.func_177958_n() + range; ++x) {
-         for(int z = pos.func_177952_p() - range; z <= pos.func_177952_p() + range; ++z) {
-            int age = data.nearestHeartAge(pos, true, worldTime);
-            data.getDistanceSpreadByAge(age, false);
-            BlockPos convert = new BlockPos(x, pos.func_177956_o(), z);
-            if (worldIn.func_180494_b(convert) instanceof BiomeParasite) {
-               positionToBiome(worldIn, convert);
-               SRPMain.network.sendToDimension(new SRPPacketBiomeChange(convert, false), worldIn.field_73011_w.getDimension());
-            }
-         }
-      }
-
-   }
-
-   public static void positionToBiome(World worldIn, BlockPos pos) {
-      int inChunkX = pos.func_177958_n() & 15;
-      int inChunkZ = pos.func_177952_p() & 15;
-      worldIn.func_175726_f(pos).func_76605_m()[inChunkZ << 4 | inChunkX] = (byte)Biome.func_185362_a(Biomes.field_76772_c);
-   }
-
-   public static int placeHeartInWorld(World worldIn, BlockPos pos) {
+   public static int placeHeartInWorld(World worldIn, BlockPos pos, int type) {
+      type = 0;
       if (!SRPConfigWorld.nodesActivated) {
          return 3;
       } else if (!SRPConfigWorld.biomeRegster) {
@@ -153,8 +69,9 @@ public class ParasiteEventWorld {
             return 5;
          } else {
             SRPWorldData data = SRPWorldData.get(worldIn);
+            SRPSaveData dataS = SRPSaveData.get(worldIn, 73);
             if (SRPConfigSystems.useEvolution) {
-               if (SRPSaveData.get(worldIn).getEvolutionPhase(worldIn.field_73011_w.getDimension()) < SRPConfigSystems.evolutionNodeUnlock) {
+               if (dataS.getEvolutionPhase(worldIn.field_73011_w.getDimension()) < SRPConfigSystems.evolutionNodeUnlock && dataS.getDeveLevel() < SRPConfigSystems.deveNodesUse) {
                   return 6;
                }
             } else if (!SRPConfigWorld.venkrolNode) {
@@ -165,11 +82,11 @@ public class ParasiteEventWorld {
             if (pos == null) {
                return 7;
             } else {
-               int key = data.setNode(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p());
+               int key = data.setNode(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p(), type);
                if (key == 1) {
-                  WorldGenParasiteNodeCore gen = new WorldGenParasiteNodeCore(false, 1);
+                  WorldGenParasiteNodeCore gen = new WorldGenParasiteNodeCore(false, 1, type);
                   gen.func_180709_b(worldIn, new Random(), pos);
-                  SpreadBiome(worldIn, pos, 1);
+                  BlockParasiteSpreading.SpreadBiome(worldIn, pos, 1, type);
                   ParasiteEventEntity.alertAllPlayerDim(worldIn, SRPConfigWorld.nodeWarning, 100);
                   return 1;
                } else {
@@ -200,7 +117,12 @@ public class ParasiteEventWorld {
    public static boolean removeHeartInWorld(World worldIn, BlockPos pos) {
       if (SRPConfigWorld.nodesActivated && SRPConfigWorld.biomeRegster) {
          SRPWorldData data = SRPWorldData.get(worldIn);
-         return data.removeNode(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p());
+         if (data.removeNode(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p())) {
+            setDisloWorldPhase(worldIn, SRPAttributes.EVENTPARANODEC, SRPConfigSystems.chanceEventParaNodeC, 0, (BlockPos)null);
+            return true;
+         } else {
+            return false;
+         }
       } else {
          return false;
       }
@@ -216,442 +138,11 @@ public class ParasiteEventWorld {
       return data.totalNodePoints(0);
    }
 
-   public static void canInfestBlock(World worldIn, BlockPos pos, Random rand, int stage, boolean fromVenkrol) {
-      if (blockInfestedCount <= SRPConfig.BlockInfestedLimit) {
-         if (worldIn.func_175659_aa() != EnumDifficulty.PEACEFUL) {
-            int covertedBlocks = 0;
-            int pivot = 0;
-            int range = SRPConfigMobs.venkrolsiiiRange - 1;
-            int rangeY = SRPConfigMobs.venkrolsiiiRangeY;
-            AxisAlignedBB axisalignedbb = (new AxisAlignedBB((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p(), (double)(pos.func_177958_n() + 1), (double)(pos.func_177956_o() + 1), (double)(pos.func_177952_p() + 1))).func_72314_b((double)range, (double)rangeY, (double)range);
-            List<EntityPStationaryArchitect> moblist = worldIn.func_72872_a(EntityPStationaryArchitect.class, axisalignedbb);
-            if (fromVenkrol) {
-               if (moblist.isEmpty() && stage < 4) {
-                  if (worldIn.field_73012_v.nextDouble() < SRPConfigSystems.rsVenkrolEmpty && stage != 1 && (worldIn.func_180495_p(pos.func_177984_a()).func_177230_c() == Blocks.field_150350_a || worldIn.func_180495_p(pos.func_177984_a()).func_177230_c() instanceof BlockBush)) {
-                     if (worldIn.func_175724_o(pos.func_177984_a()) > 0.46666667F && stage < 4) {
-                        return;
-                     }
-
-                     if (worldIn.func_175642_b(EnumSkyBlock.BLOCK, pos.func_177984_a()) > 7 && stage < 4) {
-                        return;
-                     }
-
-                     EntityVenkrol out = new EntityVenkrol(worldIn);
-                     out.func_70012_b((double)pos.func_177958_n(), (double)(pos.func_177956_o() + 1), (double)pos.func_177952_p(), 0.0F, 0.0F);
-                     worldIn.func_72838_d(out);
-                     out.cannotDespawn(true);
-                  }
-
-                  return;
-               }
-
-               if (!moblist.isEmpty() && stage < 4) {
-                  int flagV = 0;
-
-                  for(EntityPStationaryArchitect mob : moblist) {
-                     if (mob.func_70644_a(SRPPotions.PIVOT_E)) {
-                        pivot = Math.max(mob.func_70660_b(SRPPotions.PIVOT_E).func_76458_c() + 1, pivot);
-                     }
-
-                     if (mob.getStageV() >= stage && flagV != 2) {
-                        flagV = 0;
-                        BlockPos venPos = mob.func_180425_c();
-                        if (worldIn.func_175724_o(venPos.func_177984_a()) < (float)SRPConfigSystems.rsBlockLight / 15.0F && stage < 4) {
-                           ++flagV;
-                        }
-
-                        if (worldIn.func_175642_b(EnumSkyBlock.BLOCK, venPos.func_177984_a()) < SRPConfigSystems.rsBlockLight && stage < 4) {
-                           ++flagV;
-                        }
-                     }
-                  }
-
-                  if (flagV < 2) {
-                     return;
-                  }
-               }
-            }
-
-            for(int dir = 0; dir <= 5; ++dir) {
-               BlockPos helper = directionToSpread(pos, dir);
-               IBlockState lookingState = worldIn.func_180495_p(helper);
-               Material mat = lookingState.func_185904_a();
-               Block lookingBlock = lookingState.func_177230_c();
-               if (!(lookingBlock instanceof IMetaName)) {
-                  if (lookingBlock.isWood(worldIn, helper) && stage <= 3) {
-                     ++covertedBlocks;
-                     worldIn.func_175656_a(helper, SRPBlocks.InfestedTrunk.func_176223_P());
-                  }
-
-                  if (!blockException(worldIn, helper, lookingBlock, lookingState, SRPConfigSystems.blockBList, SRPConfigSystems.blockBListWhite, SRPConfigSystems.rsBlockIMaxH) || stage > 3) {
-                     if (lookingBlock instanceof BlockBase) {
-                        if (lookingBlock != SRPBlocks.BiomeHeart && lookingBlock != SRPBlocks.ColonyHeart) {
-                           if (mat == Material.field_151578_c) {
-                              int lookM = lookingBlock.func_176201_c(lookingState);
-                              if (stage < 4 || lookM > 1 && stage != 5) {
-                                 if (lookM < stage && stage < 4) {
-                                    worldIn.func_175656_a(helper, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, stage));
-                                 }
-                              } else {
-                                 worldIn.func_175656_a(helper, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, stage));
-                                 worldIn.func_175654_a(helper, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, stage).func_177230_c(), 40, 5);
-                              }
-                           } else if (mat == Material.field_151576_e) {
-                              int lookM = lookingBlock.func_176201_c(lookingState);
-                              if (stage < 4 || lookM > 1 && stage != 5) {
-                                 if (lookM < stage && stage < 4 && stage >= 2) {
-                                    worldIn.func_175656_a(helper, SRPBlocks.InfestedRubble.func_176223_P().func_177226_a(BlockInfestedRubble.STAGE, stage));
-                                 }
-                              } else {
-                                 worldIn.func_175656_a(helper, SRPBlocks.InfestedRubble.func_176223_P().func_177226_a(BlockInfestedRubble.STAGE, stage));
-                                 worldIn.func_175654_a(helper, SRPBlocks.InfestedRubble.func_176223_P().func_177226_a(BlockInfestedRubble.STAGE, stage).func_177230_c(), 40, 5);
-                              }
-                           }
-                        }
-                     } else if (stage < 4) {
-                        if (mat != Material.field_151578_c && mat != Material.field_151577_b) {
-                           if (mat == Material.field_151595_p) {
-                              worldIn.func_175656_a(helper, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, stage));
-                              ++covertedBlocks;
-                              spawnGenFeatureInfested(worldIn, helper.func_177984_a(), rand);
-                              spawnGenRoofInfested(worldIn, helper.func_177977_b(), rand);
-                           } else if (mat == Material.field_151576_e) {
-                              if (stage >= 2) {
-                                 worldIn.func_175656_a(helper, SRPBlocks.InfestedRubble.func_176223_P().func_177226_a(BlockInfestedRubble.STAGE, stage));
-                                 ++covertedBlocks;
-                                 spawnGenFeatureInfested(worldIn, helper.func_177984_a(), rand);
-                                 spawnGenRoofInfested(worldIn, helper.func_177977_b(), rand);
-                              }
-                           } else if (mat == Material.field_151585_k) {
-                           }
-                        } else {
-                           worldIn.func_175656_a(helper, SRPBlocks.InfestedStain.func_176223_P().func_177226_a(BlockInfestedStain.STAGE, stage));
-                           ++covertedBlocks;
-                           spawnGenFeatureInfested(worldIn, helper.func_177984_a(), rand);
-                           spawnGenRoofInfested(worldIn, helper.func_177977_b(), rand);
-                        }
-                     }
-                  }
-               }
-            }
-
-            if (stage >= 4) {
-               if (worldIn.func_180495_p(pos).func_177230_c() == SRPBlocks.InfestedStain) {
-                  worldIn.func_175656_a(pos, SRPBlocks.optionalDirt.func_176223_P());
-               } else if (worldIn.func_180495_p(pos).func_177230_c() == SRPBlocks.InfestedRubble) {
-                  worldIn.func_175656_a(pos, SRPBlocks.optionalRub.func_176223_P());
-               }
-
-               if (worldIn.func_180495_p(pos.func_177984_a()).func_177230_c() == Blocks.field_150350_a || worldIn.func_180495_p(pos.func_177984_a()).func_177230_c() == SRPBlocks.ParasiteBush) {
-                  worldIn.func_175656_a(pos.func_177984_a(), SRPBlocks.InfestRemain.func_176223_P());
-               }
-            } else if (covertedBlocks != 0) {
-               blockInfestedCount += covertedBlocks;
-               if (SRPConfigSystems.useEvolution) {
-                  if (pivot != 0) {
-                     SRPSaveData.get(worldIn).setTotalKills(worldIn.field_73011_w.getDimension(), SRPConfigSystems.valueBlock * covertedBlocks * SRPConfigSystems.pivotPointMultiplier * pivot, true, worldIn, true);
-                  } else {
-                     SRPSaveData.get(worldIn).setTotalKills(worldIn.field_73011_w.getDimension(), SRPConfigSystems.valueBlock * covertedBlocks, true, worldIn, true);
-                  }
-               }
-            }
-
-         }
-      }
-   }
-
-   public static void spreadBiomeBlockStain(World worldIn, BlockPos pos, Random rand) {
-      int covertedBlocks = 0;
-
-      for(int dir = 0; dir <= 5; ++dir) {
-         BlockPos helper = directionToSpread(pos, dir);
-         IBlockState lookingState = worldIn.func_180495_p(helper);
-         Material mat = lookingState.func_185904_a();
-         Block lookingBlock = lookingState.func_177230_c();
-         if (!(lookingBlock instanceof IMetaName)) {
-            if (lookingBlock.isWood(worldIn, helper) || lookingBlock == SRPBlocks.InfestedTrunk) {
-               ++covertedBlocks;
-               worldIn.func_175656_a(helper, SRPBlocks.ParasiteTrunk.func_176223_P());
-            }
-
-            if (!blockException(worldIn, helper, lookingBlock, lookingState, SRPConfigWorld.blockBBiomeList, SRPConfigWorld.blockBBiomeListWhite, SRPConfigWorld.biomeBlockIMaxH)) {
-               if (lookingBlock == SRPBlocks.InfestedStain) {
-                  worldIn.func_175656_a(helper, SRPBlocks.ParasiteStain.func_176223_P());
-                  spawnGenFeatureParasite(worldIn, helper.func_177984_a(), rand);
-                  spawnGenRoofParasite(worldIn, helper.func_177977_b(), rand);
-               } else if (mat != Material.field_151578_c && mat != Material.field_151577_b) {
-                  if (mat == Material.field_151595_p) {
-                     worldIn.func_175656_a(helper, SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.MUD));
-                     ++covertedBlocks;
-                     spawnGenFeatureParasite(worldIn, helper.func_177984_a(), rand);
-                     spawnGenRoofParasite(worldIn, helper.func_177977_b(), rand);
-                  } else if (mat == Material.field_151576_e) {
-                     if (lookingBlock != SRPBlocks.BiomeHeart && lookingBlock != SRPBlocks.ColonyHeart) {
-                        if (lookingBlock == Blocks.field_150343_Z) {
-                           worldIn.func_175656_a(helper, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.OBSIDIAN));
-                        } else if (lookingBlock.getRegistryName().toString().contains("brick")) {
-                           worldIn.func_175656_a(helper, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.BRICKS));
-                        } else {
-                           worldIn.func_175656_a(helper, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.STONE));
-                        }
-
-                        ++covertedBlocks;
-                        spawnGenFeatureParasite(worldIn, helper.func_177984_a(), rand);
-                        spawnGenRoofParasite(worldIn, helper.func_177977_b(), rand);
-                     }
-                  } else if (mat == Material.field_151585_k) {
-                     worldIn.func_175656_a(helper, SRPBlocks.ParasiteStain.func_176223_P().func_177226_a(BlockParasiteStain.VARIANT, BlockParasiteStain.EnumType.FLESH));
-                     ++covertedBlocks;
-                  } else if (mat != Material.field_151588_w && mat != Material.field_151598_x) {
-                     if (mat == Material.field_151573_f) {
-                        worldIn.func_175656_a(helper, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.METAL));
-                        ++covertedBlocks;
-                     } else if (mat == Material.field_151575_d && !lookingBlock.isWood(worldIn, helper) && lookingBlock != SRPBlocks.InfestedTrunk) {
-                        if (lookingBlock.getRegistryName().toString().contains("mushroom")) {
-                           worldIn.func_175656_a(helper, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.FUNGUS));
-                        } else {
-                           worldIn.func_175656_a(helper, SRPBlocks.ParasiteRubble.func_176223_P().func_177226_a(BlockParasiteRubble.VARIANT, BlockParasiteRubble.EnumType.WOOD));
-                        }
-
-                        ++covertedBlocks;
-                     }
-                  } else {
-                     worldIn.func_175656_a(helper, SRPBlocks.BloodyIce.func_176223_P());
-                     ++covertedBlocks;
-                  }
-               } else {
-                  worldIn.func_175656_a(helper, SRPBlocks.ParasiteStain.func_176223_P());
-                  ++covertedBlocks;
-                  spawnGenFeatureParasite(worldIn, helper.func_177984_a(), rand);
-                  spawnGenRoofParasite(worldIn, helper.func_177977_b(), rand);
-               }
-            }
-         }
-      }
-
-      if (covertedBlocks != 0) {
-         blockParasiteCount += covertedBlocks;
-         if (SRPConfigSystems.useEvolution) {
-            SRPSaveData.get(worldIn).setTotalKills(worldIn.field_73011_w.getDimension(), SRPConfigSystems.valueBlock * covertedBlocks, true, worldIn, true);
-         }
-      }
-
-   }
-
-   public static void spreadBiomeBlockTrunk(World worldIn, BlockPos pos, Random rand) {
-      int posx = pos.func_177958_n();
-      int posz = pos.func_177952_p();
-      int posy = pos.func_177956_o();
-
-      for(int x = -1; x <= 1; ++x) {
-         for(int z = -1; z <= 1; ++z) {
-            for(int y = -1; y <= 1; ++y) {
-               BlockPos helper = new BlockPos(posx + x, posy + y, posz + z);
-               IBlockState lookingState = worldIn.func_180495_p(helper);
-               Block lookingBlock = lookingState.func_177230_c();
-               if (lookingBlock.isWood(worldIn, helper) && lookingBlock != SRPBlocks.ParasiteTrunk) {
-                  worldIn.func_175656_a(helper, SRPBlocks.ParasiteTrunk.func_176223_P());
-                  if (SRPConfigSystems.useEvolution) {
-                     SRPSaveData.get(worldIn).setTotalKills(worldIn.field_73011_w.getDimension(), SRPConfigSystems.valueBlock, true, worldIn, true);
-                  }
-               }
-            }
-         }
-      }
-
-   }
-
-   public static BlockPos directionToSpread(BlockPos atm, int choice) {
-      switch (choice) {
-         case 0:
-            atm = atm.func_177978_c();
-            break;
-         case 1:
-            atm = atm.func_177974_f();
-            break;
-         case 2:
-            atm = atm.func_177976_e();
-            break;
-         case 3:
-            atm = atm.func_177968_d();
-            break;
-         case 4:
-            atm = atm.func_177984_a();
-            break;
-         default:
-            atm = atm.func_177977_b();
-      }
-
-      return atm;
-   }
-
-   public static void spawnGenFeatureParasite(World worldIn, BlockPos pos, Random rand) {
-      double bonus = (double)0.0F;
-      if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a && worldIn.func_180495_p(pos).func_185904_a() == Material.field_151586_h) {
-         pos = ParasiteEventEntity.getFloor(worldIn, pos, 10);
-         bonus = 3.0E-5;
-         if (pos == null) {
-            return;
-         }
-      }
-
-      if (rand.nextDouble() < SRPConfigWorld.biomeTree) {
-         if (rand.nextDouble() < 0.2) {
-            WorldGenAbstractTree gen = new WorldGenParasiteTreeThin(false);
-            if (!gen.func_180709_b(worldIn, rand, pos) && worldIn.func_180495_p(pos).func_177230_c() == Blocks.field_150350_a) {
-               worldIn.func_175656_a(pos, SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREE));
-            }
-
-         } else {
-            WorldGenAbstractTree gen = new WorldGenParasiteTree(false);
-            if (!gen.func_180709_b(worldIn, rand, pos) && worldIn.func_180495_p(pos).func_177230_c() == Blocks.field_150350_a) {
-               worldIn.func_175656_a(pos, SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.TREETHIN));
-            }
-
-         }
-      } else if (rand.nextDouble() < SRPConfigWorld.biomeFlower) {
-         WorldGenParasiteTallFlower gen = new WorldGenParasiteTallFlower(false);
-         if (!gen.func_180709_b(worldIn, rand, pos) && worldIn.func_180495_p(pos).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos, SRPBlocks.ParasiteSapling.func_176223_P().func_177226_a(BlockParasiteSapling.VARIANT, BlockParasiteSapling.EnumType.FLOWERTALL));
-         }
-
-      } else if (rand.nextDouble() < SRPConfigWorld.biomeSpine) {
-         WorldGenParasiteSpine gen = new WorldGenParasiteSpine(false);
-         if (!gen.func_180709_b(worldIn, rand, pos)) {
-         }
-
-      } else if (rand.nextDouble() < SRPConfigWorld.biomeTenflower) {
-         WorldGenParasiteTenFlower gen = new WorldGenParasiteTenFlower(false);
-         if (!gen.func_180709_b(worldIn, rand, pos)) {
-         }
-
-      } else if (rand.nextDouble() < SRPConfigWorld.biomeBall + bonus) {
-         WorldGenParasiteBall gen = new WorldGenParasiteBall(false);
-         if (!gen.func_180709_b(worldIn, rand, pos)) {
-         }
-
-      } else if (rand.nextDouble() < SRPConfigWorld.biomeBigBall + bonus) {
-         WorldGenParasiteBigBall gen = new WorldGenParasiteBigBall(false);
-         if (!gen.func_180709_b(worldIn, rand, pos)) {
-         }
-
-      } else {
-         if (rand.nextInt(500) == 0) {
-            WorldGenParasiteBush gen = new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.TENDRIL, 4);
-            gen.func_180709_b(worldIn, rand, pos);
-         }
-
-         if (rand.nextInt(250) == 0) {
-            switch (rand.nextInt(3)) {
-               case 0:
-                  WorldGenParasiteBush gen1 = new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.POP, 1);
-                  gen1.func_180709_b(worldIn, rand, pos);
-                  break;
-               case 1:
-                  WorldGenParasiteBush gen2 = new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.EYE, 2);
-                  gen2.func_180709_b(worldIn, rand, pos);
-                  break;
-               case 2:
-                  WorldGenParasiteBush gen3 = new WorldGenParasiteBush(false, BlockParasiteBush.EnumType.TOOH, 3);
-                  gen3.func_180709_b(worldIn, rand, pos);
-            }
-         }
-
-         if (rand.nextDouble() < SRPConfigWorld.biomeMouth) {
-            WorldGenParasiteMouth gen = new WorldGenParasiteMouth(false);
-            if (gen.func_180709_b(worldIn, rand, pos)) {
-               return;
-            }
-         }
-
-      }
-   }
-
-   public static void spawnGenRoofParasite(World worldIn, BlockPos pos, Random rand) {
-      if (worldIn.func_180495_p(pos).func_177230_c() == Blocks.field_150350_a) {
-         worldIn.func_175656_a(pos, SRPBlocks.ParasiteBush.func_176223_P().func_177226_a(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.BINE));
-         pos = pos.func_177977_b();
-         if (worldIn.func_180495_p(pos).func_177230_c() == Blocks.field_150350_a) {
-            worldIn.func_175656_a(pos, SRPBlocks.ParasiteBush.func_176223_P().func_177226_a(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.BINE));
-            pos = pos.func_177977_b();
-            if (rand.nextInt(2) == 0) {
-               if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a) {
-                  return;
-               }
-
-               worldIn.func_175656_a(pos, SRPBlocks.ParasiteBush.func_176223_P().func_177226_a(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.BINE));
-               pos = pos.func_177977_b();
-               if (rand.nextInt(2) == 0) {
-                  if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a) {
-                     return;
-                  }
-
-                  worldIn.func_175656_a(pos, SRPBlocks.ParasiteBush.func_176223_P().func_177226_a(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.BINE));
-                  pos = pos.func_177977_b();
-                  if (rand.nextInt(2) == 0) {
-                     if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a) {
-                        return;
-                     }
-
-                     worldIn.func_175656_a(pos, SRPBlocks.ParasiteBush.func_176223_P().func_177226_a(BlockParasiteBush.VARIANT, BlockParasiteBush.EnumType.BINE));
-                  }
-               }
-            }
-
-         }
-      }
-   }
-
-   public static void spawnGenFeatureInfested(World worldIn, BlockPos pos, Random rand) {
-      double bonus = (double)0.0F;
-      if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a && worldIn.func_180495_p(pos).func_185904_a() == Material.field_151586_h) {
-         pos = ParasiteEventEntity.getFloor(worldIn, pos, 10);
-         bonus = 3.0E-5;
-         if (pos == null) {
-            return;
-         }
-      }
-
-      if (rand.nextInt(20) == 0) {
-         WorldGenParasiteBush gen = new WorldGenParasiteBush(false, BlockInfestedBush.EnumType.SPINE, 4);
-         gen.func_180709_b(worldIn, rand, pos);
-      }
-
-      if (rand.nextInt(20) == 0) {
-         if (rand.nextInt(2) == 0) {
-            WorldGenParasiteBush gen = new WorldGenParasiteBush(false, BlockInfestedBush.EnumType.ARC, 2);
-            gen.func_180709_b(worldIn, rand, pos);
-         } else {
-            WorldGenParasiteBush gen = new WorldGenParasiteBush(false, BlockInfestedBush.EnumType.GRASS1, 1);
-            gen.func_180709_b(worldIn, rand, pos);
-         }
-      }
-
-   }
-
-   public static void spawnGenRoofInfested(World worldIn, BlockPos pos, Random rand) {
-      if (worldIn.func_180495_p(pos).func_177230_c() == Blocks.field_150350_a) {
-         if (rand.nextInt(5) == 0) {
-            worldIn.func_175656_a(pos, SRPBlocks.InfestedBush.func_176223_P().func_177226_a(BlockInfestedBush.VARIANT, BlockInfestedBush.EnumType.VINE));
-            pos = pos.func_177977_b();
-            if (rand.nextInt(4) == 0) {
-               if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a) {
-                  return;
-               }
-
-               worldIn.func_175656_a(pos, SRPBlocks.InfestedBush.func_176223_P().func_177226_a(BlockInfestedBush.VARIANT, BlockInfestedBush.EnumType.VINE));
-               pos = pos.func_177977_b();
-               if (rand.nextInt(3) == 0) {
-                  if (worldIn.func_180495_p(pos).func_177230_c() != Blocks.field_150350_a) {
-                     return;
-                  }
-
-                  worldIn.func_175656_a(pos, SRPBlocks.InfestedBush.func_176223_P().func_177226_a(BlockInfestedBush.VARIANT, BlockInfestedBush.EnumType.VINE));
-               }
-            }
-         }
-
-      }
+   private static double getDistanceSq(BlockPos pos, Entity entityIn) {
+      double d0 = (double)pos.func_177958_n() - entityIn.field_70165_t;
+      double d1 = (double)pos.func_177956_o() - entityIn.field_70163_u;
+      double d2 = (double)pos.func_177952_p() - entityIn.field_70161_v;
+      return d0 * d0 + d1 * d1 + d2 * d2;
    }
 
    public static void checkNodeStatus(World worldIn) {
@@ -666,8 +157,9 @@ public class ParasiteEventWorld {
          return 2;
       } else {
          SRPWorldData data = SRPWorldData.get(worldIn);
+         SRPSaveData dataS = SRPSaveData.get(worldIn, 78);
          if (SRPConfigSystems.useEvolution) {
-            if (SRPSaveData.get(worldIn).getEvolutionPhase(worldIn.field_73011_w.getDimension()) < SRPConfigSystems.evolutionColonyUnlock) {
+            if (dataS.getEvolutionPhase(worldIn.field_73011_w.getDimension()) < SRPConfigSystems.evolutionColonyUnlock && dataS.getDeveLevel() < SRPConfigSystems.deveColoniesUse) {
                return 4;
             }
          } else if (!SRPConfigWorld.dodColony) {
@@ -683,7 +175,7 @@ public class ParasiteEventWorld {
          } else {
             int key = data.setColony(newPos.func_177958_n(), newPos.func_177956_o(), newPos.func_177952_p());
             if (key == 1) {
-               WorldGenParasiteColonyCore gen = new WorldGenParasiteColonyCore(false);
+               WorldGenParasiteColonyCore gen = new WorldGenParasiteColonyCore(false, 1);
                gen.func_180709_b(worldIn, new Random(), newPos);
                ParasiteEventEntity.alertAllPlayerDim(worldIn, SRPConfigWorld.colonyWarning, 101);
                return 1;
@@ -730,6 +222,7 @@ public class ParasiteEventWorld {
          SRPWorldData data = SRPWorldData.get(worldIn);
          if (data.removeColony(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p())) {
             data.resetGlobalAdaptation();
+            setDisloWorldPhase(worldIn, SRPAttributes.EVENTPARACOLONYC, SRPConfigSystems.chanceEventParaColonyC, 0, (BlockPos)null);
             return true;
          } else {
             return false;
@@ -752,5 +245,131 @@ public class ParasiteEventWorld {
    public static void checkColonyStatus(World worldIn) {
       SRPWorldData data = SRPWorldData.get(worldIn);
       data.checkColonyExistance(worldIn);
+   }
+
+   public static int placeOriginInWorld(World worldIn, BlockPos pos, int health, int radius) {
+      if (!SRPConfigWorld.originActivated) {
+         return 3;
+      } else {
+         SRPWorldData data = SRPWorldData.get(worldIn);
+         health *= SRPCommandEvolution.getVectorHealthBonus(SRPSaveData.get(worldIn, -421).getEvolutionPhase(worldIn.field_73011_w.getDimension()));
+         int key = data.setOrigin(worldIn, pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p(), health, radius);
+         EntityPlayer nearestPlayer = worldIn.func_184137_a((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p(), (double)-1.0F, false);
+         if (nearestPlayer != null) {
+            double horizontalDistance = Math.sqrt(Math.pow((double)pos.func_177958_n() - nearestPlayer.field_70165_t, (double)2.0F) + Math.pow((double)pos.func_177952_p() - nearestPlayer.field_70161_v, (double)2.0F));
+            SRPMain.logger.debug("[EIV DEBUG] placeOriginInWorld called. pos={} health={} radius={} resultKey={} nearestPlayer={} playerPos={} horizontalDistance={} trueDistance={} totalOrigins={}", pos, health, radius, key, nearestPlayer.func_70005_c_(), nearestPlayer.func_180425_c(), String.format("%.2f", horizontalDistance), String.format("%.2f", nearestPlayer.func_70011_f((double)pos.func_177958_n(), (double)pos.func_177956_o(), (double)pos.func_177952_p())), data.getorigins("x").size());
+         } else {
+            SRPMain.logger.debug("[EIV DEBUG] placeOriginInWorld called. pos={} health={} radius={} resultKey={} no nearest player found. totalOrigins={}", pos, health, radius, key, data.getorigins("x").size());
+         }
+
+         if (key == 1) {
+            if (SRPConfigWorld.originNewMess.length() > 0) {
+               ParasiteEventEntity.alertAllPlayerDim(worldIn, SRPConfigWorld.originNewMess, 400);
+            } else {
+               ParasiteEventEntity.alertAllPlayerDim(worldIn, "", 400);
+            }
+         } else if (key == 2) {
+            if (SRPConfigWorld.originNewOutbreakMess.length() > 0) {
+               ParasiteEventEntity.alertAllPlayerSer(worldIn, SRPConfigWorld.originNewOutbreakMess, 401);
+            } else {
+               ParasiteEventEntity.alertAllPlayerSer(worldIn, "", 401);
+            }
+         }
+
+         return key;
+      }
+   }
+
+   public static boolean removeOriginInWorld(World worldIn, BlockPos pos) {
+      if (!SRPConfigWorld.originActivated) {
+         return false;
+      } else {
+         SRPWorldData data = SRPWorldData.get(worldIn);
+         pos = data.nearestInfectionPosition(false, pos);
+         if (pos == null) {
+            return false;
+         } else if (data.removeOrigin(pos.func_177958_n(), pos.func_177956_o(), pos.func_177952_p(), worldIn)) {
+            if (worldIn.field_73011_w.getDimension() == -1) {
+               if (SRPConfigWorld.originGoneOB.length() > 0) {
+                  ParasiteEventEntity.alertAllPlayerDim(worldIn, SRPConfigWorld.originGoneOB, 402);
+               }
+            } else if (SRPConfigWorld.originGone.length() > 0) {
+               ParasiteEventEntity.alertAllPlayerDim(worldIn, SRPConfigWorld.originGone, 402);
+            }
+
+            return true;
+         } else {
+            return false;
+         }
+      }
+   }
+
+   public static boolean setOriginInHealth(World worldIn, BlockPos pos, int amount, boolean plus) {
+      if (pos != null && amount != 0) {
+         SRPWorldData data = SRPWorldData.get(worldIn);
+         return data.setOriginHealth(worldIn, pos, amount, plus);
+      } else {
+         return false;
+      }
+   }
+
+   public static void setDisloWorldPhase(World world, ArrayList<Byte> disloEvent, double chance, int cothCheck, BlockPos pos) {
+      if (!world.field_72995_K) {
+         if (disloCool <= 0) {
+            SRPSaveData data = SRPSaveData.get(world, 90);
+            if (data.getEvolutionPhase(world.field_73011_w.getDimension()) >= SRPConfigSystems.evolutionDislodgment || data.getDeveLevel() >= SRPConfigSystems.deveDisloUse) {
+               if (!(world.field_73012_v.nextDouble() > chance)) {
+                  if (disloEvent.size() != 0) {
+                     if (cothCheck > 1 && pos != null) {
+                        int coth = 0;
+
+                        for(EntityLivingBase mob : world.func_72872_a(EntityLivingBase.class, (new AxisAlignedBB(pos)).func_72314_b((double)5.0F, (double)3.0F, (double)5.0F))) {
+                           if (mob.func_70644_a(SRPPotions.COTH_E)) {
+                              ++coth;
+                           }
+                        }
+
+                        if (coth < cothCheck) {
+                           return;
+                        }
+                     }
+
+                     int dim = world.field_73011_w.getDimension();
+                     int phase = data.getEvolutionPhase(dim);
+                     byte[] disloEve = SRPCommandDislodgment.getDisloPhase(phase);
+                     if (disloEve != null) {
+                        ArrayList<Byte> halo = new ArrayList();
+
+                        for(int i = 0; i < disloEve.length; ++i) {
+                           for(int k = 0; k < disloEvent.size(); ++k) {
+                              if (disloEve[i] == (Byte)disloEvent.get(k)) {
+                                 halo.add(disloEvent.get(k));
+                              }
+                           }
+                        }
+
+                        if (halo.size() != 0) {
+                           boolean looop = false;
+
+                           byte dislo;
+                           int cost;
+                           int duration;
+                           int value;
+                           for(int gggg = 10; gggg > 0 && !looop; looop = data.setCurrentCode(world.field_73011_w.getDimension(), dislo, value, duration, world, true, cost)) {
+                              --gggg;
+                              dislo = (Byte)halo.get(world.field_73012_v.nextInt(halo.size()));
+                              cost = (int)((double)SRPCommandDislodgment.getDisloPointPrice(dislo) * SRPCommandDislodgment.getDisloPhaseCost((byte)phase));
+                              duration = (int)((double)SRPCommandDislodgment.getDisloDuration(dislo) * SRPCommandDislodgment.getDisloPhaseDuration((byte)phase));
+                              value = (int)((double)SRPCommandDislodgment.getDisloValue(dislo) * SRPCommandDislodgment.getDisloPhaseValue((byte)phase));
+                           }
+
+                           disloCool = SRPConfigSystems.disloGlobalCooldown;
+                        }
+                     }
+                  }
+               }
+            }
+         }
+      }
    }
 }

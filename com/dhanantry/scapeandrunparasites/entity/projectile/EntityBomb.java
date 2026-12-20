@@ -167,7 +167,7 @@ public class EntityBomb extends Entity {
                   mob.func_70097_a(DamageSource.func_76356_a(this, this.tntPlacedBy), this.damage);
                   SRPPotions.applyStackPotion(SRPPotions.VIRA_E, mob, 300, 0);
                   if (this.tntPlacedBy.func_70089_S()) {
-                     this.tntPlacedBy.attackEntityAsMobMinimum(mob);
+                     this.tntPlacedBy.attackEntityAsMobMinimum(mob, this.tntPlacedBy.getMiniDamage() * 3.0F);
                   }
                }
             }
@@ -178,7 +178,7 @@ public class EntityBomb extends Entity {
          }
 
          EntityToxicCloud entityareaeffectcloud = new EntityToxicCloud(this.field_70170_p, this.field_70165_t, this.field_70163_u, this.field_70161_v);
-         entityareaeffectcloud.setRadius((float)this.rangeRad, 1.5F);
+         entityareaeffectcloud.setRadius((float)this.rangeRad, 0.5F);
          entityareaeffectcloud.setWaitTime(5);
          entityareaeffectcloud.setDuration(60);
          entityareaeffectcloud.setRadiusPerTick(-entityareaeffectcloud.getRadius() / (float)entityareaeffectcloud.getDuration());

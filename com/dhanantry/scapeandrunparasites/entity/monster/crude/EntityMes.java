@@ -10,7 +10,7 @@ import com.dhanantry.scapeandrunparasites.entity.ai.misc.EntityPMalleable;
 import com.dhanantry.scapeandrunparasites.entity.monster.infected.EntityInfPlayer;
 import com.dhanantry.scapeandrunparasites.entity.projectile.EntityGore;
 import com.dhanantry.scapeandrunparasites.init.SRPBlocks;
-import com.dhanantry.scapeandrunparasites.init.SRPPotions;
+import com.dhanantry.scapeandrunparasites.init.SRPSounds;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventEntity;
 import com.dhanantry.scapeandrunparasites.util.ParasiteEventWorld;
 import com.dhanantry.scapeandrunparasites.util.SRPAttributes;
@@ -19,6 +19,7 @@ import com.dhanantry.scapeandrunparasites.util.config.SRPConfig;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigSystems;
 import com.dhanantry.scapeandrunparasites.util.config.SRPConfigWorld;
 import com.google.common.base.Predicate;
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockBush;
@@ -38,10 +39,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.datafix.DataFixer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.DifficultyInstance;
@@ -109,25 +108,10 @@ public class EntityMes extends EntityPMalleable {
       super.func_70636_d();
    }
 
-   public boolean func_70652_k(Entity entityIn) {
+   public boolean func_70652_k(@Nonnull Entity entityIn) {
       boolean flag = super.func_70652_k(entityIn);
-      if (flag) {
-         if (entityIn instanceof EntityPlayer && ((EntityPlayer)entityIn).func_70005_c_().equals(this.func_95999_t())) {
-            entityIn.func_70097_a(DamageSource.func_76358_a(this), (float)(this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111126_e() * (double)0.5F));
-         }
-
-         if (entityIn instanceof EntityLivingBase && this.field_70146_Z.nextDouble() < (double)SRPConfigSystems.cothPrimitive) {
-            EntityLivingBase target = (EntityLivingBase)entityIn;
-            if (!target.func_70644_a(SRPPotions.COTH_E)) {
-               if (target.func_70644_a(SRPPotions.EPEL_E)) {
-                  if (this.field_70146_Z.nextDouble() >= SRPConfigSystems.epelChanceCOTH) {
-                     target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-                  }
-               } else {
-                  target.func_70690_d(new PotionEffect(SRPPotions.COTH_E, 3600, 0, false, false));
-               }
-            }
-         }
+      if (flag && entityIn instanceof EntityPlayer && ((EntityPlayer)entityIn).func_70005_c_().equals(this.func_95999_t())) {
+         entityIn.func_70097_a(DamageSource.func_76358_a(this), (float)(this.func_110148_a(SharedMonsterAttributes.field_111264_e).func_111126_e() * (double)0.5F));
       }
 
       return flag;
@@ -151,10 +135,6 @@ public class EntityMes extends EntityPMalleable {
          }
       }
 
-   }
-
-   public static void registerFixesInfHuman(DataFixer fixer) {
-      EntityLiving.func_189752_a(fixer, EntityMes.class);
    }
 
    protected SoundEvent getStepSound() {
@@ -187,13 +167,13 @@ public class EntityMes extends EntityPMalleable {
             Block block = this.field_70170_p.func_180495_p(blockpos).func_177230_c();
             Block blockDown = this.field_70170_p.func_180495_p(blockpos.func_177977_b()).func_177230_c();
             if (block == Blocks.field_150350_a && blockDown != Blocks.field_150350_a && this.field_70170_p.func_180495_p(blockpos.func_177977_b()).func_185913_b() && blockDown != SRPBlocks.InfestedStain && this.field_70170_p.field_73012_v.nextInt(3) == 0) {
-               this.field_70170_p.func_175656_a(blockpos, SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.PRI_FLAT));
+               this.field_70170_p.func_175656_a(blockpos, SRPBlocks.goreSim.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.FLAT));
             }
          }
       }
 
       if (this.field_70170_p.func_180495_p(this.func_180425_c().func_177977_b()).func_185913_b() && (this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() instanceof BlockBush || this.field_70170_p.func_180495_p(this.func_180425_c()).func_177230_c() == Blocks.field_150350_a)) {
-         this.field_70170_p.func_175656_a(this.func_180425_c(), SRPBlocks.Gore.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.PRI_BIG));
+         this.field_70170_p.func_175656_a(this.func_180425_c(), SRPBlocks.goreSim.func_176223_P().func_177226_a(BlockGore.VARIANT, BlockGore.EnumType.BIG));
          EntityRemain nnn = new EntityRemain(this.field_70170_p);
          nnn.func_70012_b((double)this.func_180425_c().func_177958_n() + (double)0.5F, (double)this.func_180425_c().func_177956_o(), (double)this.func_180425_c().func_177952_p() + (double)0.5F, 0.0F, 0.0F);
          nnn.setParasite(EntityList.func_191301_a(this).toString());
@@ -270,6 +250,18 @@ public class EntityMes extends EntityPMalleable {
          this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111128_a(this.func_110148_a(SharedMonsterAttributes.field_111265_b).func_111125_b() * 1.3);
          return true;
       }
+   }
+
+   protected SoundEvent func_184639_G() {
+      return SRPSounds.MES_GROWL;
+   }
+
+   protected SoundEvent func_184601_bQ(DamageSource damageSourceIn) {
+      return SRPSounds.MES_HURT;
+   }
+
+   protected SoundEvent func_184615_bR() {
+      return SRPSounds.MES_DEATH;
    }
 
    public IEntityLivingData func_180482_a(DifficultyInstance difficulty, IEntityLivingData livingdata) {
